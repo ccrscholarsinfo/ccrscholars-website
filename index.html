@@ -6,9 +6,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Personalized college and career guidance for students in grades 8–12 and their families.">
   <title>College &amp; Career Roadmap Scholars</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:wght@400;500;600&display=swap" rel="stylesheet">
+
   <style>
     :root {
       --navy: #173a50;
@@ -19,251 +21,868 @@
       --ink-soft: #596d78;
       --border: #eaded0;
     }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { margin: 0; color: var(--navy); background: var(--cream); font: 16px/1.7 'DM Sans', Arial, sans-serif; }
-    a { color: inherit; text-decoration: none; }
-    img { display: block; max-width: 100%; }
-    .container { width: min(1140px, calc(100% - 44px)); margin: auto; }
-    h1, h2, h3 { font-family: Fraunces, Georgia, serif; font-weight: 500; line-height: 1.18; letter-spacing: -.025em; }
-    h2 { font-size: clamp(32px, 4vw, 48px); margin: 12px 0 18px; }
-    p { color: var(--ink-soft); }
-    .eyebrow { color: #a85a30; font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
-    .button { display: inline-block; border-radius: 40px; padding: 13px 23px; font-size: 13px; font-weight: 700; border: 1px solid var(--navy); transition: .2s; }
-    .button:hover { transform: translateY(-2px); }
-    .button-primary { background: var(--orange); border-color: var(--orange); color: white; }
-    .button-secondary { background: transparent; color: var(--navy); }
 
-    /* Header */
-    header { background: rgba(255,250,244,.97); border-bottom: 1px solid var(--border); }
-    .nav { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 15px 0; }
-    .brand { display: flex; align-items: center; gap: 8px; }
-    .brand img { width: 140px; height: 110px; object-fit: contain; }
-    .brand span { font-size: 13px; line-height: 1.35; font-weight: 700; letter-spacing: .035em; }
-    .brand small { display: block; color: #8a806f; font-size: 10px; margin-top: 4px; }
-    .links { display: flex; align-items: center; gap: 26px; font-size: 13px; font-weight: 600; }
-    .links a:not(.button):hover { color: var(--orange); }
+    * {
+      box-sizing: border-box;
+    }
 
-    /* Hero */
-    .hero { padding: 82px 0 90px; }
-    .hero-grid { display: grid; grid-template-columns: 1.04fr .96fr; gap: 60px; align-items: center; }
-    .hero h1 { font-size: clamp(44px, 5.2vw, 67px); margin: 16px 0 22px; }
-    .hero h1 em { color: var(--orange); font-style: normal; }
-    .hero p { max-width: 540px; font-size: 17px; }
-    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin: 30px 0; }
-    .tagline { font-size: 13px; font-weight: 600; color: #6a7b80; }
-    .hero-photo, .story-photo { width: 100%; object-fit: cover; border-radius: 14px; }
-    .hero-photo { height: 440px; }
-    .strap { padding: 21px 0; text-align: center; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: #fffdfa; color: #526977; font-size: 13px; font-weight: 600; }
+    html {
+      scroll-behavior: smooth;
+    }
 
-    /* About */
-    .section { padding: 94px 0; }
-    .story { background: white; }
-    .story-grid { display: grid; grid-template-columns: .95fr 1.05fr; gap: 76px; align-items: center; }
-    .story-photo { height: 435px; }
-    .story-copy p { margin: 15px 0; }
-    .check { display: flex; gap: 12px; align-items: flex-start; margin: 17px 0; font-weight: 600; font-size: 14px; }
-    .check b { color: #5e8067; }
+    body {
+      margin: 0;
+      color: var(--navy);
+      background: var(--cream);
+      font: 16px/1.7 'DM Sans', Arial, sans-serif;
+    }
 
-    /* Five steps */
-    .approach { background: var(--sand); }
-    .heading { text-align: center; max-width: 710px; margin: 0 auto 43px; }
-    .steps { display: grid; grid-template-columns: repeat(5,1fr); gap: 15px; }
-    .step { background: white; border: 1px solid var(--border); border-radius: 14px; padding: 28px 15px; text-align: center; }
-    .number { display: grid; place-items: center; margin: 0 auto 17px; width: 48px; height: 48px; border-radius: 50%; background: #e6eee5; color: #53745d; font-weight: 700; }
-    .step:nth-child(even) .number { background: #fbe6d7; color: #a45b31; }
-    .step h3 { font-size: 22px; margin: 0 0 9px; }
-    .step p { font-size: 12px; margin: 0; }
-    .approach-note { text-align: center; margin: 31px 0 0; font-family: Fraunces, Georgia, serif; font-size: 21px; color: #6d8373; }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
-    /* Services */
-    .services { background: white; }
-    .cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 21px; }
-    .card { padding: 32px 26px; border: 1px solid var(--border); border-radius: 13px; background: #fffdfa; }
-    .card.featured { background: #f2f5ef; border-color: #c4d3c5; }
-    .card-label { color: #aa5e32; font-size: 11px; text-transform: uppercase; letter-spacing: .12em; font-weight: 700; }
-    .card h3 { font-size: 26px; min-height: 62px; margin: 15px 0; }
-    .price { font: 500 35px Fraunces, Georgia, serif; }
-    .price small { font: 13px 'DM Sans', sans-serif; color: var(--ink-soft); }
-    .card p, .card li { font-size: 13px; }
-    .card p { min-height: 70px; }
-    .card ul { list-style: none; border-top: 1px solid var(--border); padding: 17px 0 0; margin: 17px 0; }
-    .card li { margin: 10px 0; }
-    .card li::before { content: '✓'; color: #62836b; margin-right: 10px; font-weight: 700; }
-    .card .button { margin-top: 10px; width: 100%; text-align: center; }
-    .special { margin-top: 24px; padding: 22px; background: #fff6ec; border-radius: 12px; font-size: 13px; text-align: center; color: var(--ink-soft); }
-    .special strong { color: var(--navy); }
+    img {
+      display: block;
+      max-width: 100%;
+    }
 
-    /* Consultation and footer */
-  /* Footer */
-footer {
-  background: #e8eee5;
-  padding: 55px 0 25px;
-  border-top: 1px solid #cbd8cc;
-}
+    .container {
+      width: min(1140px, calc(100% - 44px));
+      margin: auto;
+    }
 
-.foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 35px;
-}
+    h1, h2, h3 {
+      font-family: Fraunces, Georgia, serif;
+      font-weight: 500;
+      line-height: 1.18;
+      letter-spacing: -.025em;
+    }
 
-footer img {
-  width: 150px;
-  height: 130px;
-  object-fit: contain;
-}
+    h2 {
+      font-size: clamp(32px, 4vw, 48px);
+      margin: 12px 0 18px;
+    }
 
-.footer-info {
-  flex: 1;
-}
+    p {
+      color: var(--ink-soft);
+    }
 
-.footer-info h3 {
-  font-size: 24px;
-  margin: 0 0 8px;
-  color: #173a50;
-}
+    .eyebrow {
+      color: #a85a30;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
 
-.footer-info p {
-  font-size: 14px;
-  margin: 5px 0;
-}
+    .button {
+      display: inline-block;
+      border-radius: 40px;
+      padding: 13px 23px;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid var(--navy);
+      transition: .2s;
+    }
 
-.footer-contact a {
-  color: #173a50;
-  font-weight: 600;
-  font-size: 14px;
-}
+    .button:hover {
+      transform: translateY(-2px);
+    }
 
-.footer-contact a:hover {
-  color: #d9793d;
-}
+    .button-primary {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: white;
+    }
 
-.footer-bottom {
-  border-top: 1px solid #cbd8cc;
-  margin-top: 30px;
-  padding-top: 18px;
-  text-align: center;
-  font-size: 12px;
-  color: #596d78;
-}
+    .button-secondary {
+      background: transparent;
+      color: var(--navy);
+    }
 
-@media (max-width: 700px) {
-  .foot {
-    flex-direction: column;
-    text-align: center;
-    gap: 15px;
-  }
-}
+    /* HEADER */
+
+    header {
+      background: rgba(255,250,244,.97);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      padding: 15px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand img {
+      width: 122px;
+      height: 122px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .brand span {
+      font-size: 13px;
+      line-height: 1.35;
+      font-weight: 700;
+      letter-spacing: .035em;
+    }
+
+    .brand small {
+      display: block;
+      color: #8a806f;
+      font-size: 10px;
+      margin-top: 4px;
+    }
+
+    .links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .links a:not(.button):hover {
+      color: var(--orange);
+    }
+
+    /* HERO */
+
+    .hero {
+      padding: 82px 0 90px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.04fr .96fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(44px, 5.2vw, 67px);
+      margin: 16px 0 22px;
+    }
+
+    .hero h1 em {
+      color: var(--orange);
+      font-style: normal;
+    }
+
+    .hero p {
+      max-width: 540px;
+      font-size: 17px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 30px 0;
+    }
+
+    .tagline {
+      font-size: 13px;
+      font-weight: 600;
+      color: #6a7b80;
+    }
+
+    .hero-photo,
+    .story-photo {
+      width: 100%;
+      object-fit: cover;
+      border-radius: 14px;
+    }
+
+    .hero-photo {
+      height: 440px;
+    }
+
+    .strap {
+      padding: 21px 0;
+      text-align: center;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: #fffdfa;
+      color: #526977;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* ABOUT */
+
+    .section {
+      padding: 94px 0;
+    }
+
+    .story {
+      background: white;
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: .95fr 1.05fr;
+      gap: 76px;
+      align-items: center;
+    }
+
+    .story-photo {
+      height: 435px;
+    }
+
+    .story-copy p {
+      margin: 15px 0;
+    }
+
+    .check {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      margin: 17px 0;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .check b {
+      color: #5e8067;
+    }
+
+    /* FIVE STEPS */
+
+    .approach {
+      background: var(--sand);
+    }
+
+    .heading {
+      text-align: center;
+      max-width: 710px;
+      margin: 0 auto 43px;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 15px;
+    }
+
+    .step {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 15px;
+      text-align: center;
+    }
+
+    .number {
+      display: grid;
+      place-items: center;
+      margin: 0 auto 17px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #e6eee5;
+      color: #53745d;
+      font-weight: 700;
+    }
+
+    .step:nth-child(even) .number {
+      background: #fbe6d7;
+      color: #a45b31;
+    }
+
+    .step h3 {
+      font-size: 22px;
+      margin: 0 0 9px;
+    }
+
+    .step p {
+      font-size: 12px;
+      margin: 0;
+    }
+
+    .approach-note {
+      text-align: center;
+      margin: 31px 0 0;
+      font-family: Fraunces, Georgia, serif;
+      font-size: 21px;
+      color: #6d8373;
+    }
+
+    /* SERVICES */
+
+    .services {
+      background: white;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 21px;
+    }
+
+    .card {
+      padding: 32px 26px;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      background: #fffdfa;
+    }
+
+    .card.featured {
+      background: #f2f5ef;
+      border-color: #c4d3c5;
+    }
+
+    .card-label {
+      color: #aa5e32;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      font-weight: 700;
+    }
+
+    .card h3 {
+      font-size: 26px;
+      min-height: 62px;
+      margin: 15px 0;
+    }
+
+    .price {
+      font: 500 35px Fraunces, Georgia, serif;
+    }
+
+    .price small {
+      font: 13px 'DM Sans', sans-serif;
+      color: var(--ink-soft);
+    }
+
+    .card p,
+    .card li {
+      font-size: 13px;
+    }
+
+    .card p {
+      min-height: 70px;
+    }
+
+    .card ul {
+      list-style: none;
+      border-top: 1px solid var(--border);
+      padding: 17px 0 0;
+      margin: 17px 0;
+    }
+
+    .card li {
+      margin: 10px 0;
+    }
+
+    .card li::before {
+      content: '✓';
+      color: #62836b;
+      margin-right: 10px;
+      font-weight: 700;
+    }
+
+    .card .button {
+      margin-top: 10px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .special {
+      margin-top: 24px;
+      padding: 22px;
+      background: #fff6ec;
+      border-radius: 12px;
+      font-size: 13px;
+      text-align: center;
+      color: var(--ink-soft);
+    }
+
+    .special strong {
+      color: var(--navy);
+    }
+
+    /* CONSULTATION SECTION */
+
+    .consultation {
+      background: #e8eee5;
+      text-align: center;
+      padding: 80px 0;
+    }
+
+    .consultation .container {
+      max-width: 750px;
+      margin: 0 auto;
+    }
+
+    .consultation p {
+      margin: 0 auto 26px;
+    }
+
+    /* NEW FOOTER */
+
+    footer {
+      background: #f4f6f0;
+      border-top: 1px solid #cbd8cc;
+      padding: 44px 0 22px;
+    }
+
+    .foot {
+      display: grid;
+      grid-template-columns: 135px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .foot img {
+      width: 135px;
+      height: 135px;
+      object-fit: contain;
+    }
+
+    .footer-info h3 {
+      margin: 0 0 8px;
+      color: var(--navy);
+      font-size: 24px;
+    }
+
+    .footer-info p {
+      margin: 5px 0;
+      font-size: 14px;
+    }
+
+    .footer-contact a {
+      color: var(--navy);
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .footer-contact a:hover {
+      color: var(--orange);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #cbd8cc;
+      margin-top: 26px;
+      padding-top: 18px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--ink-soft);
+    }
+
+    /* TABLET */
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .story-grid {
+        gap: 30px;
+      }
+
+      .links {
+        gap: 13px;
+      }
+
+      .steps {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .foot {
+        grid-template-columns: 100px minmax(0, 1fr);
+      }
+
+      .foot img {
+        width: 100px;
+        height: 100px;
+      }
+
+      .footer-contact {
+        grid-column: 2;
+      }
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 700px) {
+      .nav {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .brand img {
+        width: 112px;
+        height: 112px;
+      }
+
+      .links {
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .hero {
+        padding: 48px 0 60px;
+      }
+
+      .hero-grid,
+      .story-grid,
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-photo,
+      .story-photo {
+        height: 310px;
+      }
+
+      .section {
+        padding: 65px 0;
+      }
+
+      .steps {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .step:last-child {
+        grid-column: 1 / -1;
+      }
+
+      .card h3,
+      .card p {
+        min-height: 0;
+      }
+
+      .foot {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+        gap: 12px;
+      }
+
+      .foot img {
+        width: 135px;
+        height: 135px;
+      }
+
+      .footer-contact {
+        grid-column: 1;
+      }
+    }
   </style>
 </head>
 
 <body>
+
+  <!-- HEADER -->
+
   <header>
     <div class="container nav">
+
       <a class="brand" href="#home">
-        <img src="ccrscholars-logo.png" alt="College and Career Roadmap Scholars logo">
-        <span>COLLEGE &amp; CAREER<br>ROADMAP SCHOLARS<small>FAMILY SUPPORTED · STUDENT DRIVEN</small></span>
+        <img src="ccrscholars-logo.png"
+             alt="College and Career Roadmap Scholars logo">
+
+        <span>
+          COLLEGE &amp; CAREER<br>
+          ROADMAP SCHOLARS
+          <small>FAMILY SUPPORTED · STUDENT DRIVEN</small>
+        </span>
       </a>
+
       <nav class="links" aria-label="Main navigation">
         <a href="#about">Our Story</a>
         <a href="#approach">Our Approach</a>
         <a href="#services">How We Help</a>
-        <a class="button button-primary" href="#consultation">Let's Talk</a>
+        <a class="button button-primary"
+           href="#consultation">Let's Talk</a>
       </nav>
+
     </div>
   </header>
 
   <main>
+
+    <!-- HERO SECTION -->
+
     <section class="hero" id="home">
       <div class="container hero-grid">
+
         <div>
-          <div class="eyebrow">A more personal path to what comes next</div>
-          <h1>Their future starts with <em>who they are.</em></h1>
-          <p>Big decisions do not have to feel overwhelming. We help students in grades 8–12 discover what makes them unique, explore what is possible, and build a thoughtful plan for college, career, and beyond.</p>
-          <div class="actions">
-            <a class="button button-primary" href="#consultation">Schedule a Free Conversation</a>
-            <a class="button button-secondary" href="#approach">See How It Works</a>
+          <div class="eyebrow">
+            A more personal path to what comes next
           </div>
-          <div class="tagline">Family Supported. Student Driven. Future Focused.</div>
+
+          <h1>
+            Their future starts with
+            <em>who they are.</em>
+          </h1>
+
+          <p>
+            Big decisions do not have to feel overwhelming.
+            We help students in grades 8–12 discover what
+            makes them unique, explore what is possible,
+            and build a thoughtful plan for college,
+            career, and beyond.
+          </p>
+
+          <div class="actions">
+            <a class="button button-primary"
+               href="#consultation">
+              Schedule a Free Conversation
+            </a>
+
+            <a class="button button-secondary"
+               href="#approach">
+              See How It Works
+            </a>
+          </div>
+
+          <div class="tagline">
+            Family Supported. Student Driven. Future Focused.
+          </div>
         </div>
-        <img class="hero-photo" src="students-studying.jpg" alt="Teenagers working together on schoolwork around a laptop">
+
+        <img class="hero-photo"
+             src="students-studying.jpg"
+             alt="Teenagers working together on schoolwork around a laptop">
+
       </div>
     </section>
 
-    <div class="strap">Thoughtful guidance &nbsp; · &nbsp; Individualized roadmaps &nbsp; · &nbsp; Grades 8–12 &nbsp; · &nbsp; Families working together</div>
+    <div class="strap">
+      Thoughtful guidance &nbsp; · &nbsp;
+      Individualized roadmaps &nbsp; · &nbsp;
+      Grades 8–12 &nbsp; · &nbsp;
+      Families working together
+    </div>
+
+    <!-- ABOUT SECTION -->
 
     <section class="section story" id="about">
       <div class="container story-grid">
-        <img class="story-photo" src="student-planning.jpg" alt="Teenage student working on schoolwork at a desk">
+
+        <img class="story-photo"
+             src="student-planning.jpg"
+             alt="Teenage student working on schoolwork at a desk">
+
         <div class="story-copy">
           <div class="eyebrow">A little more about us</div>
-          <h2>More than a college plan. A plan that fits your student.</h2>
-          <p>Every student has different interests, strengths, and dreams. There is no one-size-fits-all route to a meaningful future, and there should not be.</p>
-          <p>We work alongside students and families to make the journey clearer, less stressful, and more personal.</p>
-          <div class="check"><b>✓</b> Start with each student's strengths, interests, and goals.</div>
-          <div class="check"><b>✓</b> Turn big questions into practical next steps.</div>
-          <div class="check"><b>✓</b> Keep parents informed while students build confidence.</div>
+
+          <h2>
+            More than a college plan.
+            A plan that fits your student.
+          </h2>
+
+          <p>
+            Every student has different interests,
+            strengths, and dreams. There is no
+            one-size-fits-all route to a meaningful
+            future, and there should not be.
+          </p>
+
+          <p>
+            We work alongside students and families
+            to make the journey clearer, less stressful,
+            and more personal.
+          </p>
+
+          <div class="check">
+            <b>✓</b>
+            Start with each student's strengths,
+            interests, and goals.
+          </div>
+
+          <div class="check">
+            <b>✓</b>
+            Turn big questions into practical next steps.
+          </div>
+
+          <div class="check">
+            <b>✓</b>
+            Keep parents informed while students
+            build confidence.
+          </div>
+
         </div>
       </div>
     </section>
+
+    <!-- OUR APPROACH -->
 
     <section class="section approach" id="approach">
       <div class="container">
+
         <div class="heading">
           <div class="eyebrow">A clear path forward</div>
+
           <h2>One student. Five thoughtful steps.</h2>
-          <p>A living roadmap that grows and changes with your student throughout high school.</p>
+
+          <p>
+            A living roadmap that grows and changes
+            with your student throughout high school.
+          </p>
         </div>
+
         <div class="steps">
-          <div class="step"><div class="number">01</div><h3>Discover</h3><p>Get to know strengths, interests, and possibilities.</p></div>
-          <div class="step"><div class="number">02</div><h3>Experience</h3><p>Explore activities, skills, and real-world opportunities.</p></div>
-          <div class="step"><div class="number">03</div><h3>Roadmap</h3><p>Build a personal plan with clear milestones.</p></div>
-          <div class="step"><div class="number">04</div><h3>Monitor</h3><p>Review progress and adjust as goals evolve.</p></div>
-          <div class="step"><div class="number">05</div><h3>Apply</h3><p>Take confident steps toward what comes next.</p></div>
+
+          <div class="step">
+            <div class="number">01</div>
+            <h3>Discover</h3>
+            <p>
+              Get to know strengths, interests,
+              and possibilities.
+            </p>
+          </div>
+
+          <div class="step">
+            <div class="number">02</div>
+            <h3>Experience</h3>
+            <p>
+              Explore activities, skills,
+              and real-world opportunities.
+            </p>
+          </div>
+
+          <div class="step">
+            <div class="number">03</div>
+            <h3>Roadmap</h3>
+            <p>
+              Build a personal plan
+              with clear milestones.
+            </p>
+          </div>
+
+          <div class="step">
+            <div class="number">04</div>
+            <h3>Monitor</h3>
+            <p>
+              Review progress and adjust
+              as goals evolve.
+            </p>
+          </div>
+
+          <div class="step">
+            <div class="number">05</div>
+            <h3>Apply</h3>
+            <p>
+              Take confident steps
+              toward what comes next.
+            </p>
+          </div>
+
         </div>
-        <p class="approach-note">Progress, not pressure. Possibility, not a prescribed path.</p>
+
+        <p class="approach-note">
+          Progress, not pressure.
+          Possibility, not a prescribed path.
+        </p>
+
       </div>
     </section>
 
+    <!-- SERVICES -->
+
     <section class="section services" id="services">
       <div class="container">
+
         <div class="heading">
           <div class="eyebrow">Ways we can help</div>
+
           <h2>Support for every stage of the journey.</h2>
-          <p>Whether your family is just starting or looking for ongoing guidance, there is a place to begin.</p>
+
+          <p>
+            Whether your family is just starting
+            or looking for ongoing guidance,
+            there is a place to begin.
+          </p>
         </div>
+
         <div class="cards">
+
+          <!-- ASSESSMENT -->
+
           <article class="card">
-            <div class="card-label">Start here</div><h3>Personalized Roadmap Assessment</h3>
-            <div class="price">$450 <small>one time</small></div>
-            <p>A student and family discovery session followed by a customized academic, experience, skills, and postsecondary roadmap.</p>
+            <div class="card-label">Start here</div>
+
+            <h3>Personalized Roadmap Assessment</h3>
+
+            <div class="price">
+              $450 <small>one time</small>
+            </div>
+
+            <p>
+              A student and family discovery session
+              followed by a customized academic,
+              experience, skills, and postsecondary roadmap.
+            </p>
+
             <ul>
               <li>Student and family discovery</li>
               <li>Strengths and interests</li>
               <li>Personalized roadmap</li>
             </ul>
-            <a class="button button-secondary" href="#consultation">Learn More</a>
+
+            <a class="button button-secondary"
+               href="#consultation">
+              Learn More
+            </a>
           </article>
 
+          <!-- ESSENTIAL GUIDANCE -->
+
           <article class="card featured">
-            <div class="card-label">Ongoing guidance</div><h3>Essential Guidance</h3>
-            <div class="price">$175 <small>/ month</small></div>
-            <p>Ongoing support to help your student stay focused and your family stay informed.</p>
+            <div class="card-label">Ongoing guidance</div>
+
+            <h3>Essential Guidance</h3>
+
+            <div class="price">
+              $175 <small>/ month</small>
+            </div>
+
+            <p>
+              Ongoing support to help your student
+              stay focused and your family stay informed.
+            </p>
+
             <ul>
               <li>Monthly 45-minute student session</li>
               <li>Monthly parent update</li>
               <li>Quarterly roadmap review</li>
               <li>Academic, college, and career planning</li>
             </ul>
-            <a class="button button-primary" href="#consultation">Learn More</a>
+
+            <a class="button button-primary"
+               href="#consultation">
+              Learn More
+            </a>
           </article>
 
+          <!-- PREMIER NAVIGATOR -->
+
           <article class="card">
-            <div class="card-label">Expanded support</div><h3>Premier Navigator</h3>
-            <div class="price">$350 <small>/ month</small></div>
-            <p>More individualized support for students and families who want deeper planning.</p>
+            <div class="card-label">Expanded support</div>
+
+            <h3>Premier Navigator</h3>
+
+            <div class="price">
+              $350 <small>/ month</small>
+            </div>
+
+            <p>
+              More individualized support for
+              students and families who want
+              deeper planning.
+            </p>
+
             <ul>
               <li>Monthly 60-minute student session</li>
               <li>Additional 20-minute monthly check-in</li>
@@ -271,31 +890,96 @@ footer img {
               <li>Deeper college and career mapping</li>
               <li>Parent strategy meetings</li>
             </ul>
-            <a class="button button-secondary" href="#consultation">Learn More</a>
+
+            <a class="button button-secondary"
+               href="#consultation">
+              Learn More
+            </a>
           </article>
+
         </div>
-        <div class="special"><strong>Specialized support available:</strong> Homeschool curriculum planning, transcript development, and additional application support.</div>
+
+        <div class="special">
+          <strong>Specialized support available:</strong>
+          Homeschool curriculum planning,
+          transcript development,
+          and additional application support.
+        </div>
+
       </div>
     </section>
+
+    <!-- CONSULTATION -->
 
     <section class="consultation" id="consultation">
       <div class="container">
-        <div class="eyebrow">Come as you are, questions and all</div>
-        <h2>Wondering where to begin?<br>We can figure it out together.</h2>
-        <p>Start with a free 30-minute consultation. Tell us about your student, ask questions, and see how we can help your family move forward.</p>
 
-        <!-- Business consultation email -->
-        <a class="button button-primary" href="mailto:ccrscholarsinfo@gmail.com?subject=Free%2030-Minute%20Consultation">Schedule a Free Consultation</a>
+        <div class="eyebrow">
+          Come as you are, questions and all
+        </div>
+
+        <h2>
+          Wondering where to begin?<br>
+          We can figure it out together.
+        </h2>
+
+        <p>
+          Start with a free 30-minute consultation.
+          Tell us about your student, ask questions,
+          and see how we can help your family move forward.
+        </p>
+
+        <a class="button button-primary"
+           href="mailto:ccrscholarsinfo@gmail.com?subject=Free%2030-Minute%20Consultation">
+          Schedule a Free Consultation
+        </a>
+
       </div>
     </section>
+
   </main>
 
+  <!-- UPDATED FOOTER -->
+
   <footer>
-    <div class="container foot">
-      <img src="ccrscholars-logo.png" alt="CCR Scholars logo">
-      <p>Family Supported. Student Driven. Future Focused.</p>
-      <p>© 2026 College &amp; Career Roadmap Scholars</p>
+    <div class="container">
+
+      <div class="foot">
+
+        <img src="ccrscholars-logo.png"
+             alt="CCR Scholars compass and graduation cap logo">
+
+        <div class="footer-info">
+          <h3>College &amp; Career Roadmap Scholars</h3>
+
+          <p>
+            <strong>
+              Family Supported. Student Driven. Future Focused.
+            </strong>
+          </p>
+
+          <p>
+            Helping students discover their strengths,
+            explore possibilities, and find their own
+            path forward.
+          </p>
+        </div>
+
+        <div class="footer-contact">
+          <a href="mailto:ccrscholarsinfo@gmail.com">
+            Contact Us
+          </a>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        © 2026 College &amp; Career Roadmap Scholars.
+        All rights reserved.
+      </div>
+
     </div>
   </footer>
+
 </body>
 </html>
