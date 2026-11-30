@@ -28,6 +28,7 @@
 
     html {
       scroll-behavior: smooth;
+      scrollbar-gutter: stable;
     }
 
     body {
@@ -101,10 +102,15 @@
       color: var(--navy);
     }
 
+    a:focus-visible {
+      outline: 3px solid var(--orange);
+      outline-offset: 4px;
+    }
+
     /* HEADER */
 
     header {
-      background: rgba(255,250,244,.97);
+      background: var(--cream);
       border-bottom: 1px solid var(--border);
     }
 
@@ -146,9 +152,15 @@
     .links {
       display: flex;
       align-items: center;
-      gap: 26px;
+      gap: 22px;
       font-size: 13px;
       font-weight: 600;
+      flex-wrap: wrap;
+    }
+
+    .links .button {
+      padding: 13px 25px;
+      border: 1px solid var(--orange);
     }
 
     .links a:not(.button):hover {
@@ -428,7 +440,7 @@
       margin: 0 auto 26px;
     }
 
-    /* NEW FOOTER */
+    /* FOOTER */
 
     footer {
       background: #f4f6f0;
@@ -520,13 +532,13 @@
       }
 
       .brand img {
-        width: 112px;
-        height: 112px;
+        width: 95px;
+        height: 95px;
       }
 
       .links {
         flex-wrap: wrap;
-        gap: 12px;
+        gap: 14px;
       }
 
       .hero {
@@ -587,7 +599,7 @@
   <header>
     <div class="container nav">
 
-      <a class="brand" href="#home">
+      <a class="brand" href="index.html">
         <img src="ccrscholars-logo.png"
              alt="College and Career Roadmap Scholars logo">
 
@@ -599,6 +611,7 @@
       </a>
 
       <nav class="links" aria-label="Main navigation">
+        <a href="index.html" aria-current="page">Home</a>
         <a href="about.html">Our Story</a>
         <a href="approach.html">Our Approach</a>
         <a href="services.html">How We Help</a>
@@ -641,7 +654,7 @@
             </a>
 
             <a class="button button-secondary"
-               href="#approach">
+               href="approach.html">
               See How It Works
             </a>
           </div>
@@ -832,7 +845,7 @@
             </ul>
 
             <a class="button button-secondary"
-               href="#consultation">
+               href="services.html#assessment">
               Learn More
             </a>
           </article>
@@ -861,7 +874,7 @@
             </ul>
 
             <a class="button button-primary"
-               href="#consultation">
+               href="services.html#plans">
               Learn More
             </a>
           </article>
@@ -892,7 +905,7 @@
             </ul>
 
             <a class="button button-secondary"
-               href="#consultation">
+               href="services.html#plans">
               Learn More
             </a>
           </article>
@@ -939,7 +952,7 @@
 
   </main>
 
-  <!-- UPDATED FOOTER -->
+  <!-- FOOTER -->
 
   <footer>
     <div class="container">
