@@ -28,6 +28,7 @@
 
     html {
       scroll-behavior: smooth;
+      scrollbar-gutter: stable;
     }
 
     body {
@@ -99,6 +100,7 @@
 
     .button:hover {
       background: #b85d2c;
+      color: white;
     }
 
     .button.outline {
@@ -109,6 +111,12 @@
 
     .button.outline:hover {
       background: var(--sage);
+      color: var(--navy);
+    }
+
+    a:focus-visible {
+      outline: 3px solid var(--orange);
+      outline-offset: 4px;
     }
 
     /* HEADER */
@@ -122,14 +130,14 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 25px;
-      padding: 13px 0;
+      gap: 24px;
+      padding: 15px 0;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 8px;
     }
 
     .brand img {
@@ -142,7 +150,7 @@
     .brand span {
       font-size: 13px;
       line-height: 1.35;
-      letter-spacing: .03em;
+      letter-spacing: .035em;
       font-weight: 700;
     }
 
@@ -150,7 +158,7 @@
       display: block;
       color: #8a806f;
       font-size: 10px;
-      margin-top: 5px;
+      margin-top: 4px;
     }
 
     nav {
@@ -166,7 +174,7 @@
       color: var(--orange);
     }
 
-    nav .button:hover {
+    nav a.button:hover {
       color: white;
     }
 
@@ -424,7 +432,7 @@
 
     .foot {
       display: grid;
-      grid-template-columns: 125px minmax(0,1fr) auto;
+      grid-template-columns: 125px minmax(0, 1fr) auto;
       gap: 28px;
       align-items: center;
     }
@@ -485,6 +493,15 @@
     /* MOBILE */
 
     @media (max-width: 700px) {
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      nav {
+        gap: 14px;
+      }
+
       .hero,
       .section,
       .closing {
@@ -506,10 +523,6 @@
       .brand img {
         width: 95px;
         height: 95px;
-      }
-
-      nav {
-        gap: 14px;
       }
 
       .assessment,
@@ -653,7 +666,6 @@
         </div>
 
         <div class="assessment">
-
           <div class="eyebrow">
             Personalized Roadmap Assessment
           </div>
@@ -677,8 +689,8 @@
           <a class="button" href="#consultation">
             Ask About Getting Started
           </a>
-
         </div>
+
       </div>
     </section>
 
@@ -803,6 +815,7 @@
                  alt="Family discussing a student's plans">
 
             <div class="path-copy">
+
               <div class="eyebrow">Grades 8–10</div>
 
               <h3>Early Exploration &amp; Planning</h3>
@@ -813,8 +826,8 @@
                 and build a roadmap that can grow
                 throughout high school.
               </p>
-            </div>
 
+            </div>
           </article>
 
           <article class="path">
@@ -823,6 +836,7 @@
                  alt="Older students planning together with a laptop">
 
             <div class="path-copy">
+
               <div class="eyebrow">Grades 11–12</div>
 
               <h3>
@@ -836,12 +850,11 @@
                 Specialized application help is
                 available separately as needed.
               </p>
-            </div>
 
+            </div>
           </article>
 
         </div>
-
       </div>
     </section>
 
@@ -884,7 +897,6 @@
           </p>
 
         </div>
-
       </div>
     </section>
 
