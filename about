@@ -1,0 +1,744 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Meet the people behind College & Career Roadmap Scholars and learn why personalized guidance matters.">
+  <title>Our Story | College & Career Roadmap Scholars</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #173a50;
+      --orange: #d9793d;
+      --sage: #8ea892;
+      --cream: #fffaf4;
+      --sand: #f8f1e8;
+      --muted: #596d78;
+      --border: #eaded0;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--navy);
+      background: var(--cream);
+      font: 16px/1.75 'DM Sans', Arial, sans-serif;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: min(1140px, calc(100% - 44px));
+      margin: auto;
+    }
+
+    h1, h2, h3 {
+      font-family: Fraunces, Georgia, serif;
+      font-weight: 500;
+      letter-spacing: -.025em;
+      line-height: 1.18;
+    }
+
+    h1 {
+      font-size: clamp(42px, 5vw, 66px);
+      margin: 16px 0 24px;
+    }
+
+    h2 {
+      font-size: clamp(30px, 3.6vw, 45px);
+      margin: 12px 0 18px;
+    }
+
+    h3 {
+      font-size: 26px;
+      margin: 0 0 12px;
+    }
+
+    p { color: var(--muted); }
+
+    .eyebrow {
+      color: #a85a30;
+      font-size: 12px;
+      letter-spacing: .16em;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 13px 25px;
+      border-radius: 40px;
+      background: var(--orange);
+      color: white;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .button:hover {
+      background: #b85d2c;
+    }
+
+    /* HEADER AND NAVIGATION */
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: var(--cream);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 26px;
+      padding: 13px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand img {
+      width: 122px;
+      height: 122px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .brand span {
+      font-weight: 700;
+      font-size: 13px;
+      line-height: 1.4;
+      letter-spacing: .03em;
+    }
+
+    .brand small {
+      display: block;
+      font-size: 10px;
+      color: #8a806f;
+      margin-top: 5px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    nav a:hover { color: var(--orange); }
+
+    nav .button:hover { color: white; }
+
+    /* PAGE INTRODUCTION */
+
+    .intro {
+      padding: 92px 0 96px;
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1.12fr .88fr;
+      align-items: center;
+      gap: 85px;
+    }
+
+    .intro p {
+      font-size: 17px;
+      max-width: 620px;
+    }
+
+    .quote-panel {
+      background: #edf1e9;
+      padding: 52px 43px;
+      border-radius: 16px;
+    }
+
+    .quote-panel .line {
+      width: 56px;
+      height: 3px;
+      background: var(--orange);
+      margin-bottom: 25px;
+    }
+
+    .quote-panel p {
+      font: 500 clamp(24px, 2.5vw, 33px)/1.35 Fraunces, Georgia, serif;
+      color: var(--navy);
+      margin: 0;
+    }
+
+    .quote-panel small {
+      display: block;
+      margin-top: 24px;
+      color: #64766d;
+      font-size: 12px;
+      letter-spacing: .05em;
+    }
+
+    /* OUR MISSION */
+
+    .mission {
+      background: white;
+      padding: 85px 0;
+    }
+
+    .mission-grid {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 100px;
+      align-items: start;
+    }
+
+    .mission p { margin-top: 0; }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 32px;
+    }
+
+    .pillar {
+      border-top: 2px solid #b7c9b7;
+      padding-top: 17px;
+    }
+
+    .pillar strong {
+      color: var(--navy);
+      font-size: 14px;
+    }
+
+    .pillar p {
+      font-size: 13px;
+      margin: 6px 0 0;
+    }
+
+    /* MEET THE TEAM */
+
+    .team {
+      padding: 94px 0;
+      background: var(--sand);
+    }
+
+    .section-heading {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 47px;
+    }
+
+    .people {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+    }
+
+    .person {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 34px;
+    }
+
+    .avatar {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: #e4ebe3;
+      color: #54715e;
+      font: 500 29px Fraunces, Georgia, serif;
+      margin-bottom: 24px;
+    }
+
+    .person:nth-child(2) .avatar {
+      background: #faeadd;
+      color: #ad6438;
+    }
+
+    .role {
+      color: #a85a30;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .person p {
+      font-size: 14px;
+      margin: 0 0 15px;
+    }
+
+    .person p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* CONSULTATION */
+
+    .closing {
+      text-align: center;
+      padding: 84px 0;
+      background: #e8eee5;
+    }
+
+    .closing .container {
+      max-width: 740px;
+    }
+
+    .closing p {
+      max-width: 600px;
+      margin: 0 auto 27px;
+    }
+
+    /* FOOTER */
+
+    footer {
+      background: #f4f6f0;
+      border-top: 1px solid #cbd8cc;
+      padding: 43px 0 22px;
+    }
+
+    .foot {
+      display: grid;
+      grid-template-columns: 125px minmax(0, 1fr) auto;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .foot img {
+      width: 125px;
+      height: 125px;
+      object-fit: contain;
+    }
+
+    .footer-info h3 {
+      font-size: 23px;
+      margin: 0 0 8px;
+    }
+
+    .footer-info p {
+      font-size: 13px;
+      margin: 5px 0;
+    }
+
+    .footer-contact {
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .footer-bottom {
+      margin-top: 25px;
+      border-top: 1px solid #cbd8cc;
+      padding-top: 18px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* TABLET */
+
+    @media (max-width: 850px) {
+      .nav { flex-wrap: wrap; }
+      nav { flex-wrap: wrap; gap: 15px; }
+      .intro-grid, .mission-grid { gap: 35px; }
+
+      .foot {
+        grid-template-columns: 100px 1fr;
+      }
+
+      .footer-contact {
+        grid-column: 2;
+      }
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 700px) {
+      .intro, .team { padding: 60px 0; }
+      .mission, .closing { padding: 65px 0; }
+
+      .intro-grid,
+      .mission-grid,
+      .people {
+        grid-template-columns: 1fr;
+      }
+
+      .quote-panel { padding: 34px 26px; }
+      .pillars { grid-template-columns: 1fr; }
+      .brand img { width: 95px; height: 95px; }
+      .person { padding: 26px; }
+
+      .foot {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+        gap: 15px;
+      }
+
+      .foot img {
+        width: 125px;
+        height: 125px;
+      }
+
+      .footer-contact {
+        grid-column: 1;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+
+  <header>
+    <div class="container nav">
+
+      <a class="brand" href="index.html">
+        <img src="ccrscholars-logo.png"
+             alt="CCR Scholars logo">
+
+        <span>
+          COLLEGE &amp; CAREER<br>
+          ROADMAP SCHOLARS
+          <small>FAMILY SUPPORTED · STUDENT DRIVEN</small>
+        </span>
+      </a>
+
+      <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html" aria-current="page">Our Story</a>
+        <a href="index.html#approach">Our Approach</a>
+        <a href="index.html#services">How We Help</a>
+        <a class="button" href="index.html#consultation">
+          Let's Talk
+        </a>
+      </nav>
+
+    </div>
+  </header>
+
+  <main>
+
+    <!-- OUR STORY INTRO -->
+
+    <section class="intro">
+      <div class="container intro-grid">
+
+        <div>
+          <div class="eyebrow">Our Story</div>
+
+          <h1>
+            Every student has a story.
+            We help them discover where it can lead.
+          </h1>
+
+          <p>
+            The years between middle school and graduation
+            are full of questions. What am I good at?
+            What do I enjoy? What comes after high school?
+          </p>
+
+          <p>
+            At College &amp; Career Roadmap Scholars,
+            we believe students deserve the time,
+            support, and encouragement to explore
+            those questions without feeling that
+            they need to have every answer today.
+          </p>
+        </div>
+
+        <div class="quote-panel">
+          <div class="line"></div>
+
+          <p>
+            There is no single right path.
+            There is a path that makes sense
+            for each student.
+          </p>
+
+          <small>
+            FAMILY SUPPORTED. STUDENT DRIVEN.
+            FUTURE FOCUSED.
+          </small>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- MISSION -->
+
+    <section class="mission">
+      <div class="container mission-grid">
+
+        <div>
+          <div class="eyebrow">Why We Do This</div>
+
+          <h2>
+            A more personal kind of guidance.
+          </h2>
+        </div>
+
+        <div>
+          <p>
+            Our goal is to help students understand
+            themselves, discover opportunities,
+            and make informed decisions about
+            their education and future careers.
+            We work with families as partners,
+            while keeping students at the center
+            of their own plans.
+          </p>
+
+          <p>
+            We do more than talk about college
+            applications. We help students connect
+            their strengths and interests to courses,
+            experiences, skills, and possibilities
+            that can shape their next steps.
+          </p>
+
+          <div class="pillars">
+
+            <div class="pillar">
+              <strong>Start with the student</strong>
+              <p>
+                Listen first, then build a plan
+                around the individual.
+              </p>
+            </div>
+
+            <div class="pillar">
+              <strong>Include the family</strong>
+              <p>
+                Make sure parents understand
+                the process and progress.
+              </p>
+            </div>
+
+            <div class="pillar">
+              <strong>Keep the roadmap flexible</strong>
+              <p>
+                Adjust the plan as interests,
+                goals, and opportunities change.
+              </p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MEET THE PEOPLE BEHIND CCR SCHOLARS -->
+
+    <section class="team">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">
+            The People Behind CCR Scholars
+          </div>
+
+          <h2>
+            Guidance grounded in experience
+            and a genuine interest in students.
+          </h2>
+
+          <p>
+            Our backgrounds bring together education,
+            program development, career exploration,
+            and an understanding of the different
+            paths students may take.
+          </p>
+        </div>
+
+        <div class="people">
+
+          <!-- DR. SOPHIA ISAAC -->
+
+          <article class="person">
+
+            <div class="avatar" aria-hidden="true">SI</div>
+
+            <h3>Dr. Sophia Isaac</h3>
+
+            <div class="role">
+              Educator · Author
+            </div>
+
+            <p>
+              Dr. Sophia Isaac brings a thoughtful
+              perspective on education, identity,
+              and the experiences that shape an
+              individual's choices. Her work
+              explores the connections between
+              culture, personal experience,
+              and the possibilities people see
+              for their futures.
+            </p>
+
+            <p>
+              She is the author of
+              <em>
+                Straddled Between Two Cultures:
+                A Personal Journey
+              </em>,
+              a book about navigating identity,
+              family expectations, and life
+              between cultures.
+            </p>
+
+            <p>
+              At CCR Scholars, we value the belief
+              that understanding who students are
+              is an important part of helping
+              them decide where they want to go.
+            </p>
+
+          </article>
+
+          <!-- ROSETTA LILLY -->
+
+          <article class="person">
+
+            <div class="avatar" aria-hidden="true">RL</div>
+
+            <h3>Rosetta L. Lilly, MS, MA</h3>
+
+            <div class="role">
+              Education &amp; Curriculum Leadership
+            </div>
+
+            <p>
+              Rosetta brings more than 15 years
+              of experience in education,
+              spanning teaching, online program
+              leadership, curriculum development,
+              and student success.
+            </p>
+
+            <p>
+              She led the development and launch
+              of four online academic programs,
+              worked with faculty to connect
+              coursework to career-ready skills,
+              and helped students turn their learning
+              into meaningful, real-world projects.
+            </p>
+
+            <p>
+              Her approach focuses on practical
+              planning, encouraging students
+              to discover their strengths,
+              explore options, and develop
+              the confidence to take their
+              next steps.
+            </p>
+
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- FREE CONSULTATION -->
+
+    <section class="closing">
+      <div class="container">
+
+        <div class="eyebrow">
+          Let's Begin With a Conversation
+        </div>
+
+        <h2>
+          Your student's future deserves
+          a thoughtful start.
+        </h2>
+
+        <p>
+          Whether your family is exploring
+          possibilities or ready for a clearer
+          plan, we would welcome the opportunity
+          to learn about your student and answer
+          your questions.
+        </p>
+
+        <a class="button"
+           href="mailto:ccrscholarsinfo@gmail.com?subject=Free%2030-Minute%20Consultation">
+          Schedule a Free Consultation
+        </a>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer>
+    <div class="container">
+
+      <div class="foot">
+
+        <img src="ccrscholars-logo.png"
+             alt="CCR Scholars logo">
+
+        <div class="footer-info">
+
+          <h3>
+            College &amp; Career Roadmap Scholars
+          </h3>
+
+          <p>
+            <strong>
+              Family Supported. Student Driven.
+              Future Focused.
+            </strong>
+          </p>
+
+          <p>
+            Helping students discover their strengths,
+            explore possibilities, and find
+            their own path forward.
+          </p>
+
+        </div>
+
+        <a class="footer-contact"
+           href="mailto:ccrscholarsinfo@gmail.com">
+          Contact Us
+        </a>
+
+      </div>
+
+      <div class="footer-bottom">
+        © 2026 College &amp; Career Roadmap Scholars.
+        All rights reserved.
+      </div>
+
+    </div>
+  </footer>
+
+</body>
+</html>
