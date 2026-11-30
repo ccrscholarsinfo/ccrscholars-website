@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Meet the people behind College & Career Roadmap Scholars and learn why personalized guidance matters.">
-  <title>Our Story | College & Career Roadmap Scholars</title>
+  <title>Our Story | College &amp; Career Roadmap Scholars</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -90,15 +90,19 @@
     .button {
       display: inline-block;
       padding: 13px 25px;
+      border: 1px solid var(--orange);
       border-radius: 40px;
       background: var(--orange);
       color: white;
       font-size: 13px;
       font-weight: 700;
+      text-align: center;
     }
 
     .button:hover {
       background: #b85d2c;
+      border-color: #b85d2c;
+      color: white;
     }
 
     a:focus-visible {
@@ -163,6 +167,10 @@
 
     nav .button:hover {
       color: white;
+    }
+
+    nav [aria-current="page"] {
+      color: #a85a30;
     }
 
     /* PAGE INTRODUCTION */
@@ -367,6 +375,10 @@
       text-underline-offset: 4px;
     }
 
+    .footer-contact:hover {
+      color: var(--orange);
+    }
+
     .footer-bottom {
       margin-top: 25px;
       border-top: 1px solid #cbd8cc;
@@ -384,7 +396,6 @@
       }
 
       nav {
-        flex-wrap: wrap;
         gap: 15px;
       }
 
@@ -405,6 +416,15 @@
     /* MOBILE */
 
     @media (max-width: 700px) {
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      nav {
+        gap: 14px;
+      }
+
       .intro,
       .team {
         padding: 60px 0;
@@ -454,6 +474,12 @@
         grid-column: 1;
       }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
   </style>
 </head>
 
@@ -478,15 +504,30 @@
       </a>
 
       <nav aria-label="Main navigation">
+
         <a href="index.html">Home</a>
+
         <a href="about.html" aria-current="page">
           Our Story
         </a>
-        <a href="approach.html">Our Approach</a>
-        <a href="services.html">How We Help</a>
-        <a class="button" href="#consultation">
+
+        <a href="approach.html">
+          Our Approach
+        </a>
+
+        <a href="services.html">
+          How We Help
+        </a>
+
+        <a href="contact.html">
+          Contact Us
+        </a>
+
+        <a class="button"
+           href="contact.html#contact-form">
           Let's Talk
         </a>
+
       </nav>
 
     </div>
@@ -500,7 +541,9 @@
       <div class="container intro-grid">
 
         <div>
-          <div class="eyebrow">Our Story</div>
+          <div class="eyebrow">
+            Our Story
+          </div>
 
           <h1>
             Every student has a story.
@@ -546,7 +589,9 @@
       <div class="container mission-grid">
 
         <div>
-          <div class="eyebrow">Why We Do This</div>
+          <div class="eyebrow">
+            Why We Do This
+          </div>
 
           <h2>
             A more personal kind of guidance.
@@ -600,8 +645,8 @@
             </div>
 
           </div>
-
         </div>
+
       </div>
     </section>
 
@@ -685,7 +730,9 @@
               RL
             </div>
 
-            <h3>Rosetta L. Lilly, MS, MA</h3>
+            <h3>
+              Rosetta L. Lilly, MS, MA
+            </h3>
 
             <div class="role">
               Education &amp; Curriculum Leadership
@@ -746,7 +793,7 @@
         </p>
 
         <a class="button"
-           href="mailto:ccrscholarsinfo@gmail.com?subject=Free%2030-Minute%20Consultation">
+           href="contact.html#contact-form">
           Schedule a Free Consultation
         </a>
 
@@ -787,7 +834,7 @@
         </div>
 
         <a class="footer-contact"
-           href="mailto:ccrscholarsinfo@gmail.com">
+           href="contact.html#contact-form">
           Contact Us
         </a>
 
