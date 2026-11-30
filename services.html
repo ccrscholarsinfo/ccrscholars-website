@@ -96,6 +96,7 @@
       font-weight: 700;
       font-size: 13px;
       border: 1px solid var(--orange);
+      text-align: center;
     }
 
     .button:hover {
@@ -460,6 +461,10 @@
       font-weight: 700;
     }
 
+    .footer-contact:hover {
+      color: var(--orange);
+    }
+
     .footer-bottom {
       border-top: 1px solid #cbd8cc;
       margin-top: 25px;
@@ -551,6 +556,12 @@
         grid-column: 1;
       }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
   </style>
 </head>
 
@@ -579,7 +590,8 @@
         <a href="services.html" aria-current="page">
           How We Help
         </a>
-        <a class="button" href="#consultation">
+        <a href="contact.html">Contact Us</a>
+        <a class="button" href="contact.html#contact-form">
           Let's Talk
         </a>
       </nav>
@@ -686,7 +698,7 @@
             <li>Personalized academic and postsecondary roadmap</li>
           </ul>
 
-          <a class="button" href="#consultation">
+          <a class="button" href="contact.html#contact-form">
             Ask About Getting Started
           </a>
         </div>
@@ -742,7 +754,7 @@
               <li>Academic, college, and career planning</li>
             </ul>
 
-            <a class="button outline" href="#consultation">
+            <a class="button outline" href="contact.html#contact-form">
               Ask About Essential Guidance
             </a>
 
@@ -777,7 +789,7 @@
               <li>Parent strategy meetings</li>
             </ul>
 
-            <a class="button" href="#consultation">
+            <a class="button" href="contact.html#contact-form">
               Ask About Premier Navigator
             </a>
 
@@ -922,7 +934,7 @@
         </p>
 
         <a class="button"
-           href="mailto:ccrscholarsinfo@gmail.com?subject=Free%2030-Minute%20Consultation">
+           href="contact.html#contact-form">
           Schedule a Free 30-Minute Consultation
         </a>
 
@@ -963,7 +975,7 @@
         </div>
 
         <a class="footer-contact"
-           href="mailto:ccrscholarsinfo@gmail.com">
+           href="contact.html#contact-form">
           Contact Us
         </a>
 
