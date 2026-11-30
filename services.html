@@ -1,0 +1,969 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore personalized roadmap assessments, ongoing academic and career guidance, and specialized support from College & Career Roadmap Scholars.">
+  <title>How We Help | College &amp; Career Roadmap Scholars</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #173a50;
+      --orange: #d9793d;
+      --cream: #fffaf4;
+      --sand: #f8f1e8;
+      --muted: #596d78;
+      --line: #eaded0;
+      --sage: #e8eee5;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--navy);
+      font: 16px/1.7 'DM Sans', Arial, sans-serif;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    p {
+      color: var(--muted);
+    }
+
+    h1, h2, h3 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 500;
+      line-height: 1.2;
+      letter-spacing: -.025em;
+    }
+
+    h1 {
+      font-size: clamp(42px, 5vw, 65px);
+      margin: 15px 0 22px;
+    }
+
+    h2 {
+      font-size: clamp(31px, 3.6vw, 45px);
+      margin: 10px 0 19px;
+    }
+
+    h3 {
+      font-size: 25px;
+      margin: 0 0 12px;
+    }
+
+    .container {
+      width: min(1140px, calc(100% - 44px));
+      margin: auto;
+    }
+
+    .eyebrow {
+      color: #a85a30;
+      font-size: 12px;
+      letter-spacing: .16em;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .button {
+      display: inline-block;
+      background: var(--orange);
+      color: white;
+      padding: 13px 25px;
+      border-radius: 40px;
+      font-weight: 700;
+      font-size: 13px;
+      border: 1px solid var(--orange);
+    }
+
+    .button:hover {
+      background: #b85d2c;
+    }
+
+    .button.outline {
+      color: var(--navy);
+      background: transparent;
+      border-color: var(--navy);
+    }
+
+    .button.outline:hover {
+      background: var(--sage);
+    }
+
+    /* HEADER */
+
+    header {
+      background: var(--cream);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 25px;
+      padding: 13px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .brand img {
+      width: 122px;
+      height: 122px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .brand span {
+      font-size: 13px;
+      line-height: 1.35;
+      letter-spacing: .03em;
+      font-weight: 700;
+    }
+
+    .brand small {
+      display: block;
+      color: #8a806f;
+      font-size: 10px;
+      margin-top: 5px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 22px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    nav a:hover {
+      color: var(--orange);
+    }
+
+    nav .button:hover {
+      color: white;
+    }
+
+    nav [aria-current="page"] {
+      color: #a85a30;
+    }
+
+    /* HERO */
+
+    .hero {
+      padding: 78px 0 83px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.07fr .93fr;
+      align-items: center;
+      gap: 64px;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--orange);
+    }
+
+    .hero p {
+      max-width: 570px;
+      font-size: 17px;
+    }
+
+    .hero-photo {
+      width: 100%;
+      height: 405px;
+      object-fit: cover;
+      border-radius: 15px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 27px 0 0;
+    }
+
+    /* ASSESSMENT */
+
+    .section {
+      padding: 87px 0;
+    }
+
+    .heading {
+      max-width: 780px;
+      text-align: center;
+      margin: 0 auto 40px;
+    }
+
+    .process {
+      background: white;
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .assessment {
+      border: 1px solid #d4dfd3;
+      background: #f2f6f0;
+      border-radius: 16px;
+      padding: 36px;
+    }
+
+    .assessment .price {
+      margin: 10px 0;
+      font: 500 42px 'Fraunces', Georgia, serif;
+      color: var(--navy);
+    }
+
+    .price small {
+      font: 13px 'DM Sans', sans-serif;
+      color: var(--muted);
+    }
+
+    .assessment ul,
+    .plan ul {
+      list-style: none;
+      padding: 0;
+      margin: 19px 0 25px;
+    }
+
+    .assessment li,
+    .plan li {
+      margin: 11px 0;
+      padding-left: 25px;
+      position: relative;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .assessment li::before,
+    .plan li::before {
+      content: '✓';
+      color: #5b8668;
+      position: absolute;
+      left: 0;
+      font-weight: 700;
+    }
+
+    .note {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* MONTHLY GUIDANCE PLANS */
+
+    .plans {
+      background: var(--sand);
+    }
+
+    .plan-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 25px;
+    }
+
+    .plan {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 35px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .plan.highlight {
+      background: #f3f6f0;
+      border-color: #c9d7c8;
+    }
+
+    .plan .price {
+      margin: 4px 0 5px;
+      font: 500 39px 'Fraunces', Georgia, serif;
+    }
+
+    .plan ul {
+      flex: 1;
+      border-top: 1px solid var(--line);
+      padding-top: 15px;
+    }
+
+    .plan .button {
+      align-self: flex-start;
+    }
+
+    .plan p {
+      margin: 0 0 13px;
+    }
+
+    /* TWO PATHWAYS */
+
+    .pathways {
+      background: white;
+    }
+
+    .path-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 25px;
+    }
+
+    .path {
+      background: #fffdfa;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      overflow: hidden;
+    }
+
+    .path img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .path-copy {
+      padding: 28px 30px;
+    }
+
+    .path-copy h3 {
+      margin: 9px 0;
+    }
+
+    .path-copy p {
+      margin: 0;
+      font-size: 14px;
+    }
+
+    /* SPECIALIZED SUPPORT */
+
+    .special {
+      background: var(--cream);
+    }
+
+    .special-grid {
+      display: grid;
+      grid-template-columns: .95fr 1.05fr;
+      gap: 65px;
+      align-items: center;
+    }
+
+    .special ul {
+      padding-left: 22px;
+      color: var(--muted);
+    }
+
+    .special li {
+      margin: 12px 0;
+    }
+
+    .aside {
+      background: #fff3e7;
+      padding: 31px;
+      border-radius: 15px;
+    }
+
+    .aside h3 {
+      font-size: 25px;
+    }
+
+    /* CONSULTATION */
+
+    .closing {
+      background: var(--sage);
+      padding: 78px 0;
+      text-align: center;
+    }
+
+    .closing .container {
+      max-width: 750px;
+    }
+
+    .closing p {
+      margin: 0 auto 25px;
+      max-width: 610px;
+    }
+
+    /* FOOTER */
+
+    footer {
+      background: #f4f6f0;
+      border-top: 1px solid #cbd8cc;
+      padding: 43px 0 22px;
+    }
+
+    .foot {
+      display: grid;
+      grid-template-columns: 125px minmax(0,1fr) auto;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .foot img {
+      width: 125px;
+      height: 125px;
+      object-fit: contain;
+    }
+
+    .footer-info h3 {
+      margin: 0 0 8px;
+      font-size: 23px;
+    }
+
+    .footer-info p {
+      font-size: 13px;
+      margin: 5px 0;
+    }
+
+    .footer-contact {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #cbd8cc;
+      margin-top: 25px;
+      padding-top: 18px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* TABLET */
+
+    @media (max-width: 850px) {
+      .nav {
+        flex-wrap: wrap;
+      }
+
+      .hero-grid,
+      .special-grid {
+        gap: 28px;
+      }
+
+      .foot {
+        grid-template-columns: 100px 1fr;
+      }
+
+      .footer-contact {
+        grid-column: 2;
+      }
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 700px) {
+      .hero,
+      .section,
+      .closing {
+        padding: 58px 0;
+      }
+
+      .hero-grid,
+      .intro-grid,
+      .plan-grid,
+      .path-grid,
+      .special-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-photo {
+        height: 290px;
+      }
+
+      .brand img {
+        width: 95px;
+        height: 95px;
+      }
+
+      nav {
+        gap: 14px;
+      }
+
+      .assessment,
+      .plan {
+        padding: 26px;
+      }
+
+      .plan .button {
+        width: 100%;
+        text-align: center;
+      }
+
+      .foot {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        text-align: center;
+        justify-items: center;
+      }
+
+      .foot img {
+        width: 125px;
+        height: 125px;
+      }
+
+      .footer-contact {
+        grid-column: 1;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+
+  <header>
+    <div class="container nav">
+
+      <a class="brand" href="index.html">
+        <img src="ccrscholars-logo.png"
+             alt="CCR Scholars logo">
+
+        <span>
+          COLLEGE &amp; CAREER<br>
+          ROADMAP SCHOLARS
+          <small>FAMILY SUPPORTED · STUDENT DRIVEN</small>
+        </span>
+      </a>
+
+      <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">Our Story</a>
+        <a href="approach.html">Our Approach</a>
+        <a href="services.html" aria-current="page">
+          How We Help
+        </a>
+        <a class="button" href="#consultation">
+          Let's Talk
+        </a>
+      </nav>
+
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+
+    <section class="hero">
+      <div class="container hero-grid">
+
+        <div>
+          <div class="eyebrow">How We Help</div>
+
+          <h1>
+            Guidance for the journey,
+            <em>not just the destination.</em>
+          </h1>
+
+          <p>
+            Whether your student is exploring interests
+            in eighth grade or preparing for life after
+            high school, we help families turn questions
+            into a clear, personalized plan.
+          </p>
+
+          <p>
+            Start with a discovery and roadmap assessment.
+            From there, choose the level of ongoing
+            guidance that fits your family.
+          </p>
+
+          <div class="actions">
+            <a class="button" href="#assessment">
+              See Where to Start
+            </a>
+
+            <a class="button outline" href="#plans">
+              Explore Guidance Plans
+            </a>
+          </div>
+        </div>
+
+        <img class="hero-photo"
+             src="family-roadmap.jpg"
+             alt="Family and students working together on academic planning">
+
+      </div>
+    </section>
+
+    <!-- PERSONALIZED ROADMAP ASSESSMENT -->
+
+    <section class="section process" id="assessment">
+      <div class="container intro-grid">
+
+        <div>
+          <div class="eyebrow">Start Here</div>
+
+          <h2>First, we get to know your student.</h2>
+
+          <p>
+            Every roadmap begins with understanding
+            the student behind it. We explore strengths,
+            school experiences, interests, activities,
+            goals, and the questions your family
+            wants to answer.
+          </p>
+
+          <p>
+            Then we use what we learn to develop
+            a personalized roadmap covering academics,
+            experiences, skills, and possible paths
+            after high school.
+          </p>
+
+          <p class="note">
+            The assessment is the starting point for
+            both early planning and focused college
+            or career transition planning.
+          </p>
+        </div>
+
+        <div class="assessment">
+
+          <div class="eyebrow">
+            Personalized Roadmap Assessment
+          </div>
+
+          <div class="price">
+            $450 <small>one time</small>
+          </div>
+
+          <p>
+            A student and family discovery session
+            leading to a customized roadmap.
+          </p>
+
+          <ul>
+            <li>Student and family discovery</li>
+            <li>Academic strengths and areas for growth</li>
+            <li>Interests, experiences, and skills</li>
+            <li>Personalized academic and postsecondary roadmap</li>
+          </ul>
+
+          <a class="button" href="#consultation">
+            Ask About Getting Started
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- MONTHLY GUIDANCE PLANS -->
+
+    <section class="section plans" id="plans">
+      <div class="container">
+
+        <div class="heading">
+          <div class="eyebrow">Ongoing Guidance</div>
+
+          <h2>Choose the support that fits your family.</h2>
+
+          <p>
+            Our monthly plans build on your student's
+            roadmap and provide encouragement, planning,
+            and regular opportunities to revisit
+            what comes next.
+          </p>
+        </div>
+
+        <div class="plan-grid">
+
+          <!-- ESSENTIAL GUIDANCE -->
+
+          <article class="plan">
+
+            <div class="eyebrow">
+              Essential Guidance
+            </div>
+
+            <h3>
+              Keep making progress, one step at a time.
+            </h3>
+
+            <div class="price">
+              $175 <small>/ month</small>
+            </div>
+
+            <p>
+              Consistent planning and check-ins
+              for students and families.
+            </p>
+
+            <ul>
+              <li>One 45-minute one-on-one student session each month</li>
+              <li>Monthly parent update</li>
+              <li>Quarterly roadmap review</li>
+              <li>Academic, college, and career planning</li>
+            </ul>
+
+            <a class="button outline" href="#consultation">
+              Ask About Essential Guidance
+            </a>
+
+          </article>
+
+          <!-- PREMIER NAVIGATOR -->
+
+          <article class="plan highlight">
+
+            <div class="eyebrow">
+              Premier Navigator
+            </div>
+
+            <h3>
+              More time for deeper planning and support.
+            </h3>
+
+            <div class="price">
+              $350 <small>/ month</small>
+            </div>
+
+            <p>
+              Expanded individual guidance with
+              additional family collaboration.
+            </p>
+
+            <ul>
+              <li>One 60-minute one-on-one student session each month</li>
+              <li>One additional 20-minute monthly check-in</li>
+              <li>Detailed progress updates</li>
+              <li>Deeper college, major, and career mapping</li>
+              <li>Parent strategy meetings</li>
+            </ul>
+
+            <a class="button" href="#consultation">
+              Ask About Premier Navigator
+            </a>
+
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- TWO PATHWAYS -->
+
+    <section class="section pathways">
+      <div class="container">
+
+        <div class="heading">
+          <div class="eyebrow">Two Ways to Begin</div>
+
+          <h2>
+            We can meet your family wherever you are.
+          </h2>
+
+          <p>
+            Our guidance is personalized for your
+            student's stage, whether they have
+            several years to explore or are
+            approaching graduation.
+          </p>
+        </div>
+
+        <div class="path-grid">
+
+          <article class="path">
+
+            <img src="family-roadmap.jpg"
+                 alt="Family discussing a student's plans">
+
+            <div class="path-copy">
+              <div class="eyebrow">Grades 8–10</div>
+
+              <h3>Early Exploration &amp; Planning</h3>
+
+              <p>
+                Discover interests and strengths,
+                explore courses and experiences,
+                and build a roadmap that can grow
+                throughout high school.
+              </p>
+            </div>
+
+          </article>
+
+          <article class="path">
+
+            <img src="college-planning.jpg"
+                 alt="Older students planning together with a laptop">
+
+            <div class="path-copy">
+              <div class="eyebrow">Grades 11–12</div>
+
+              <h3>
+                College &amp; Career Transition Planning
+              </h3>
+
+              <p>
+                Focus on college and program research,
+                academic requirements, application
+                timelines, and next-step decisions.
+                Specialized application help is
+                available separately as needed.
+              </p>
+            </div>
+
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SPECIALIZED SUPPORT -->
+
+    <section class="section special">
+      <div class="container special-grid">
+
+        <div>
+          <div class="eyebrow">
+            Additional Ways We Help
+          </div>
+
+          <h2>
+            Every family's needs are a little different.
+          </h2>
+
+          <p>
+            Some students need help navigating a
+            nontraditional education path or organizing
+            a specific next step. We also offer specialized
+            support tailored to those situations.
+          </p>
+        </div>
+
+        <div class="aside">
+
+          <h3>Specialized support</h3>
+
+          <ul>
+            <li>Homeschool curriculum planning</li>
+            <li>Homeschool transcript development</li>
+            <li>Additional college and postsecondary application support</li>
+          </ul>
+
+          <p class="note">
+            Contact us to discuss your needs and availability.
+            Specialized services are not listed as included
+            in the monthly plans.
+          </p>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FREE CONSULTATION -->
+
+    <section class="closing" id="consultation">
+      <div class="container">
+
+        <div class="eyebrow">
+          A Conversation Comes First
+        </div>
+
+        <h2>
+          Not sure where to begin?
+          We can talk it through.
+        </h2>
+
+        <p>
+          Our free 30-minute consultation is a chance
+          to share your student's goals, ask questions,
+          and find out which starting point makes
+          sense for your family.
+        </p>
+
+        <a class="button"
+           href="mailto:ccrscholarsinfo@gmail.com?subject=Free%2030-Minute%20Consultation">
+          Schedule a Free 30-Minute Consultation
+        </a>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer>
+    <div class="container">
+
+      <div class="foot">
+
+        <img src="ccrscholars-logo.png"
+             alt="CCR Scholars logo">
+
+        <div class="footer-info">
+
+          <h3>
+            College &amp; Career Roadmap Scholars
+          </h3>
+
+          <p>
+            <strong>
+              Family Supported. Student Driven.
+              Future Focused.
+            </strong>
+          </p>
+
+          <p>
+            Helping students discover their strengths,
+            explore possibilities, and find
+            their own path forward.
+          </p>
+
+        </div>
+
+        <a class="footer-contact"
+           href="mailto:ccrscholarsinfo@gmail.com">
+          Contact Us
+        </a>
+
+      </div>
+
+      <div class="footer-bottom">
+        © 2026 College &amp; Career Roadmap Scholars.
+        All rights reserved.
+      </div>
+
+    </div>
+  </footer>
+
+</body>
+</html>
