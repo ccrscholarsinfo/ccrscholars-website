@@ -22,9 +22,14 @@
       --border: #eaded0;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+      scrollbar-gutter: stable;
+    }
 
     body {
       margin: 0;
@@ -70,7 +75,9 @@
       margin: 0 0 12px;
     }
 
-    p { color: var(--muted); }
+    p {
+      color: var(--muted);
+    }
 
     .eyebrow {
       color: #a85a30;
@@ -94,6 +101,11 @@
       background: #b85d2c;
     }
 
+    a:focus-visible {
+      outline: 3px solid var(--orange);
+      outline-offset: 4px;
+    }
+
     /* HEADER AND NAVIGATION */
 
     header {
@@ -105,14 +117,14 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 26px;
-      padding: 13px 0;
+      gap: 24px;
+      padding: 15px 0;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
     .brand img {
@@ -125,28 +137,33 @@
     .brand span {
       font-weight: 700;
       font-size: 13px;
-      line-height: 1.4;
-      letter-spacing: .03em;
+      line-height: 1.35;
+      letter-spacing: .035em;
     }
 
     .brand small {
       display: block;
       font-size: 10px;
       color: #8a806f;
-      margin-top: 5px;
+      margin-top: 4px;
     }
 
     nav {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 22px;
+      flex-wrap: wrap;
       font-size: 13px;
       font-weight: 600;
     }
 
-    nav a:hover { color: var(--orange); }
+    nav a:hover {
+      color: var(--orange);
+    }
 
-    nav .button:hover { color: white; }
+    nav .button:hover {
+      color: white;
+    }
 
     /* PAGE INTRODUCTION */
 
@@ -180,7 +197,8 @@
     }
 
     .quote-panel p {
-      font: 500 clamp(24px, 2.5vw, 33px)/1.35 Fraunces, Georgia, serif;
+      font: 500 clamp(24px, 2.5vw, 33px)/1.35
+        Fraunces, Georgia, serif;
       color: var(--navy);
       margin: 0;
     }
@@ -207,7 +225,9 @@
       align-items: start;
     }
 
-    .mission p { margin-top: 0; }
+    .mission p {
+      margin-top: 0;
+    }
 
     .pillars {
       display: grid;
@@ -359,9 +379,19 @@
     /* TABLET */
 
     @media (max-width: 850px) {
-      .nav { flex-wrap: wrap; }
-      nav { flex-wrap: wrap; gap: 15px; }
-      .intro-grid, .mission-grid { gap: 35px; }
+      .nav {
+        flex-wrap: wrap;
+      }
+
+      nav {
+        flex-wrap: wrap;
+        gap: 15px;
+      }
+
+      .intro-grid,
+      .mission-grid {
+        gap: 35px;
+      }
 
       .foot {
         grid-template-columns: 100px 1fr;
@@ -375,8 +405,15 @@
     /* MOBILE */
 
     @media (max-width: 700px) {
-      .intro, .team { padding: 60px 0; }
-      .mission, .closing { padding: 65px 0; }
+      .intro,
+      .team {
+        padding: 60px 0;
+      }
+
+      .mission,
+      .closing {
+        padding: 65px 0;
+      }
 
       .intro-grid,
       .mission-grid,
@@ -384,10 +421,22 @@
         grid-template-columns: 1fr;
       }
 
-      .quote-panel { padding: 34px 26px; }
-      .pillars { grid-template-columns: 1fr; }
-      .brand img { width: 95px; height: 95px; }
-      .person { padding: 26px; }
+      .quote-panel {
+        padding: 34px 26px;
+      }
+
+      .pillars {
+        grid-template-columns: 1fr;
+      }
+
+      .brand img {
+        width: 95px;
+        height: 95px;
+      }
+
+      .person {
+        padding: 26px;
+      }
 
       .foot {
         grid-template-columns: 1fr;
@@ -422,16 +471,20 @@
         <span>
           COLLEGE &amp; CAREER<br>
           ROADMAP SCHOLARS
-          <small>FAMILY SUPPORTED · STUDENT DRIVEN</small>
+          <small>
+            FAMILY SUPPORTED · STUDENT DRIVEN
+          </small>
         </span>
       </a>
 
       <nav aria-label="Main navigation">
         <a href="index.html">Home</a>
-        <a href="about.html" aria-current="page">Our Story</a>
+        <a href="about.html" aria-current="page">
+          Our Story
+        </a>
         <a href="approach.html">Our Approach</a>
         <a href="services.html">How We Help</a>
-        <a class="button" href="index.html#consultation">
+        <a class="button" href="#consultation">
           Let's Talk
         </a>
       </nav>
@@ -487,7 +540,7 @@
       </div>
     </section>
 
-    <!-- MISSION -->
+    <!-- OUR MISSION -->
 
     <section class="mission">
       <div class="container mission-grid">
@@ -501,6 +554,7 @@
         </div>
 
         <div>
+
           <p>
             Our goal is to help students understand
             themselves, discover opportunities,
@@ -546,6 +600,7 @@
             </div>
 
           </div>
+
         </div>
       </div>
     </section>
@@ -556,6 +611,7 @@
       <div class="container">
 
         <div class="section-heading">
+
           <div class="eyebrow">
             The People Behind CCR Scholars
           </div>
@@ -571,6 +627,7 @@
             and an understanding of the different
             paths students may take.
           </p>
+
         </div>
 
         <div class="people">
@@ -579,7 +636,9 @@
 
           <article class="person">
 
-            <div class="avatar" aria-hidden="true">SI</div>
+            <div class="avatar" aria-hidden="true">
+              SI
+            </div>
 
             <h3>Dr. Sophia Isaac</h3>
 
@@ -622,7 +681,9 @@
 
           <article class="person">
 
-            <div class="avatar" aria-hidden="true">RL</div>
+            <div class="avatar" aria-hidden="true">
+              RL
+            </div>
 
             <h3>Rosetta L. Lilly, MS, MA</h3>
 
@@ -664,7 +725,7 @@
 
     <!-- FREE CONSULTATION -->
 
-    <section class="closing">
+    <section class="closing" id="consultation">
       <div class="container">
 
         <div class="eyebrow">
