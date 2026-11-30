@@ -1,1 +1,907 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact College & Career Roadmap Scholars to request a free 30-minute consultation about personalized college and career guidance.">
+
+  <title>Contact Us | College &amp; Career Roadmap Scholars</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #173a50;
+      --orange: #d9793d;
+      --sage: #e8eee5;
+      --cream: #fffaf4;
+      --sand: #f8f1e8;
+      --muted: #596d78;
+      --border: #eaded0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scrollbar-gutter: stable;
+    }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--navy);
+      font: 16px/1.7 'DM Sans', Arial, sans-serif;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    p {
+      color: var(--muted);
+    }
+
+    .container {
+      width: min(1140px, calc(100% - 44px));
+      margin: auto;
+    }
+
+    h1, h2, h3 {
+      font-family: Fraunces, Georgia, serif;
+      font-weight: 500;
+      line-height: 1.2;
+      letter-spacing: -.025em;
+    }
+
+    h1 {
+      font-size: clamp(42px, 5vw, 64px);
+      margin: 15px 0 22px;
+    }
+
+    h2 {
+      font-size: clamp(30px, 3.6vw, 44px);
+      margin: 12px 0 19px;
+    }
+
+    h3 {
+      font-size: 24px;
+      margin: 0 0 12px;
+    }
+
+    .eyebrow {
+      color: #a85a30;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .button {
+      display: inline-block;
+      border: 1px solid var(--orange);
+      border-radius: 40px;
+      background: var(--orange);
+      color: white;
+      padding: 13px 25px;
+      font: 700 13px 'DM Sans', Arial, sans-serif;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .button:hover {
+      background: #b85d2c;
+      border-color: #b85d2c;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid var(--orange);
+      outline-offset: 3px;
+    }
+
+    /* HEADER */
+
+    header {
+      background: var(--cream);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      padding: 15px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand img {
+      width: 122px;
+      height: 122px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .brand span {
+      font-size: 13px;
+      line-height: 1.35;
+      font-weight: 700;
+      letter-spacing: .035em;
+    }
+
+    .brand small {
+      display: block;
+      color: #8a806f;
+      font-size: 10px;
+      margin-top: 4px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    nav a:hover {
+      color: var(--orange);
+    }
+
+    nav .button:hover {
+      color: white;
+    }
+
+    nav [aria-current="page"] {
+      color: #a85a30;
+    }
+
+    /* INTRODUCTION */
+
+    .intro {
+      padding: 84px 0 76px;
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      align-items: center;
+      gap: 70px;
+    }
+
+    .intro h1 em {
+      color: var(--orange);
+      font-style: normal;
+    }
+
+    .intro p {
+      font-size: 17px;
+      max-width: 560px;
+    }
+
+    .intro-photo {
+      width: 100%;
+      height: 370px;
+      border-radius: 15px;
+      object-fit: cover;
+    }
+
+    /* CONTACT */
+
+    .contact-section {
+      background: white;
+      padding: 87px 0;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 65px;
+      align-items: start;
+    }
+
+    .form-panel {
+      background: #fffdfa;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 38px;
+    }
+
+    .form-panel h2 {
+      font-size: 34px;
+      margin-top: 0;
+    }
+
+    .form-panel > p {
+      font-size: 14px;
+      margin-bottom: 26px;
+    }
+
+    .field {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 7px;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      background: white;
+      border: 1px solid #d7d9d2;
+      border-radius: 8px;
+      color: var(--navy);
+      padding: 13px 14px;
+      font: 14px 'DM Sans', Arial, sans-serif;
+    }
+
+    textarea {
+      min-height: 125px;
+      resize: vertical;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #849199;
+    }
+
+    .form-note {
+      margin: 15px 0 0;
+      font-size: 12px;
+    }
+
+    .form-panel .button {
+      width: 100%;
+    }
+
+    /* CONTACT INFORMATION */
+
+    .contact-info {
+      padding: 18px 0;
+    }
+
+    .contact-info h2 {
+      margin-top: 10px;
+    }
+
+    .info-card {
+      background: var(--sage);
+      padding: 30px;
+      border-radius: 14px;
+      margin-top: 28px;
+    }
+
+    .info-card h3 {
+      font-size: 22px;
+    }
+
+    .info-card p {
+      font-size: 14px;
+    }
+
+    .email-link {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      overflow-wrap: anywhere;
+    }
+
+    .email-link:hover {
+      color: var(--orange);
+    }
+
+    .expect {
+      margin-top: 40px;
+    }
+
+    .expect-item {
+      padding: 17px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .expect-item strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 5px;
+    }
+
+    .expect-item p {
+      margin: 0;
+      font-size: 13px;
+    }
+
+    /* FINAL MESSAGE */
+
+    .closing {
+      background: var(--sage);
+      padding: 77px 0;
+      text-align: center;
+    }
+
+    .closing .container {
+      max-width: 760px;
+    }
+
+    .closing p {
+      max-width: 630px;
+      margin: 0 auto;
+    }
+
+    /* FOOTER */
+
+    footer {
+      background: #f4f6f0;
+      border-top: 1px solid #cbd8cc;
+      padding: 43px 0 22px;
+    }
+
+    .foot {
+      display: grid;
+      grid-template-columns: 125px minmax(0, 1fr) auto;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .foot img {
+      width: 125px;
+      height: 125px;
+      object-fit: contain;
+    }
+
+    .footer-info h3 {
+      margin: 0 0 8px;
+      font-size: 23px;
+    }
+
+    .footer-info p {
+      font-size: 13px;
+      margin: 5px 0;
+    }
+
+    .footer-contact {
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .footer-contact:hover {
+      color: var(--orange);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #cbd8cc;
+      margin-top: 25px;
+      padding-top: 18px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* TABLET */
+
+    @media (max-width: 850px) {
+      .nav {
+        flex-wrap: wrap;
+      }
+
+      .intro-grid,
+      .contact-grid {
+        gap: 30px;
+      }
+
+      .foot {
+        grid-template-columns: 100px 1fr;
+      }
+
+      .footer-contact {
+        grid-column: 2;
+      }
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 700px) {
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      nav {
+        gap: 14px;
+      }
+
+      .brand img {
+        width: 95px;
+        height: 95px;
+      }
+
+      .intro,
+      .contact-section,
+      .closing {
+        padding: 60px 0;
+      }
+
+      .intro-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .intro-photo {
+        height: 275px;
+      }
+
+      .form-panel {
+        padding: 26px;
+      }
+
+      .foot {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+        gap: 12px;
+      }
+
+      .foot img {
+        width: 125px;
+        height: 125px;
+      }
+
+      .footer-contact {
+        grid-column: 1;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+
+  <header>
+    <div class="container nav">
+
+      <a class="brand" href="index.html">
+        <img src="ccrscholars-logo.png"
+             alt="CCR Scholars logo">
+
+        <span>
+          COLLEGE &amp; CAREER<br>
+          ROADMAP SCHOLARS
+          <small>FAMILY SUPPORTED · STUDENT DRIVEN</small>
+        </span>
+      </a>
+
+      <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">Our Story</a>
+        <a href="approach.html">Our Approach</a>
+        <a href="services.html">How We Help</a>
+        <a href="contact.html" aria-current="page">
+          Contact Us
+        </a>
+        <a class="button" href="#contact-form">
+          Let's Talk
+        </a>
+      </nav>
+
+    </div>
+  </header>
+
+  <main>
+
+    <!-- PAGE INTRODUCTION -->
+
+    <section class="intro">
+      <div class="container intro-grid">
+
+        <div>
+          <div class="eyebrow">Contact CCR Scholars</div>
+
+          <h1>
+            Every great plan starts
+            with <em>a conversation.</em>
+          </h1>
+
+          <p>
+            You do not need to have everything
+            figured out before reaching out.
+            Whether your student is just beginning
+            to explore possibilities or preparing
+            for college applications, we are
+            here to listen.
+          </p>
+
+          <p>
+            Tell us a little about your family,
+            and we can explore how College &amp;
+            Career Roadmap Scholars may help.
+          </p>
+        </div>
+
+        <img class="intro-photo"
+             src="family-roadmap.jpg"
+             alt="Family and teenagers reviewing academic plans together">
+
+      </div>
+    </section>
+
+    <!-- CONTACT AND CONSULTATION -->
+
+    <section class="contact-section" id="contact-form">
+      <div class="container contact-grid">
+
+        <!-- CONTACT FORM -->
+
+        <div class="form-panel">
+
+          <div class="eyebrow">
+            Start Here
+          </div>
+
+          <h2>
+            Request a Free Consultation
+          </h2>
+
+          <p>
+            Share a few details and request
+            a free 30-minute conversation
+            with CCR Scholars.
+          </p>
+
+          <form id="inquiryForm">
+
+            <div class="field">
+              <label for="parentName">
+                Parent or Guardian Name *
+              </label>
+
+              <input
+                type="text"
+                id="parentName"
+                name="parentName"
+                autocomplete="name"
+                placeholder="Your name"
+                required>
+            </div>
+
+            <div class="field">
+              <label for="parentEmail">
+                Email Address *
+              </label>
+
+              <input
+                type="email"
+                id="parentEmail"
+                name="parentEmail"
+                autocomplete="email"
+                placeholder="you@example.com"
+                required>
+            </div>
+
+            <div class="field">
+              <label for="studentGrade">
+                Student's Grade
+              </label>
+
+              <select id="studentGrade" name="studentGrade">
+                <option value="">Select a grade</option>
+                <option value="8th Grade">8th Grade</option>
+                <option value="9th Grade">9th Grade</option>
+                <option value="10th Grade">10th Grade</option>
+                <option value="11th Grade">11th Grade</option>
+                <option value="12th Grade">12th Grade</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="interest">
+                What Are You Looking For?
+              </label>
+
+              <select id="interest" name="interest">
+                <option value="">Select an option</option>
+                <option value="Early Exploration and Planning">
+                  Early Exploration &amp; Planning
+                </option>
+                <option value="College and Career Transition Planning">
+                  College &amp; Career Transition Planning
+                </option>
+                <option value="Personalized Roadmap Assessment">
+                  Personalized Roadmap Assessment
+                </option>
+                <option value="Essential Guidance">
+                  Essential Guidance
+                </option>
+                <option value="Premier Navigator">
+                  Premier Navigator
+                </option>
+                <option value="Homeschool Support">
+                  Homeschool Support
+                </option>
+                <option value="Application Support">
+                  Application Support
+                </option>
+                <option value="Not Sure Yet">
+                  Not Sure Yet
+                </option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="message">
+                Anything Else You Would Like Us to Know?
+              </label>
+
+              <textarea
+                id="message"
+                name="message"
+                placeholder="Tell us a little about what you are hoping to plan. Please do not include sensitive student information."></textarea>
+            </div>
+
+            <button type="submit" class="button">
+              Prepare Consultation Request
+            </button>
+
+            <p class="form-note">
+              Clicking this button opens your email
+              application with your request filled in.
+              Please review the email and click Send
+              to complete your inquiry.
+            </p>
+
+          </form>
+
+        </div>
+
+        <!-- RIGHT SIDE -->
+
+        <div class="contact-info">
+
+          <div class="eyebrow">
+            We're Here to Help
+          </div>
+
+          <h2>
+            A chance to ask questions,
+            without the pressure.
+          </h2>
+
+          <p>
+            Our free consultation is an opportunity
+            to talk about your student, learn more
+            about our approach, and understand
+            which services may be a good fit.
+          </p>
+
+          <p>
+            There is no expectation that you
+            already know which plan you need.
+            That is part of what we can
+            explore together.
+          </p>
+
+          <div class="info-card">
+
+            <h3>Prefer to email us directly?</h3>
+
+            <p>
+              We would be happy to hear from you.
+            </p>
+
+            <a class="email-link"
+               href="mailto:ccrscholarsinfo@gmail.com?subject=CCR%20Scholars%20Inquiry">
+              ccrscholarsinfo@gmail.com
+            </a>
+
+          </div>
+
+          <div class="expect">
+
+            <div class="eyebrow">
+              What to Expect
+            </div>
+
+            <div class="expect-item">
+              <strong>
+                01. Tell us about your student
+              </strong>
+
+              <p>
+                Share your questions, interests,
+                and what you hope to accomplish.
+              </p>
+            </div>
+
+            <div class="expect-item">
+              <strong>
+                02. Explore possible next steps
+              </strong>
+
+              <p>
+                We will explain our approach,
+                discuss your priorities, and
+                answer your questions.
+              </p>
+            </div>
+
+            <div class="expect-item">
+              <strong>
+                03. Decide what works for your family
+              </strong>
+
+              <p>
+                If our services are a good fit,
+                we can explain how to begin
+                with the Personalized Roadmap Assessment.
+              </p>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FINAL MESSAGE -->
+
+    <section class="closing">
+      <div class="container">
+
+        <div class="eyebrow">
+          Family Supported. Student Driven. Future Focused.
+        </div>
+
+        <h2>
+          Their future does not need
+          to be figured out all at once.
+        </h2>
+
+        <p>
+          A thoughtful conversation is a good
+          place to begin. We look forward to
+          learning more about your family.
+        </p>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer>
+    <div class="container">
+
+      <div class="foot">
+
+        <img src="ccrscholars-logo.png"
+             alt="CCR Scholars logo">
+
+        <div class="footer-info">
+
+          <h3>
+            College &amp; Career Roadmap Scholars
+          </h3>
+
+          <p>
+            <strong>
+              Family Supported. Student Driven.
+              Future Focused.
+            </strong>
+          </p>
+
+          <p>
+            Helping students discover their strengths,
+            explore possibilities, and find
+            their own path forward.
+          </p>
+
+        </div>
+
+        <a class="footer-contact"
+           href="mailto:ccrscholarsinfo@gmail.com">
+          Contact Us
+        </a>
+
+      </div>
+
+      <div class="footer-bottom">
+        © 2026 College &amp; Career Roadmap Scholars.
+        All rights reserved.
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- EMAIL REQUEST HANDLER -->
+
+  <script>
+    document.getElementById("inquiryForm")
+      .addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const name =
+          document.getElementById("parentName").value.trim();
+
+        const email =
+          document.getElementById("parentEmail").value.trim();
+
+        const grade =
+          document.getElementById("studentGrade").value;
+
+        const interest =
+          document.getElementById("interest").value;
+
+        const message =
+          document.getElementById("message").value.trim();
+
+        const subject =
+          "Free Consultation Request - CCR Scholars";
+
+        const body = [
+          "Hello CCR Scholars,",
+          "",
+          "I would like to request a free 30-minute consultation.",
+          "",
+          "Parent or Guardian Name: " + name,
+          "Email Address: " + email,
+          "Student Grade: " + (grade || "Not specified"),
+          "Interested In: " + (interest || "Not specified"),
+          "",
+          "Additional Information:",
+          message || "No additional information provided.",
+          "",
+          "Thank you."
+        ].join("\n");
+
+        const mailto =
+          "mailto:ccrscholarsinfo@gmail.com" +
+          "?subject=" + encodeURIComponent(subject) +
+          "&body=" + encodeURIComponent(body);
+
+        window.location.href = mailto;
+      });
+  </script>
+
+</body>
+</html>
+
