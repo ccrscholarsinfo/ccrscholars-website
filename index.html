@@ -85,6 +85,7 @@
       font-weight: 700;
       border: 1px solid var(--navy);
       transition: .2s;
+      text-align: center;
     }
 
     .button:hover {
@@ -165,6 +166,10 @@
 
     .links a:not(.button):hover {
       color: var(--orange);
+    }
+
+    .links [aria-current="page"] {
+      color: #a85a30;
     }
 
     /* HERO */
@@ -589,6 +594,12 @@
         grid-column: 1;
       }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
   </style>
 </head>
 
@@ -611,12 +622,32 @@
       </a>
 
       <nav class="links" aria-label="Main navigation">
-        <a href="index.html" aria-current="page">Home</a>
-        <a href="about.html">Our Story</a>
-        <a href="approach.html">Our Approach</a>
-        <a href="services.html">How We Help</a>
+
+        <a href="index.html" aria-current="page">
+          Home
+        </a>
+
+        <a href="about.html">
+          Our Story
+        </a>
+
+        <a href="approach.html">
+          Our Approach
+        </a>
+
+        <a href="services.html">
+          How We Help
+        </a>
+
+        <a href="contact.html">
+          Contact Us
+        </a>
+
         <a class="button button-primary"
-           href="#consultation">Let's Talk</a>
+           href="contact.html#contact-form">
+          Let's Talk
+        </a>
+
       </nav>
 
     </div>
@@ -630,6 +661,7 @@
       <div class="container hero-grid">
 
         <div>
+
           <div class="eyebrow">
             A more personal path to what comes next
           </div>
@@ -648,8 +680,9 @@
           </p>
 
           <div class="actions">
+
             <a class="button button-primary"
-               href="#consultation">
+               href="contact.html#contact-form">
               Schedule a Free Conversation
             </a>
 
@@ -657,11 +690,13 @@
                href="approach.html">
               See How It Works
             </a>
+
           </div>
 
           <div class="tagline">
             Family Supported. Student Driven. Future Focused.
           </div>
+
         </div>
 
         <img class="hero-photo"
@@ -688,7 +723,10 @@
              alt="Teenage student working on schoolwork at a desk">
 
         <div class="story-copy">
-          <div class="eyebrow">A little more about us</div>
+
+          <div class="eyebrow">
+            A little more about us
+          </div>
 
           <h2>
             More than a college plan.
@@ -735,14 +773,20 @@
       <div class="container">
 
         <div class="heading">
-          <div class="eyebrow">A clear path forward</div>
 
-          <h2>One student. Five thoughtful steps.</h2>
+          <div class="eyebrow">
+            A clear path forward
+          </div>
+
+          <h2>
+            One student. Five thoughtful steps.
+          </h2>
 
           <p>
             A living roadmap that grows and changes
             with your student throughout high school.
           </p>
+
         </div>
 
         <div class="steps">
@@ -808,15 +852,21 @@
       <div class="container">
 
         <div class="heading">
-          <div class="eyebrow">Ways we can help</div>
 
-          <h2>Support for every stage of the journey.</h2>
+          <div class="eyebrow">
+            Ways we can help
+          </div>
+
+          <h2>
+            Support for every stage of the journey.
+          </h2>
 
           <p>
             Whether your family is just starting
             or looking for ongoing guidance,
             there is a place to begin.
           </p>
+
         </div>
 
         <div class="cards">
@@ -824,9 +874,14 @@
           <!-- ASSESSMENT -->
 
           <article class="card">
-            <div class="card-label">Start here</div>
 
-            <h3>Personalized Roadmap Assessment</h3>
+            <div class="card-label">
+              Start here
+            </div>
+
+            <h3>
+              Personalized Roadmap Assessment
+            </h3>
 
             <div class="price">
               $450 <small>one time</small>
@@ -848,14 +903,20 @@
                href="services.html#assessment">
               Learn More
             </a>
+
           </article>
 
           <!-- ESSENTIAL GUIDANCE -->
 
           <article class="card featured">
-            <div class="card-label">Ongoing guidance</div>
 
-            <h3>Essential Guidance</h3>
+            <div class="card-label">
+              Ongoing guidance
+            </div>
+
+            <h3>
+              Essential Guidance
+            </h3>
 
             <div class="price">
               $175 <small>/ month</small>
@@ -877,14 +938,20 @@
                href="services.html#plans">
               Learn More
             </a>
+
           </article>
 
           <!-- PREMIER NAVIGATOR -->
 
           <article class="card">
-            <div class="card-label">Expanded support</div>
 
-            <h3>Premier Navigator</h3>
+            <div class="card-label">
+              Expanded support
+            </div>
+
+            <h3>
+              Premier Navigator
+            </h3>
 
             <div class="price">
               $350 <small>/ month</small>
@@ -908,15 +975,21 @@
                href="services.html#plans">
               Learn More
             </a>
+
           </article>
 
         </div>
 
         <div class="special">
-          <strong>Specialized support available:</strong>
+
+          <strong>
+            Specialized support available:
+          </strong>
+
           Homeschool curriculum planning,
           transcript development,
           and additional application support.
+
         </div>
 
       </div>
@@ -943,7 +1016,7 @@
         </p>
 
         <a class="button button-primary"
-           href="mailto:ccrscholarsinfo@gmail.com?subject=Free%2030-Minute%20Consultation">
+           href="contact.html#contact-form">
           Schedule a Free Consultation
         </a>
 
@@ -963,7 +1036,10 @@
              alt="CCR Scholars compass and graduation cap logo">
 
         <div class="footer-info">
-          <h3>College &amp; Career Roadmap Scholars</h3>
+
+          <h3>
+            College &amp; Career Roadmap Scholars
+          </h3>
 
           <p>
             <strong>
@@ -976,12 +1052,15 @@
             explore possibilities, and find their own
             path forward.
           </p>
+
         </div>
 
         <div class="footer-contact">
-          <a href="mailto:ccrscholarsinfo@gmail.com">
+
+          <a href="contact.html#contact-form">
             Contact Us
           </a>
+
         </div>
 
       </div>
