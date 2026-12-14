@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -10,6 +11,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:wght@400;500;600&display=swap" rel="stylesheet">
 
   <style>
@@ -124,6 +126,7 @@
     }
 
     a:focus-visible,
+    button:focus-visible,
     summary:focus-visible {
       outline: 3px solid var(--orange);
       outline-offset: 4px;
@@ -136,14 +139,14 @@
       padding: 12px 20px;
       background: var(--navy);
       color: white;
-      z-index: 10;
+      z-index: 100;
     }
 
     .skip-link:focus {
       top: 10px;
     }
 
-    /* STANDARD LEFT-ALIGNED HEADER */
+    /* STANDARD RESPONSIVE HEADER */
 
     header {
       background: var(--cream);
@@ -222,6 +225,46 @@
 
     nav .button {
       padding: 11px 20px;
+    }
+
+    /* MOBILE HAMBURGER BUTTON */
+
+    .menu-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 5px;
+      width: 44px;
+      height: 44px;
+      padding: 10px;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--navy);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .menu-toggle span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--navy);
+      border-radius: 2px;
+      transition: transform .2s, opacity .2s;
+    }
+
+    .menu-toggle[aria-expanded="true"] span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .menu-toggle[aria-expanded="true"] span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .menu-toggle[aria-expanded="true"] span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
     }
 
     /* OUR STORY */
@@ -519,16 +562,78 @@
 
     }
 
-    /* TABLET */
+    /* TABLET AND MOBILE NAVIGATION */
 
     @media (max-width: 1000px) {
 
       .nav {
-        gap: 15px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 0;
+      }
+
+      .brand {
+        min-width: 0;
+      }
+
+      .brand img {
+        width: 85px;
+        height: 85px;
+      }
+
+      .brand span {
+        font-size: 12px;
+      }
+
+      .brand small {
+        font-size: 9px;
+      }
+
+      .menu-ready .menu-toggle {
+        display: flex;
       }
 
       nav {
-        gap: 8px 14px;
+        grid-column: 1 / -1;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        width: 100%;
+        gap: 0;
+        padding: 8px 0 12px;
+        border-top: 1px solid var(--border);
+        font-size: 14px;
+      }
+
+      .menu-ready nav {
+        display: none;
+      }
+
+      .menu-ready nav.is-open {
+        display: flex;
+      }
+
+      nav a:not(.button) {
+        display: block;
+        padding: 12px 8px;
+        border-bottom: 1px solid var(--border);
+        white-space: normal;
+        min-height: 44px;
+      }
+
+      nav a[aria-current="page"] {
+        color: var(--orange);
+        border-bottom-color: var(--border);
+        background: var(--sand);
+      }
+
+      nav .button {
+        margin-top: 16px;
+        padding: 13px 22px;
+        width: 100%;
+        min-height: 44px;
       }
 
       .intro-grid,
@@ -546,7 +651,7 @@
 
     }
 
-    /* MOBILE */
+    /* MOBILE CONTENT */
 
     @media (max-width: 700px) {
 
@@ -555,42 +660,7 @@
       }
 
       .nav {
-        flex-direction: column;
-        align-items: flex-start;
-        width: calc(100% - 36px);
-        gap: 10px;
-        padding: 12px 0 16px;
-      }
-
-      .brand {
-        gap: 8px;
-      }
-
-      .brand img {
-        width: 85px;
-        height: 85px;
-      }
-
-      .brand span {
-        font-size: 12px;
-      }
-
-      .brand small {
-        font-size: 9px;
-      }
-
-      nav {
-        flex: none;
-        width: 100%;
-        justify-content: flex-start;
-        gap: 10px 17px;
-        font-size: 13px;
-        padding-top: 12px;
-        border-top: 1px solid var(--border);
-      }
-
-      nav .button {
-        padding: 10px 19px;
+        width: calc(100% - 30px);
       }
 
       .intro {
@@ -600,7 +670,7 @@
       .intro-grid,
       .people,
       .mission-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
 
       .intro-photo {
@@ -653,18 +723,34 @@
 
     }
 
+    /* SMALL MOBILE SCREENS */
+
     @media (max-width: 380px) {
+
+      .brand {
+        gap: 6px;
+      }
+
+      .brand img {
+        width: 65px;
+        height: 65px;
+      }
+
+      .brand span {
+        font-size: 10px;
+      }
+
+      .brand small {
+        font-size: 8px;
+      }
 
       .intro h1 {
         font-size: 37px;
       }
 
-      nav {
-        gap: 8px 13px;
-        font-size: 12px;
-      }
-
     }
+
+    /* ACCESSIBILITY */
 
     @media (prefers-reduced-motion: reduce) {
 
@@ -672,7 +758,8 @@
         scroll-behavior: auto;
       }
 
-      .button {
+      .button,
+      .menu-toggle span {
         transition: none;
       }
 
@@ -696,7 +783,7 @@
 
   <header>
 
-    <div class="nav">
+    <div class="nav" id="site-header">
 
       <a class="brand" href="index.html">
 
@@ -714,9 +801,25 @@
 
       </a>
 
+      <!-- MOBILE HAMBURGER MENU BUTTON -->
+
+      <button
+        class="menu-toggle"
+        id="menu-toggle"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="main-navigation">
+
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+
+      </button>
+
       <!-- STANDARD NAVIGATION FOR ALL SEVEN PAGES -->
 
-      <nav aria-label="Main navigation">
+      <nav id="main-navigation" aria-label="Main navigation">
 
         <a href="index.html">
           Home
@@ -1234,6 +1337,89 @@
     </div>
 
   </footer>
+
+  <!-- MOBILE NAVIGATION SCRIPT -->
+
+  <script>
+
+    const siteHeader = document.getElementById('site-header');
+    const menuToggle = document.getElementById('menu-toggle');
+    const mainNavigation = document.getElementById('main-navigation');
+    const mobileScreen = window.matchMedia('(max-width: 1000px)');
+
+    function setMenu(open, returnFocus = false) {
+
+      mainNavigation.classList.toggle('is-open', open);
+
+      menuToggle.setAttribute(
+        'aria-expanded',
+        String(open)
+      );
+
+      menuToggle.setAttribute(
+        'aria-label',
+        open ? 'Close navigation menu' : 'Open navigation menu'
+      );
+
+      if (returnFocus && mobileScreen.matches) {
+        menuToggle.focus();
+      }
+
+    }
+
+    menuToggle.addEventListener('click', function () {
+
+      const isOpen =
+        menuToggle.getAttribute('aria-expanded') === 'true';
+
+      setMenu(!isOpen);
+
+    });
+
+    document.addEventListener('keydown', function (event) {
+
+      if (
+        event.key === 'Escape' &&
+        menuToggle.getAttribute('aria-expanded') === 'true'
+      ) {
+        setMenu(false, true);
+      }
+
+    });
+
+    mainNavigation.querySelectorAll('a').forEach(function (link) {
+
+      link.addEventListener('click', function () {
+
+        if (mobileScreen.matches) {
+          setMenu(false);
+        }
+
+      });
+
+    });
+
+    function resetMenu() {
+
+      const focusWasInMenu =
+        mainNavigation.contains(document.activeElement);
+
+      setMenu(
+        false,
+        mobileScreen.matches && focusWasInMenu
+      );
+
+    }
+
+    if (mobileScreen.addEventListener) {
+      mobileScreen.addEventListener('change', resetMenu);
+    } else {
+      mobileScreen.addListener(resetMenu);
+    }
+
+    siteHeader.classList.add('menu-ready');
+
+  </script>
 
 </body>
 </html>
