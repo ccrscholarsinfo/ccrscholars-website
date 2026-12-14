@@ -1,10 +1,11 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Meet the people behind College & Career Roadmap Scholars and learn why personalized guidance matters.">
+
+  <meta name="description" content="Meet the founders of College &amp; Career Roadmap Scholars. Learn about our mission, educational experience, and commitment to student discovery, personal fulfillment, and success beyond college acceptance.">
+
   <title>Our Story | College &amp; Career Roadmap Scholars</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,6 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:wght@400;500;600&display=swap" rel="stylesheet">
 
   <style>
+
     :root {
       --navy: #173a50;
       --orange: #d9793d;
@@ -35,7 +37,7 @@
       margin: 0;
       color: var(--navy);
       background: var(--cream);
-      font: 16px/1.75 'DM Sans', Arial, sans-serif;
+      font: 16px/1.7 'DM Sans', Arial, sans-serif;
     }
 
     a {
@@ -61,12 +63,12 @@
     }
 
     h1 {
-      font-size: clamp(42px, 5vw, 66px);
+      font-size: clamp(40px, 5.2vw, 65px);
       margin: 16px 0 24px;
     }
 
     h2 {
-      font-size: clamp(30px, 3.6vw, 45px);
+      font-size: clamp(32px, 4vw, 48px);
       margin: 12px 0 18px;
     }
 
@@ -89,20 +91,38 @@
 
     .button {
       display: inline-block;
-      padding: 13px 25px;
-      border: 1px solid var(--orange);
+      padding: 13px 23px;
+      border: 1px solid var(--navy);
       border-radius: 40px;
-      background: var(--orange);
-      color: white;
       font-size: 13px;
       font-weight: 700;
       text-align: center;
+      transition: .2s;
     }
 
     .button:hover {
-      background: #b85d2c;
-      border-color: #b85d2c;
+      transform: translateY(-2px);
+    }
+
+    .button-primary {
+      background: #b45c2d;
+      border-color: #b45c2d;
       color: white;
+    }
+
+    .button-primary:hover {
+      background: #984923;
+      border-color: #984923;
+      color: white;
+    }
+
+    .button-secondary {
+      background: transparent;
+      color: var(--navy);
+    }
+
+    .button-secondary:hover {
+      background: #e8eee5;
     }
 
     a:focus-visible {
@@ -148,7 +168,7 @@
     .brand small {
       display: block;
       font-size: 10px;
-      color: #8a806f;
+      color: #756b5b;
       margin-top: 4px;
     }
 
@@ -161,12 +181,12 @@
       font-weight: 600;
     }
 
-    nav a:hover {
-      color: var(--orange);
+    nav .button {
+      padding: 13px 25px;
     }
 
-    nav .button:hover {
-      color: white;
+    nav a:not(.button):hover {
+      color: #a85a30;
     }
 
     nav [aria-current="page"] {
@@ -183,7 +203,12 @@
       display: grid;
       grid-template-columns: 1.12fr .88fr;
       align-items: center;
-      gap: 85px;
+      gap: 75px;
+    }
+
+    .intro h1 em {
+      color: #b45c2d;
+      font-style: normal;
     }
 
     .intro p {
@@ -214,62 +239,93 @@
     .quote-panel small {
       display: block;
       margin-top: 24px;
-      color: #64766d;
+      color: #53675a;
       font-size: 12px;
       letter-spacing: .05em;
+      font-weight: 600;
     }
 
-    /* OUR MISSION */
+    /* GENERAL SECTIONS */
 
-    .mission {
-      background: white;
-      padding: 85px 0;
-    }
-
-    .mission-grid {
-      display: grid;
-      grid-template-columns: .8fr 1.2fr;
-      gap: 100px;
-      align-items: start;
-    }
-
-    .mission p {
-      margin-top: 0;
-    }
-
-    .pillars {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      margin-top: 32px;
-    }
-
-    .pillar {
-      border-top: 2px solid #b7c9b7;
-      padding-top: 17px;
-    }
-
-    .pillar strong {
-      color: var(--navy);
-      font-size: 14px;
-    }
-
-    .pillar p {
-      font-size: 13px;
-      margin: 6px 0 0;
-    }
-
-    /* MEET THE TEAM */
-
-    .team {
+    .section {
       padding: 94px 0;
-      background: var(--sand);
     }
 
     .section-heading {
       text-align: center;
       max-width: 760px;
       margin: 0 auto 47px;
+    }
+
+    /* WHY WE CREATED CCR SCHOLARS */
+
+    .origin {
+      background: white;
+    }
+
+    .origin-grid {
+      display: grid;
+      grid-template-columns: .95fr 1.05fr;
+      gap: 75px;
+      align-items: center;
+    }
+
+    .origin-photo {
+      width: 100%;
+      height: 470px;
+      object-fit: cover;
+      border-radius: 15px;
+    }
+
+    .origin-copy p {
+      margin: 15px 0;
+    }
+
+    /* OUR MISSION AND VISION */
+
+    .mission {
+      background: var(--sand);
+    }
+
+    .mission-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+    }
+
+    .mission-card {
+      padding: 40px;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+    }
+
+    .mission-card:last-child {
+      background: #edf1e9;
+      border-color: #c4d3c5;
+    }
+
+    .accent-line {
+      width: 48px;
+      height: 3px;
+      background: var(--orange);
+      margin-bottom: 23px;
+    }
+
+    .mission-card h3 {
+      font-size: 34px;
+      margin: 10px 0 18px;
+    }
+
+    .mission-card p {
+      margin: 0;
+      font-size: 16px;
+    }
+
+    /* MEET THE FOUNDERS */
+
+    .team {
+      background: white;
     }
 
     .people {
@@ -279,10 +335,10 @@
     }
 
     .person {
-      background: white;
+      background: #fffdfa;
       border: 1px solid var(--border);
       border-radius: 15px;
-      padding: 34px;
+      padding: 38px;
     }
 
     .avatar {
@@ -308,32 +364,187 @@
       letter-spacing: .12em;
       font-size: 11px;
       font-weight: 700;
-      margin-bottom: 16px;
+      margin-bottom: 20px;
     }
 
     .person p {
-      font-size: 14px;
-      margin: 0 0 15px;
+      font-size: 15px;
+      margin: 0 0 16px;
     }
 
     .person p:last-child {
       margin-bottom: 0;
     }
 
+    .expertise {
+      margin-top: 25px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .expertise h4 {
+      font-size: 14px;
+      margin: 0 0 15px;
+      color: var(--navy);
+    }
+
+    .expertise ul {
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .expertise li {
+      position: relative;
+      padding-left: 22px;
+      margin: 10px 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .expertise li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: #53745d;
+      font-weight: 700;
+    }
+
+    /* OUR CORE VALUES */
+
+    .values {
+      background: var(--sand);
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .value {
+      border: 1px solid var(--border);
+      background: white;
+      border-radius: 14px;
+      padding: 30px;
+    }
+
+    .value-number {
+      width: 43px;
+      height: 43px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #e6eee5;
+      color: #53745d;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .value:nth-child(even) .value-number {
+      background: #fbe6d7;
+      color: #a45b31;
+    }
+
+    .value h3 {
+      font-size: 25px;
+      margin-bottom: 12px;
+    }
+
+    .value p {
+      font-size: 14px;
+      margin: 0;
+    }
+
+    .values-note {
+      max-width: 750px;
+      margin: 35px auto 0;
+      text-align: center;
+      font: 500 23px/1.5 Fraunces, Georgia, serif;
+      color: #526b59;
+    }
+
+    /* FAMILY PARTNERSHIP */
+
+    .partnership {
+      background: white;
+    }
+
+    .partnership-grid {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 75px;
+      align-items: center;
+    }
+
+    .family-photo {
+      width: 100%;
+      height: 425px;
+      object-fit: cover;
+      border-radius: 15px;
+    }
+
+    .partnership-copy p {
+      margin: 15px 0;
+    }
+
+    .partnership-copy .button {
+      margin-top: 15px;
+    }
+
+    /* BEYOND ACCEPTANCE */
+
+    .commitment {
+      background: var(--navy);
+      color: white;
+    }
+
+    .commitment .container {
+      max-width: 850px;
+      text-align: center;
+    }
+
+    .commitment .eyebrow {
+      color: #f4bd96;
+    }
+
+    .commitment h2 {
+      color: white;
+    }
+
+    .commitment p {
+      color: #e1e9ed;
+      max-width: 740px;
+      margin: 17px auto;
+    }
+
+    .commitment-quote {
+      font: 500 clamp(23px, 3vw, 32px)/1.5
+        Fraunces, Georgia, serif;
+      color: #f4bd96;
+      margin: 30px auto;
+      max-width: 720px;
+    }
+
+    .commitment .button {
+      margin-top: 15px;
+    }
+
     /* CONSULTATION */
 
     .closing {
       text-align: center;
-      padding: 84px 0;
+      padding: 80px 0;
       background: #e8eee5;
     }
 
     .closing .container {
-      max-width: 740px;
+      max-width: 750px;
     }
 
     .closing p {
-      max-width: 600px;
+      max-width: 650px;
       margin: 0 auto 27px;
     }
 
@@ -342,45 +553,49 @@
     footer {
       background: #f4f6f0;
       border-top: 1px solid #cbd8cc;
-      padding: 43px 0 22px;
+      padding: 44px 0 22px;
     }
 
     .foot {
       display: grid;
-      grid-template-columns: 125px minmax(0, 1fr) auto;
+      grid-template-columns: 135px minmax(0, 1fr) auto;
       gap: 28px;
       align-items: center;
     }
 
     .foot img {
-      width: 125px;
-      height: 125px;
+      width: 135px;
+      height: 135px;
       object-fit: contain;
     }
 
     .footer-info h3 {
-      font-size: 23px;
+      font-size: 24px;
       margin: 0 0 8px;
     }
 
     .footer-info p {
-      font-size: 13px;
+      font-size: 14px;
       margin: 5px 0;
     }
 
-    .footer-contact {
-      font-size: 13px;
+    .footer-contact a {
+      display: block;
+      color: var(--navy);
+      font-size: 14px;
       font-weight: 700;
       text-decoration: underline;
       text-underline-offset: 4px;
+      margin: 7px 0;
+      overflow-wrap: anywhere;
     }
 
-    .footer-contact:hover {
-      color: var(--orange);
+    .footer-contact a:hover {
+      color: #a85a30;
     }
 
     .footer-bottom {
-      margin-top: 25px;
+      margin-top: 26px;
       border-top: 1px solid #cbd8cc;
       padding-top: 18px;
       text-align: center;
@@ -390,32 +605,50 @@
 
     /* TABLET */
 
-    @media (max-width: 850px) {
-      .nav {
-        flex-wrap: wrap;
-      }
-
-      nav {
-        gap: 15px;
-      }
+    @media (max-width: 900px) {
 
       .intro-grid,
-      .mission-grid {
+      .origin-grid,
+      .partnership-grid {
         gap: 35px;
       }
 
+      nav {
+        gap: 13px;
+      }
+
+      .mission-card,
+      .person {
+        padding: 28px;
+      }
+
+      .values-grid {
+        gap: 15px;
+      }
+
+      .value {
+        padding: 23px;
+      }
+
       .foot {
-        grid-template-columns: 100px 1fr;
+        grid-template-columns: 100px minmax(0, 1fr);
+      }
+
+      .foot img {
+        width: 100px;
+        height: 100px;
       }
 
       .footer-contact {
         grid-column: 2;
       }
+
     }
 
     /* MOBILE */
 
     @media (max-width: 700px) {
+
       .nav {
         flex-direction: column;
         align-items: flex-start;
@@ -425,62 +658,105 @@
         gap: 14px;
       }
 
-      .intro,
-      .team {
-        padding: 60px 0;
+      .brand img {
+        width: 95px;
+        height: 95px;
       }
 
-      .mission,
-      .closing {
+      .intro {
+        padding: 48px 0 60px;
+      }
+
+      .section {
         padding: 65px 0;
       }
 
       .intro-grid,
+      .origin-grid,
       .mission-grid,
-      .people {
+      .people,
+      .partnership-grid {
         grid-template-columns: 1fr;
+      }
+
+      .values-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
       .quote-panel {
         padding: 34px 26px;
       }
 
-      .pillars {
-        grid-template-columns: 1fr;
-      }
-
-      .brand img {
-        width: 95px;
-        height: 95px;
-      }
-
+      .mission-card,
       .person {
-        padding: 26px;
+        padding: 28px;
+      }
+
+      .origin-photo,
+      .family-photo {
+        height: 310px;
+      }
+
+      .closing {
+        padding: 65px 0;
       }
 
       .foot {
         grid-template-columns: 1fr;
         justify-items: center;
         text-align: center;
-        gap: 15px;
+        gap: 12px;
       }
 
       .foot img {
-        width: 125px;
-        height: 125px;
+        width: 135px;
+        height: 135px;
       }
 
       .footer-contact {
         grid-column: 1;
       }
+
+    }
+
+    @media (max-width: 480px) {
+
+      .values-grid {
+        grid-template-columns: 1fr;
+      }
+
+    }
+
+    @media (max-width: 380px) {
+
+      h1 {
+        font-size: 36px;
+      }
+
+      .container {
+        width: calc(100% - 30px);
+      }
+
     }
 
     @media (prefers-reduced-motion: reduce) {
+
       html {
         scroll-behavior: auto;
       }
+
+      .button {
+        transition: none;
+      }
+
+      .button:hover {
+        transform: none;
+      }
+
     }
+
   </style>
+
 </head>
 
 <body>
@@ -488,24 +764,31 @@
   <!-- HEADER -->
 
   <header>
+
     <div class="container nav">
 
       <a class="brand" href="index.html">
+
         <img src="ccrscholars-logo.png"
-             alt="CCR Scholars logo">
+             alt="College and Career Roadmap Scholars logo">
 
         <span>
           COLLEGE &amp; CAREER<br>
           ROADMAP SCHOLARS
+
           <small>
             FAMILY SUPPORTED · STUDENT DRIVEN
           </small>
+
         </span>
+
       </a>
 
       <nav aria-label="Main navigation">
 
-        <a href="index.html">Home</a>
+        <a href="index.html">
+          Home
+        </a>
 
         <a href="about.html" aria-current="page">
           Our Story
@@ -523,154 +806,252 @@
           Contact Us
         </a>
 
-        <a class="button"
+        <a class="button button-primary"
            href="contact.html#contact-form">
-          Let's Talk
+          Let Us Talk
         </a>
 
       </nav>
 
     </div>
+
   </header>
 
   <main>
 
-    <!-- OUR STORY INTRO -->
+    <!-- OUR STORY INTRODUCTION -->
 
     <section class="intro">
+
       <div class="container intro-grid">
 
         <div>
+
           <div class="eyebrow">
             Our Story
           </div>
 
           <h1>
-            Every student has a story.
-            We help them discover where it can lead.
+            Behind every student is a story
+            <em>worth discovering.</em>
           </h1>
 
           <p>
-            The years between middle school and graduation
-            are full of questions. What am I good at?
-            What do I enjoy? What comes after high school?
+            As educators, we have seen students enter
+            college with impressive accomplishments,
+            clear academic plans, and ambitious goals,
+            only to discover that the direction they
+            chose was not necessarily the right one
+            for them.
           </p>
 
           <p>
-            At College &amp; Career Roadmap Scholars,
-            we believe students deserve the time,
-            support, and encouragement to explore
-            those questions without feeling that
-            they need to have every answer today.
+            We have also seen students who were unsure
+            of their future discover interests, talents,
+            and possibilities they never knew existed
+            when someone took the time to listen,
+            encourage, and guide them.
           </p>
+
+          <p>
+            Those experiences helped shape the foundation
+            of College &amp; Career Roadmap Scholars.
+          </p>
+
         </div>
 
         <div class="quote-panel">
+
           <div class="line"></div>
 
           <p>
-            There is no single right path.
-            There is a path that makes sense
-            for each student.
+            A meaningful future begins when students
+            understand who they are, what matters to
+            them, and what brings them fulfillment.
           </p>
 
           <small>
             FAMILY SUPPORTED. STUDENT DRIVEN.
             FUTURE FOCUSED.
           </small>
+
         </div>
 
       </div>
+
     </section>
 
-    <!-- OUR MISSION -->
+    <!-- WHY WE CREATED CCR SCHOLARS -->
 
-    <section class="mission">
-      <div class="container mission-grid">
+    <section class="section origin">
 
-        <div>
+      <div class="container origin-grid">
+
+        <img class="origin-photo"
+             src="student-planning.jpg"
+             alt="Student reflecting and planning at a desk"
+             loading="lazy">
+
+        <div class="origin-copy">
+
           <div class="eyebrow">
-            Why We Do This
+            Why We Created CCR Scholars
           </div>
 
           <h2>
-            A more personal kind of guidance.
+            We saw a need for something more.
           </h2>
-        </div>
-
-        <div>
 
           <p>
-            Our goal is to help students understand
-            themselves, discover opportunities,
-            and make informed decisions about
-            their education and future careers.
-            We work with families as partners,
-            while keeping students at the center
-            of their own plans.
+            Young people are often asked to make
+            significant decisions about their future
+            before they have had enough opportunities
+            to understand themselves.
           </p>
 
           <p>
-            We do more than talk about college
-            applications. We help students connect
-            their strengths and interests to courses,
-            experiences, skills, and possibilities
-            that can shape their next steps.
+            They are encouraged to choose a major,
+            build a strong college application, and
+            prepare for a career. Yet many are still
+            discovering what they enjoy, what motivates
+            them, and what kind of life they hope to live.
           </p>
 
-          <div class="pillars">
+          <p>
+            Parents want to help, but knowing how to
+            guide those conversations without creating
+            additional pressure can be challenging.
+          </p>
 
-            <div class="pillar">
-              <strong>Start with the student</strong>
-              <p>
-                Listen first, then build a plan
-                around the individual.
-              </p>
-            </div>
+          <p>
+            We created CCR Scholars to offer families
+            a more personal approach. One that gives
+            students the space to explore, the tools
+            to make informed decisions, and a trusted
+            mentor who remains part of their journey
+            as they grow.
+          </p>
 
-            <div class="pillar">
-              <strong>Include the family</strong>
-              <p>
-                Make sure parents understand
-                the process and progress.
-              </p>
-            </div>
+          <p>
+            We believe that education should open
+            possibilities, not limit them. A student's
+            future should reflect their individuality,
+            rather than someone else's expectations.
+          </p>
 
-            <div class="pillar">
-              <strong>Keep the roadmap flexible</strong>
-              <p>
-                Adjust the plan as interests,
-                goals, and opportunities change.
-              </p>
-            </div>
-
-          </div>
         </div>
 
       </div>
+
     </section>
 
-    <!-- MEET THE PEOPLE BEHIND CCR SCHOLARS -->
+    <!-- MISSION AND VISION -->
 
-    <section class="team">
+    <section class="section mission">
+
       <div class="container">
 
         <div class="section-heading">
 
           <div class="eyebrow">
-            The People Behind CCR Scholars
+            What Guides Our Work
           </div>
 
           <h2>
-            Guidance grounded in experience
-            and a genuine interest in students.
+            A shared purpose. A lasting commitment.
+          </h2>
+
+          <p>
+            Our mission and vision reflect our belief
+            that every student deserves to feel seen,
+            supported, and capable of shaping their
+            own future.
+          </p>
+
+        </div>
+
+        <div class="mission-grid">
+
+          <article class="mission-card">
+
+            <div class="accent-line"></div>
+
+            <div class="eyebrow">
+              Our Mission
+            </div>
+
+            <h3>
+              Help students find their own way.
+            </h3>
+
+            <p>
+              Our mission is to empower students to
+              discover their strengths, interests,
+              values, and aspirations through
+              personalized mentorship, meaningful
+              experiences, and intentional academic
+              and career planning. We partner with
+              families to help students develop the
+              confidence and independence to pursue
+              a future that feels meaningful to them.
+            </p>
+
+          </article>
+
+          <article class="mission-card">
+
+            <div class="accent-line"></div>
+
+            <div class="eyebrow">
+              Our Vision
+            </div>
+
+            <h3>
+              Redefine what student success means.
+            </h3>
+
+            <p>
+              We envision a future where young people
+              make educational and career decisions
+              based on self-awareness, curiosity,
+              personal purpose, and informed choices.
+              A future where success is measured not
+              only by academic achievement, but also
+              by confidence, independence, belonging,
+              and personal fulfillment.
+            </p>
+
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- MEET THE FOUNDERS -->
+
+    <section class="section team" id="founders">
+
+      <div class="container">
+
+        <div class="section-heading">
+
+          <div class="eyebrow">
+            Meet Our Founders
+          </div>
+
+          <h2>
+            Educators who see the person behind
+            the student.
           </h2>
 
           <p>
             Our backgrounds bring together education,
-            program development, career exploration,
-            and an understanding of the different
-            paths students may take.
+            academic leadership, personal identity,
+            curriculum development, and student success.
+            We share a belief that meaningful guidance
+            begins with understanding the individual.
           </p>
 
         </div>
@@ -685,21 +1066,23 @@
               SI
             </div>
 
-            <h3>Dr. Sophia Isaac</h3>
+            <h3>
+              Dr. Sophia Isaac
+            </h3>
 
             <div class="role">
-              Educator · Author
+              Co-Founder · Educator · Author
             </div>
 
             <p>
               Dr. Sophia Isaac brings a thoughtful
-              perspective on education, identity,
-              and the experiences that shape an
-              individual's choices. Her work
-              explores the connections between
-              culture, personal experience,
-              and the possibilities people see
-              for their futures.
+              perspective on education, personal
+              identity, and the experiences that
+              influence an individual's choices.
+              Her work explores the connections
+              between culture, family expectations,
+              personal experiences, and the
+              possibilities people see for themselves.
             </p>
 
             <p>
@@ -708,17 +1091,58 @@
                 Straddled Between Two Cultures:
                 A Personal Journey
               </em>,
-              a book about navigating identity,
-              family expectations, and life
-              between cultures.
+              a book that explores identity, family
+              expectations, and the experience of
+              navigating life between cultures.
             </p>
 
             <p>
-              At CCR Scholars, we value the belief
-              that understanding who students are
-              is an important part of helping
-              them decide where they want to go.
+              Her perspective supports the belief
+              that students should have opportunities
+              to reflect on their own values, interests,
+              experiences, and aspirations as they make
+              important decisions about their future.
             </p>
+
+            <p>
+              At CCR Scholars, Sophia brings an
+              appreciation for the individual stories
+              that shape each student's development
+              and the importance of creating a path
+              that honors who they are.
+            </p>
+
+            <div class="expertise">
+
+              <h4>
+                Areas of Focus
+              </h4>
+
+              <ul>
+
+                <li>
+                  Education and personal development
+                </li>
+
+                <li>
+                  Identity and cultural awareness
+                </li>
+
+                <li>
+                  Individual reflection and self-discovery
+                </li>
+
+                <li>
+                  Family perspectives and expectations
+                </li>
+
+                <li>
+                  Personal aspirations and future direction
+                </li>
+
+              </ul>
+
+            </div>
 
           </article>
 
@@ -731,73 +1155,413 @@
             </div>
 
             <h3>
-              Rosetta L. Lilly, MS, MA
+              Rosetta L. Lilly
             </h3>
 
             <div class="role">
-              Education &amp; Curriculum Leadership
+              Co-Founder · Educator · Academic Leader
             </div>
 
             <p>
-              Rosetta brings more than 15 years
-              of experience in education,
-              spanning teaching, online program
-              leadership, curriculum development,
-              and student success.
+              Rosetta brings extensive experience in
+              higher education, teaching, academic
+              program leadership, curriculum development,
+              and student success. Her work has focused
+              on helping students connect their education
+              to meaningful career opportunities and
+              develop the skills and confidence needed
+              to succeed beyond the classroom.
             </p>
 
             <p>
-              She led the development and launch
-              of four online academic programs,
-              worked with faculty to connect
-              coursework to career-ready skills,
-              and helped students turn their learning
-              into meaningful, real-world projects.
+              As a university program director, she led
+              the development and launch of four online
+              academic programs, supervised faculty,
+              and oversaw the academic experience of
+              approximately 130 active students across
+              multiple programs.
             </p>
 
             <p>
-              Her approach focuses on practical
-              planning, encouraging students
-              to discover their strengths,
-              explore options, and develop
-              the confidence to take their
-              next steps.
+              She developed early intervention strategies
+              to identify students experiencing academic
+              challenges, provide timely support, and
+              improve student retention. Her experience
+              has given her a firsthand understanding
+              of the challenges students encounter
+              once they enter higher education.
+            </p>
+
+            <p>
+              Rosetta holds a bachelor's degree in
+              Information Technology and graduate
+              degrees in Instructional Design and
+              Visual Communication.
+            </p>
+
+            <p>
+              At CCR Scholars, she combines educational
+              leadership, practical planning, and a
+              student-centered approach to help young
+              people explore possibilities and build
+              a future that reflects their interests
+              and aspirations.
+            </p>
+
+            <div class="expertise">
+
+              <h4>
+                Areas of Focus
+              </h4>
+
+              <ul>
+
+                <li>
+                  Academic and career planning
+                </li>
+
+                <li>
+                  Curriculum and educational development
+                </li>
+
+                <li>
+                  Student success and early intervention
+                </li>
+
+                <li>
+                  Experiential and career-focused learning
+                </li>
+
+                <li>
+                  College readiness and transition support
+                </li>
+
+              </ul>
+
+            </div>
+
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- OUR CORE VALUES -->
+
+    <section class="section values">
+
+      <div class="container">
+
+        <div class="section-heading">
+
+          <div class="eyebrow">
+            Our Core Values
+          </div>
+
+          <h2>
+            What matters most to us.
+          </h2>
+
+          <p>
+            These six principles guide our conversations,
+            our relationships with families, and the
+            decisions we help students make.
+          </p>
+
+        </div>
+
+        <div class="values-grid">
+
+          <article class="value">
+
+            <div class="value-number">
+              01
+            </div>
+
+            <h3>
+              Individuality
+            </h3>
+
+            <p>
+              Every student brings a different combination
+              of strengths, experiences, interests, and
+              ambitions. Their educational journey should
+              reflect those differences.
+            </p>
+
+          </article>
+
+          <article class="value">
+
+            <div class="value-number">
+              02
+            </div>
+
+            <h3>
+              Self-Discovery
+            </h3>
+
+            <p>
+              Understanding oneself is an essential part
+              of making meaningful decisions. We encourage
+              curiosity, reflection, exploration, and
+              opportunities to try something new.
+            </p>
+
+          </article>
+
+          <article class="value">
+
+            <div class="value-number">
+              03
+            </div>
+
+            <h3>
+              Purpose
+            </h3>
+
+            <p>
+              Academic and career decisions should connect
+              to what matters to the student. We help them
+              explore possibilities rather than pursue
+              accomplishments simply because they are expected.
+            </p>
+
+          </article>
+
+          <article class="value">
+
+            <div class="value-number">
+              04
+            </div>
+
+            <h3>
+              Family Partnership
+            </h3>
+
+            <p>
+              Parents are an important part of the journey.
+              We encourage open communication and shared
+              understanding while helping students take
+              increasing ownership of their decisions.
+            </p>
+
+          </article>
+
+          <article class="value">
+
+            <div class="value-number">
+              05
+            </div>
+
+            <h3>
+              Growth &amp; Flexibility
+            </h3>
+
+            <p>
+              Interests change, new opportunities emerge,
+              and goals evolve. We believe students should
+              feel comfortable adjusting their plans as
+              they learn more about themselves.
+            </p>
+
+          </article>
+
+          <article class="value">
+
+            <div class="value-number">
+              06
+            </div>
+
+            <h3>
+              Personal Fulfillment
+            </h3>
+
+            <p>
+              Success is about more than grades, acceptance
+              letters, or future earnings. Confidence,
+              happiness, independence, and a sense of
+              belonging are equally meaningful parts
+              of the journey.
             </p>
 
           </article>
 
         </div>
+
+        <p class="values-note">
+          We believe students deserve a future that
+          feels right for them, not simply one that
+          looks impressive to others.
+        </p>
+
       </div>
+
+    </section>
+
+    <!-- FAMILY PARTNERSHIP -->
+
+    <section class="section partnership">
+
+      <div class="container partnership-grid">
+
+        <div class="partnership-copy">
+
+          <div class="eyebrow">
+            Supporting Families
+          </div>
+
+          <h2>
+            Your student leads.
+            You remain part of the journey.
+          </h2>
+
+          <p>
+            As parents, you want your children to be
+            successful, but more importantly, you
+            want them to be happy, confident, and
+            prepared for the life ahead of them.
+          </p>
+
+          <p>
+            We understand that balancing encouragement
+            with independence is not always easy.
+            Our role is to create a supportive space
+            where students can explore their own ideas
+            while families remain informed and involved.
+          </p>
+
+          <p>
+            Through ongoing communication and thoughtful
+            conversations, we help families understand
+            their student's progress, changing interests,
+            and emerging goals without taking ownership
+            of the journey away from the student.
+          </p>
+
+          <p>
+            Together, we can help young people develop
+            the confidence to make decisions, advocate
+            for themselves, and navigate the opportunities
+            and challenges that come with growing up.
+          </p>
+
+          <a class="button button-secondary"
+             href="approach.html">
+            Discover Our Approach
+          </a>
+
+        </div>
+
+        <img class="family-photo"
+             src="family-roadmap.jpg"
+             alt="Family discussing educational plans together"
+             loading="lazy">
+
+      </div>
+
+    </section>
+
+    <!-- BEYOND ACCEPTANCE -->
+
+    <section class="section commitment">
+
+      <div class="container">
+
+        <div class="eyebrow">
+          Our Commitment Beyond Acceptance
+        </div>
+
+        <h2>
+          We care about what happens next.
+        </h2>
+
+        <p>
+          Our experience in education has taught us
+          that getting into college and succeeding
+          in college are two very different things.
+        </p>
+
+        <p>
+          A student may arrive on campus feeling
+          confident about their decisions, only to
+          discover that their major, academic experience,
+          or college environment is different from
+          what they expected.
+        </p>
+
+        <p>
+          That is why our approach includes the
+          opportunity for continued mentorship
+          through the first semester of college.
+          We want students to have someone familiar
+          to talk with as they adjust to independence,
+          explore new experiences, and reflect on
+          whether their chosen direction still feels right.
+        </p>
+
+        <div class="commitment-quote">
+
+          We do not measure success simply by where
+          a student gets accepted. We care about how
+          prepared, confident, and fulfilled they
+          feel when they take their next step.
+
+        </div>
+
+        <p>
+          Our commitment is to help students build
+          the self-awareness and confidence to continue
+          making meaningful decisions long after
+          their time with CCR Scholars.
+        </p>
+
+        <a class="button button-primary"
+           href="index.html#beyond-acceptance">
+          Learn About College Transition Support
+        </a>
+
+      </div>
+
     </section>
 
     <!-- FREE CONSULTATION -->
 
     <section class="closing" id="consultation">
+
       <div class="container">
 
         <div class="eyebrow">
-          Let's Begin With a Conversation
+          We Would Love to Meet Your Family
         </div>
 
         <h2>
-          Your student's future deserves
-          a thoughtful start.
+          Tell us about your student.
         </h2>
 
         <p>
-          Whether your family is exploring
-          possibilities or ready for a clearer
-          plan, we would welcome the opportunity
-          to learn about your student and answer
-          your questions.
+          Every family has a different story. Whether
+          your student is beginning to explore their
+          interests, questioning their direction, or
+          preparing for their next educational chapter,
+          we welcome the opportunity to get to know them.
         </p>
 
-        <a class="button"
+        <p>
+          Schedule a free 30-minute consultation to
+          meet us, share your questions, and explore
+          how CCR Scholars can support your family.
+        </p>
+
+        <a class="button button-primary"
            href="contact.html#contact-form">
           Schedule a Free Consultation
         </a>
 
       </div>
+
     </section>
 
   </main>
@@ -805,12 +1569,14 @@
   <!-- FOOTER -->
 
   <footer>
+
     <div class="container">
 
       <div class="foot">
 
         <img src="ccrscholars-logo.png"
-             alt="CCR Scholars logo">
+             alt="CCR Scholars compass and graduation cap logo"
+             loading="lazy">
 
         <div class="footer-info">
 
@@ -819,33 +1585,50 @@
           </h3>
 
           <p>
+
             <strong>
               Family Supported. Student Driven.
               Future Focused.
             </strong>
+
           </p>
 
           <p>
-            Helping students discover their strengths,
-            explore possibilities, and find
-            their own path forward.
+            Helping students discover who they are,
+            explore meaningful possibilities, and
+            build a future that feels right for them.
+          </p>
+
+          <p>
+            From eighth grade through the first
+            semester of college.
           </p>
 
         </div>
 
-        <a class="footer-contact"
-           href="contact.html#contact-form">
-          Contact Us
-        </a>
+        <div class="footer-contact">
+
+          <a href="contact.html#contact-form">
+            Contact Us
+          </a>
+
+          <a href="mailto:ccrscholarsinfo@gmail.com">
+            ccrscholarsinfo@gmail.com
+          </a>
+
+        </div>
 
       </div>
 
       <div class="footer-bottom">
-        © 2026 College &amp; Career Roadmap Scholars.
+
+        &copy; 2026 College &amp; Career Roadmap Scholars.
         All rights reserved.
+
       </div>
 
     </div>
+
   </footer>
 
 </body>
