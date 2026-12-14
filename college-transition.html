@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -10,6 +11,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:wght@400;500;600&display=swap" rel="stylesheet">
 
   <style>
@@ -123,7 +125,8 @@
       background: var(--sage);
     }
 
-    a:focus-visible {
+    a:focus-visible,
+    button:focus-visible {
       outline: 3px solid var(--orange);
       outline-offset: 4px;
     }
@@ -135,7 +138,7 @@
       padding: 12px 20px;
       background: var(--navy);
       color: white;
-      z-index: 10;
+      z-index: 100;
     }
 
     .skip-link:focus {
@@ -146,7 +149,7 @@
       scroll-margin-top: 25px;
     }
 
-    /* HEADER */
+    /* STANDARD RESPONSIVE HEADER */
 
     header {
       background: var(--cream);
@@ -155,15 +158,19 @@
 
     .nav {
       display: flex;
+      flex-direction: row;
       justify-content: space-between;
       align-items: center;
-      gap: 20px;
+      width: min(1500px, calc(100% - 48px));
+      margin: auto;
       padding: 15px 0;
+      gap: 25px;
     }
 
     .brand {
       display: flex;
       align-items: center;
+      justify-content: flex-start;
       gap: 8px;
       flex-shrink: 0;
     }
@@ -172,6 +179,7 @@
       width: 105px;
       height: 105px;
       object-fit: contain;
+      flex-shrink: 0;
     }
 
     .brand span {
@@ -190,17 +198,76 @@
 
     nav {
       display: flex;
+      flex: 1;
+      min-width: 0;
       align-items: center;
       justify-content: flex-end;
       flex-wrap: wrap;
-      gap: 19px;
+      gap: 10px 18px;
       font-size: 13px;
       font-weight: 600;
     }
 
-    nav a:not(.button):hover,
+    nav a {
+      white-space: nowrap;
+    }
+
+    nav a:not(.button) {
+      padding: 5px 0;
+      border-bottom: 2px solid transparent;
+    }
+
+    nav a:not(.button):hover {
+      color: var(--orange);
+    }
+
     nav a[aria-current="page"] {
       color: var(--orange);
+      border-bottom-color: var(--orange);
+    }
+
+    nav .button {
+      padding: 11px 20px;
+    }
+
+    /* MOBILE HAMBURGER BUTTON */
+
+    .menu-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 5px;
+      width: 44px;
+      height: 44px;
+      padding: 10px;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--navy);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .menu-toggle span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--navy);
+      border-radius: 2px;
+      transition: transform .2s, opacity .2s;
+    }
+
+    .menu-toggle[aria-expanded="true"] span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .menu-toggle[aria-expanded="true"] span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .menu-toggle[aria-expanded="true"] span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
     }
 
     /* HERO */
@@ -350,7 +417,7 @@
 
     .package {
       display: grid;
-      grid-template-columns: 1.3fr .7fr;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr);
       align-items: center;
       gap: 45px;
       background: #f2f5ef;
@@ -500,16 +567,98 @@
       font-size: 11px;
     }
 
-    /* TABLET */
+    /* SMALLER DESKTOP SCREENS */
+
+    @media (max-width: 1200px) {
+
+      .nav {
+        width: calc(100% - 36px);
+        gap: 18px;
+      }
+
+      nav {
+        gap: 8px 14px;
+        font-size: 12px;
+      }
+
+      nav .button {
+        padding: 10px 17px;
+      }
+
+    }
+
+    /* TABLET AND MOBILE NAVIGATION */
 
     @media (max-width: 1000px) {
 
       .nav {
-        flex-wrap: wrap;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 0;
+      }
+
+      .brand {
+        min-width: 0;
+      }
+
+      .brand img {
+        width: 85px;
+        height: 85px;
+      }
+
+      .brand span {
+        font-size: 12px;
+      }
+
+      .brand small {
+        font-size: 9px;
+      }
+
+      .menu-ready .menu-toggle {
+        display: flex;
       }
 
       nav {
+        grid-column: 1 / -1;
+        flex-direction: column;
+        align-items: stretch;
         justify-content: flex-start;
+        width: 100%;
+        gap: 0;
+        padding: 8px 0 12px;
+        border-top: 1px solid var(--border);
+        font-size: 14px;
+      }
+
+      .menu-ready nav {
+        display: none;
+      }
+
+      .menu-ready nav.is-open {
+        display: flex;
+      }
+
+      nav a:not(.button) {
+        display: block;
+        padding: 12px 8px;
+        border-bottom: 1px solid var(--border);
+        white-space: normal;
+        min-height: 44px;
+      }
+
+      nav a[aria-current="page"] {
+        color: var(--orange);
+        border-bottom-color: var(--border);
+        background: var(--sand);
+      }
+
+      nav .button {
+        margin-top: 16px;
+        padding: 13px 22px;
+        width: 100%;
+        min-height: 44px;
       }
 
       .hero-grid,
@@ -528,7 +677,7 @@
 
     }
 
-    /* MOBILE */
+    /* MOBILE CONTENT */
 
     @media (max-width: 700px) {
 
@@ -537,20 +686,7 @@
       }
 
       .nav {
-        flex-direction: column;
-        align-items: center;
-        gap: 12px;
-      }
-
-      .brand img {
-        width: 85px;
-        height: 85px;
-      }
-
-      nav {
-        justify-content: center;
-        gap: 12px 18px;
-        padding-bottom: 10px;
+        width: calc(100% - 30px);
       }
 
       .hero {
@@ -568,7 +704,7 @@
       .hero-grid,
       .partnership-grid,
       .package {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
 
       .hero-photo {
@@ -610,12 +746,31 @@
     @media (max-width: 480px) {
 
       .session-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
 
     }
 
+    /* SMALL MOBILE SCREENS */
+
     @media (max-width: 380px) {
+
+      .brand {
+        gap: 6px;
+      }
+
+      .brand img {
+        width: 65px;
+        height: 65px;
+      }
+
+      .brand span {
+        font-size: 10px;
+      }
+
+      .brand small {
+        font-size: 8px;
+      }
 
       .hero h1 {
         font-size: 37px;
@@ -627,13 +782,16 @@
 
     }
 
+    /* ACCESSIBILITY */
+
     @media (prefers-reduced-motion: reduce) {
 
       html {
         scroll-behavior: auto;
       }
 
-      .button {
+      .button,
+      .menu-toggle span {
         transition: none;
       }
 
@@ -657,7 +815,7 @@
 
   <header>
 
-    <div class="container nav">
+    <div class="nav" id="site-header">
 
       <a class="brand" href="index.html">
 
@@ -675,9 +833,25 @@
 
       </a>
 
-      <!-- UPDATED NAVIGATION -->
+      <!-- MOBILE HAMBURGER MENU BUTTON -->
 
-      <nav aria-label="Main navigation">
+      <button
+        class="menu-toggle"
+        id="menu-toggle"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="main-navigation">
+
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+
+      </button>
+
+      <!-- STANDARD NAVIGATION FOR ALL SEVEN PAGES -->
+
+      <nav id="main-navigation" aria-label="Main navigation">
 
         <a href="index.html">
           Home
@@ -1096,6 +1270,89 @@
     </div>
 
   </footer>
+
+  <!-- MOBILE NAVIGATION SCRIPT -->
+
+  <script>
+
+    const siteHeader = document.getElementById('site-header');
+    const menuToggle = document.getElementById('menu-toggle');
+    const mainNavigation = document.getElementById('main-navigation');
+    const mobileScreen = window.matchMedia('(max-width: 1000px)');
+
+    function setMenu(open, returnFocus = false) {
+
+      mainNavigation.classList.toggle('is-open', open);
+
+      menuToggle.setAttribute(
+        'aria-expanded',
+        String(open)
+      );
+
+      menuToggle.setAttribute(
+        'aria-label',
+        open ? 'Close navigation menu' : 'Open navigation menu'
+      );
+
+      if (returnFocus && mobileScreen.matches) {
+        menuToggle.focus();
+      }
+
+    }
+
+    menuToggle.addEventListener('click', function () {
+
+      const isOpen =
+        menuToggle.getAttribute('aria-expanded') === 'true';
+
+      setMenu(!isOpen);
+
+    });
+
+    document.addEventListener('keydown', function (event) {
+
+      if (
+        event.key === 'Escape' &&
+        menuToggle.getAttribute('aria-expanded') === 'true'
+      ) {
+        setMenu(false, true);
+      }
+
+    });
+
+    mainNavigation.querySelectorAll('a').forEach(function (link) {
+
+      link.addEventListener('click', function () {
+
+        if (mobileScreen.matches) {
+          setMenu(false);
+        }
+
+      });
+
+    });
+
+    function resetMenu() {
+
+      const focusWasInMenu =
+        mainNavigation.contains(document.activeElement);
+
+      setMenu(
+        false,
+        mobileScreen.matches && focusWasInMenu
+      );
+
+    }
+
+    if (mobileScreen.addEventListener) {
+      mobileScreen.addEventListener('change', resetMenu);
+    } else {
+      mobileScreen.addListener(resetMenu);
+    }
+
+    siteHeader.classList.add('menu-ready');
+
+  </script>
 
 </body>
 </html>
