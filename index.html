@@ -1,10 +1,11 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Personalized college and career guidance for students in grades 8–12 and their families.">
+
+  <meta name="description" content="Personalized college and career guidance, self-discovery, academic planning and college transition coaching from eighth grade through the first semester of college.">
+
   <title>College &amp; Career Roadmap Scholars</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -93,14 +94,23 @@
     }
 
     .button-primary {
-      background: var(--orange);
-      border-color: var(--orange);
+      background: #b45c2d;
+      border-color: #b45c2d;
       color: white;
+    }
+
+    .button-primary:hover {
+      background: #984923;
+      border-color: #984923;
     }
 
     .button-secondary {
       background: transparent;
       color: var(--navy);
+    }
+
+    .button-secondary:hover {
+      background: #f0f3ed;
     }
 
     a:focus-visible {
@@ -145,7 +155,7 @@
 
     .brand small {
       display: block;
-      color: #8a806f;
+      color: #756b5b;
       font-size: 10px;
       margin-top: 4px;
     }
@@ -161,11 +171,10 @@
 
     .links .button {
       padding: 13px 25px;
-      border: 1px solid var(--orange);
     }
 
     .links a:not(.button):hover {
-      color: var(--orange);
+      color: #a85a30;
     }
 
     .links [aria-current="page"] {
@@ -186,12 +195,12 @@
     }
 
     .hero h1 {
-      font-size: clamp(44px, 5.2vw, 67px);
+      font-size: clamp(40px, 5.2vw, 65px);
       margin: 16px 0 22px;
     }
 
     .hero h1 em {
-      color: var(--orange);
+      color: #b45c2d;
       font-style: normal;
     }
 
@@ -210,7 +219,7 @@
     .tagline {
       font-size: 13px;
       font-weight: 600;
-      color: #6a7b80;
+      color: #596d78;
     }
 
     .hero-photo,
@@ -221,7 +230,7 @@
     }
 
     .hero-photo {
-      height: 440px;
+      height: 460px;
     }
 
     .strap {
@@ -235,11 +244,24 @@
       font-weight: 600;
     }
 
-    /* ABOUT */
+    /* GENERAL SECTIONS */
 
     .section {
       padding: 94px 0;
     }
+
+    .heading {
+      text-align: center;
+      max-width: 750px;
+      margin: 0 auto 43px;
+    }
+
+    .center-action {
+      margin-top: 30px;
+      text-align: center;
+    }
+
+    /* OUR PHILOSOPHY */
 
     .story {
       background: white;
@@ -253,11 +275,15 @@
     }
 
     .story-photo {
-      height: 435px;
+      height: 470px;
     }
 
     .story-copy p {
       margin: 15px 0;
+    }
+
+    .story-copy .button {
+      margin-top: 15px;
     }
 
     .check {
@@ -273,29 +299,23 @@
       color: #5e8067;
     }
 
-    /* FIVE STEPS */
+    /* SIX STAGES */
 
     .approach {
       background: var(--sand);
     }
 
-    .heading {
-      text-align: center;
-      max-width: 710px;
-      margin: 0 auto 43px;
-    }
-
     .steps {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 15px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
     }
 
     .step {
       background: white;
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 28px 15px;
+      padding: 30px 24px;
       text-align: center;
     }
 
@@ -316,13 +336,18 @@
       color: #a45b31;
     }
 
+    .step:last-child {
+      background: #e8eee5;
+      border-color: #c4d3c5;
+    }
+
     .step h3 {
-      font-size: 22px;
+      font-size: 25px;
       margin: 0 0 9px;
     }
 
     .step p {
-      font-size: 12px;
+      font-size: 14px;
       margin: 0;
     }
 
@@ -330,8 +355,99 @@
       text-align: center;
       margin: 31px 0 0;
       font-family: Fraunces, Georgia, serif;
-      font-size: 21px;
-      color: #6d8373;
+      font-size: 23px;
+      color: #526b59;
+    }
+
+    /* BEYOND ACCEPTANCE */
+
+    .transition {
+      background: var(--navy);
+      color: white;
+    }
+
+    .transition-grid {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 65px;
+      align-items: center;
+    }
+
+    .transition .eyebrow {
+      color: #f4bd96;
+    }
+
+    .transition h2 {
+      color: white;
+    }
+
+    .transition p {
+      color: #e1e9ed;
+    }
+
+    .transition .button {
+      margin-top: 15px;
+    }
+
+    .transition-panel {
+      padding: 35px;
+      border-radius: 15px;
+      background: #f2f5ef;
+      color: var(--navy);
+    }
+
+    .transition-panel h3 {
+      font-size: 29px;
+      margin: 0 0 25px;
+    }
+
+    .transition-panel ol {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      counter-reset: milestone;
+    }
+
+    .transition-panel li {
+      position: relative;
+      padding: 0 0 20px 48px;
+      margin-bottom: 15px;
+      border-bottom: 1px solid #d5dfd3;
+      counter-increment: milestone;
+      font-size: 14px;
+    }
+
+    .transition-panel li::before {
+      content: counter(milestone, decimal-leading-zero);
+      position: absolute;
+      top: 0;
+      left: 0;
+      background: #dbe7da;
+      color: #46644d;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .transition-panel li:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+    }
+
+    .transition-panel strong {
+      display: block;
+      color: var(--navy);
+      margin-bottom: 3px;
+    }
+
+    .transition-panel .small-note {
+      font-size: 12px;
+      color: var(--ink-soft);
+      margin-bottom: 0;
     }
 
     /* SERVICES */
@@ -347,6 +463,8 @@
     }
 
     .card {
+      display: flex;
+      flex-direction: column;
       padding: 32px 26px;
       border: 1px solid var(--border);
       border-radius: 13px;
@@ -359,7 +477,7 @@
     }
 
     .card-label {
-      color: #aa5e32;
+      color: #a85a30;
       font-size: 11px;
       text-transform: uppercase;
       letter-spacing: .12em;
@@ -383,52 +501,127 @@
 
     .card p,
     .card li {
-      font-size: 13px;
+      font-size: 14px;
     }
 
     .card p {
-      min-height: 70px;
+      min-height: 85px;
     }
 
     .card ul {
       list-style: none;
       border-top: 1px solid var(--border);
       padding: 17px 0 0;
-      margin: 17px 0;
+      margin: 17px 0 25px;
+      flex: 1;
     }
 
     .card li {
+      position: relative;
+      padding-left: 23px;
       margin: 10px 0;
     }
 
     .card li::before {
       content: '✓';
+      position: absolute;
+      left: 0;
       color: #62836b;
-      margin-right: 10px;
       font-weight: 700;
     }
 
     .card .button {
-      margin-top: 10px;
+      margin-top: auto;
       width: 100%;
       text-align: center;
     }
 
+    /* COLLEGE TRANSITION PACKAGE */
+
+    .semester-offer {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 40px;
+      align-items: center;
+      margin-top: 28px;
+      padding: 35px;
+      background: #e8eee5;
+      border: 1px solid #c4d3c5;
+      border-radius: 14px;
+    }
+
+    .semester-offer h3 {
+      font-size: 30px;
+      margin: 10px 0;
+    }
+
+    .semester-offer p {
+      max-width: 680px;
+      margin-bottom: 0;
+      font-size: 14px;
+    }
+
+    .semester-price {
+      text-align: center;
+    }
+
+    .semester-price .button {
+      margin-top: 16px;
+    }
+
+    /* SPECIALIZED SERVICES */
+
     .special {
       margin-top: 24px;
-      padding: 22px;
+      padding: 28px;
       background: #fff6ec;
+      border: 1px solid var(--border);
       border-radius: 12px;
-      font-size: 13px;
       text-align: center;
       color: var(--ink-soft);
     }
 
-    .special strong {
+    .special h3 {
+      font-size: 25px;
       color: var(--navy);
+      margin: 0 0 10px;
     }
 
-    /* CONSULTATION SECTION */
+    .special p {
+      max-width: 800px;
+      font-size: 14px;
+      margin: 0 auto 15px;
+    }
+
+    .special a {
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 13px;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* FOUNDERS */
+
+    .founders {
+      background: var(--sand);
+      text-align: center;
+    }
+
+    .founders .container {
+      max-width: 850px;
+    }
+
+    .founders p {
+      max-width: 740px;
+      margin: 15px auto;
+    }
+
+    .founders .button {
+      margin-top: 15px;
+    }
+
+    /* CONSULTATION */
 
     .consultation {
       background: #e8eee5;
@@ -478,15 +671,18 @@
     }
 
     .footer-contact a {
+      display: block;
       color: var(--navy);
       font-size: 14px;
       font-weight: 700;
       text-decoration: underline;
       text-underline-offset: 4px;
+      margin: 7px 0;
+      overflow-wrap: anywhere;
     }
 
     .footer-contact a:hover {
-      color: var(--orange);
+      color: #a85a30;
     }
 
     .footer-bottom {
@@ -501,8 +697,10 @@
     /* TABLET */
 
     @media (max-width: 900px) {
+
       .hero-grid,
-      .story-grid {
+      .story-grid,
+      .transition-grid {
         gap: 30px;
       }
 
@@ -512,6 +710,14 @@
 
       .steps {
         grid-template-columns: repeat(3, 1fr);
+      }
+
+      .cards {
+        gap: 12px;
+      }
+
+      .card {
+        padding: 24px 18px;
       }
 
       .foot {
@@ -531,6 +737,7 @@
     /* MOBILE */
 
     @media (max-width: 700px) {
+
       .nav {
         align-items: flex-start;
         flex-direction: column;
@@ -552,6 +759,8 @@
 
       .hero-grid,
       .story-grid,
+      .transition-grid,
+      .semester-offer,
       .cards {
         grid-template-columns: 1fr;
       }
@@ -567,15 +776,34 @@
 
       .steps {
         grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
       }
 
-      .step:last-child {
-        grid-column: 1 / -1;
+      .step {
+        padding: 24px 15px;
+      }
+
+      .step h3 {
+        font-size: 22px;
+      }
+
+      .step p {
+        font-size: 13px;
+      }
+
+      .transition-panel {
+        padding: 25px;
       }
 
       .card h3,
       .card p {
         min-height: 0;
+      }
+
+      .semester-offer {
+        gap: 20px;
+        padding: 25px;
+        text-align: center;
       }
 
       .foot {
@@ -595,11 +823,36 @@
       }
     }
 
+    @media (max-width: 380px) {
+
+      .steps {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 36px;
+      }
+
+      .container {
+        width: calc(100% - 30px);
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
+
       html {
         scroll-behavior: auto;
       }
+
+      .button {
+        transition: none;
+      }
+
+      .button:hover {
+        transform: none;
+      }
     }
+
   </style>
 </head>
 
@@ -611,6 +864,7 @@
     <div class="container nav">
 
       <a class="brand" href="index.html">
+
         <img src="ccrscholars-logo.png"
              alt="College and Career Roadmap Scholars logo">
 
@@ -619,6 +873,7 @@
           ROADMAP SCHOLARS
           <small>FAMILY SUPPORTED · STUDENT DRIVEN</small>
         </span>
+
       </a>
 
       <nav class="links" aria-label="Main navigation">
@@ -645,7 +900,7 @@
 
         <a class="button button-primary"
            href="contact.html#contact-form">
-          Let's Talk
+          Let Us Talk
         </a>
 
       </nav>
@@ -658,25 +913,32 @@
     <!-- HERO SECTION -->
 
     <section class="hero" id="home">
+
       <div class="container hero-grid">
 
         <div>
 
           <div class="eyebrow">
-            A more personal path to what comes next
+            From self-discovery to college success
           </div>
 
           <h1>
-            Their future starts with
-            <em>who they are.</em>
+            Their future is about more than
+            <em>getting into college.</em>
           </h1>
 
           <p>
-            Big decisions do not have to feel overwhelming.
-            We help students in grades 8–12 discover what
-            makes them unique, explore what is possible,
-            and build a thoughtful plan for college,
-            career, and beyond.
+            What makes your student happy? What inspires
+            them? What kind of future feels right for them?
+          </p>
+
+          <p>
+            We help students discover their strengths,
+            explore meaningful opportunities, and build
+            a personalized roadmap for academic, career,
+            and personal success. Our guidance begins
+            as early as eighth grade and continues
+            through their first semester of college.
           </p>
 
           <div class="actions">
@@ -704,72 +966,103 @@
              alt="Teenagers working together on schoolwork around a laptop">
 
       </div>
+
     </section>
 
+    <!-- BRAND STRAP -->
+
     <div class="strap">
-      Thoughtful guidance &nbsp; · &nbsp;
-      Individualized roadmaps &nbsp; · &nbsp;
-      Grades 8–12 &nbsp; · &nbsp;
-      Families working together
+
+      <div class="container">
+
+        Self-discovery &nbsp; · &nbsp;
+        Personalized roadmaps &nbsp; · &nbsp;
+        Family partnership &nbsp; · &nbsp;
+        College transition support
+
+      </div>
+
     </div>
 
-    <!-- ABOUT SECTION -->
+    <!-- OUR PHILOSOPHY -->
 
     <section class="section story" id="about">
+
       <div class="container story-grid">
 
         <img class="story-photo"
              src="student-planning.jpg"
-             alt="Teenage student working on schoolwork at a desk">
+             alt="Teenage student working on schoolwork at a desk"
+             loading="lazy">
 
         <div class="story-copy">
 
           <div class="eyebrow">
-            A little more about us
+            Our philosophy
           </div>
 
           <h2>
-            More than a college plan.
-            A plan that fits your student.
+            Discover who they are.
+            Explore who they can become.
           </h2>
 
           <p>
-            Every student has different interests,
-            strengths, and dreams. There is no
-            one-size-fits-all route to a meaningful
-            future, and there should not be.
+            Success looks different for every student.
+            Some have known what they want to do for
+            years, while others are still discovering
+            their interests. Both are perfectly normal.
           </p>
 
           <p>
-            We work alongside students and families
-            to make the journey clearer, less stressful,
-            and more personal.
+            We take the time to get to know each student
+            before helping them make decisions about
+            college, careers, or other educational
+            pathways. Their interests, values, personality,
+            and aspirations are at the heart of everything
+            we do.
+          </p>
+
+          <p>
+            Our role is to guide, encourage, and help
+            students build confidence in their own
+            decisions. We partner with families while
+            giving students room to grow, change direction,
+            and take ownership of their future.
           </p>
 
           <div class="check">
-            <b>✓</b>
-            Start with each student's strengths,
-            interests, and goals.
+            <b aria-hidden="true">✓</b>
+            Explore strengths, interests, values,
+            and personal goals.
           </div>
 
           <div class="check">
-            <b>✓</b>
-            Turn big questions into practical next steps.
+            <b aria-hidden="true">✓</b>
+            Connect academic choices to meaningful
+            real-world experiences.
           </div>
 
           <div class="check">
-            <b>✓</b>
-            Keep parents informed while students
-            build confidence.
+            <b aria-hidden="true">✓</b>
+            Keep families informed while students
+            develop confidence and independence.
           </div>
+
+          <a class="button button-secondary"
+             href="about.html">
+            Get to Know Us
+          </a>
 
         </div>
+
       </div>
+
     </section>
 
     <!-- OUR APPROACH -->
 
     <section class="section approach" id="approach">
+
       <div class="container">
 
         <div class="heading">
@@ -779,62 +1072,105 @@
           </div>
 
           <h2>
-            One student. Five thoughtful steps.
+            One student. Six thoughtful steps.
           </h2>
 
           <p>
             A living roadmap that grows and changes
-            with your student throughout high school.
+            with your student throughout high school
+            and into their first semester of college.
           </p>
 
         </div>
 
         <div class="steps">
 
-          <div class="step">
+          <article class="step">
+
             <div class="number">01</div>
+
             <h3>Discover</h3>
-            <p>
-              Get to know strengths, interests,
-              and possibilities.
-            </p>
-          </div>
 
-          <div class="step">
+            <p>
+              Explore personal strengths, interests,
+              values, personality, and aspirations.
+              Learn what motivates your student
+              and brings them fulfillment.
+            </p>
+
+          </article>
+
+          <article class="step">
+
             <div class="number">02</div>
+
             <h3>Experience</h3>
-            <p>
-              Explore activities, skills,
-              and real-world opportunities.
-            </p>
-          </div>
 
-          <div class="step">
+            <p>
+              Connect interests to extracurricular
+              activities, leadership opportunities,
+              volunteering, internships, and
+              career exploration.
+            </p>
+
+          </article>
+
+          <article class="step">
+
             <div class="number">03</div>
+
             <h3>Roadmap</h3>
-            <p>
-              Build a personal plan
-              with clear milestones.
-            </p>
-          </div>
 
-          <div class="step">
+            <p>
+              Create a personalized academic and
+              career plan with meaningful goals,
+              course selections, and clear milestones.
+            </p>
+
+          </article>
+
+          <article class="step">
+
             <div class="number">04</div>
-            <h3>Monitor</h3>
-            <p>
-              Review progress and adjust
-              as goals evolve.
-            </p>
-          </div>
 
-          <div class="step">
-            <div class="number">05</div>
-            <h3>Apply</h3>
+            <h3>Monitor</h3>
+
             <p>
-              Take confident steps
-              toward what comes next.
+              Reflect on progress, celebrate achievements,
+              identify challenges, and adjust the
+              roadmap as interests and goals evolve.
             </p>
-          </div>
+
+          </article>
+
+          <article class="step">
+
+            <div class="number">05</div>
+
+            <h3>Apply</h3>
+
+            <p>
+              Explore colleges, career training,
+              applications, scholarships, and
+              postsecondary opportunities that
+              align with the student.
+            </p>
+
+          </article>
+
+          <article class="step">
+
+            <div class="number">06</div>
+
+            <h3>Thrive</h3>
+
+            <p>
+              Navigate the first semester of college,
+              build independence, reflect on personal
+              and academic fit, and continue growing.
+            </p>
+
+          </article>
 
         </div>
 
@@ -843,12 +1179,146 @@
           Possibility, not a prescribed path.
         </p>
 
+        <div class="center-action">
+
+          <a class="button button-secondary"
+             href="approach.html">
+            Explore Our Approach
+          </a>
+
+        </div>
+
       </div>
+
+    </section>
+
+    <!-- BEYOND ACCEPTANCE -->
+
+    <section class="section transition"
+             id="beyond-acceptance">
+
+      <div class="container transition-grid">
+
+        <div>
+
+          <div class="eyebrow">
+            Beyond Acceptance
+          </div>
+
+          <h2>
+            Getting there is only the beginning.
+          </h2>
+
+          <p>
+            Receiving a college acceptance letter is an
+            important milestone, but it is not the end
+            of the journey.
+          </p>
+
+          <p>
+            College brings new responsibilities,
+            relationships, academic expectations,
+            and opportunities for personal growth.
+            Even students who feel well prepared may
+            begin to question their major, career
+            direction, or college choice.
+          </p>
+
+          <p>
+            Our College Transition &amp; Success support
+            gives students a familiar mentor as they
+            navigate their first semester. We help them
+            reflect on their experiences, recognize
+            challenges early, and identify the resources
+            they need to move forward.
+          </p>
+
+          <p>
+            Are they happy? Do they feel a sense of
+            belonging? Does their chosen direction
+            still feel right? These questions matter
+            just as much as getting accepted.
+          </p>
+
+          <p>
+            Changing direction is not a failure.
+            It is part of discovering who they are.
+          </p>
+
+          <a class="button button-primary"
+             href="contact.html#contact-form">
+            Ask About College Transition Support
+          </a>
+
+        </div>
+
+        <div class="transition-panel">
+
+          <h3>
+            Four meaningful check-ins
+          </h3>
+
+          <ol>
+
+            <li>
+
+              <strong>Before College Begins</strong>
+
+              Prepare for independence, discuss
+              expectations, establish personal goals,
+              and identify campus resources.
+
+            </li>
+
+            <li>
+
+              <strong>The First 30 Days</strong>
+
+              Reflect on adjustment, belonging,
+              academic experiences, routines,
+              and early challenges.
+
+            </li>
+
+            <li>
+
+              <strong>Midsemester</strong>
+
+              Review academic progress, personal
+              satisfaction, major alignment, and
+              any concerns that may need attention.
+
+            </li>
+
+            <li>
+
+              <strong>End of the Semester</strong>
+
+              Celebrate accomplishments, reflect
+              on experiences, reassess goals, and
+              update the student's roadmap.
+
+            </li>
+
+          </ol>
+
+          <p class="small-note">
+            Parent communication during college is
+            guided by student consent. Our mentorship
+            complements, rather than replaces, campus
+            academic advising and student support services.
+          </p>
+
+        </div>
+
+      </div>
+
     </section>
 
     <!-- SERVICES -->
 
     <section class="section services" id="services">
+
       <div class="container">
 
         <div class="heading">
@@ -862,16 +1332,18 @@
           </h2>
 
           <p>
-            Whether your family is just starting
-            or looking for ongoing guidance,
-            there is a place to begin.
+            Every student has different needs. Our
+            services provide families with flexible
+            options, from initial discovery and planning
+            to ongoing mentorship and college transition
+            support.
           </p>
 
         </div>
 
         <div class="cards">
 
-          <!-- ASSESSMENT -->
+          <!-- ROADMAP ASSESSMENT -->
 
           <article class="card">
 
@@ -884,24 +1356,47 @@
             </h3>
 
             <div class="price">
-              $450 <small>one time</small>
+              $495 <small>one time</small>
             </div>
 
             <p>
-              A student and family discovery session
-              followed by a customized academic,
-              experience, skills, and postsecondary roadmap.
+              A personalized discovery experience
+              that helps us understand your student
+              and create a meaningful plan for their
+              future.
             </p>
 
             <ul>
-              <li>Student and family discovery</li>
-              <li>Strengths and interests</li>
-              <li>Personalized roadmap</li>
+
+              <li>
+                Student and family discovery session
+              </li>
+
+              <li>
+                Strengths and interests exploration
+              </li>
+
+              <li>
+                Personal values and aspirations
+              </li>
+
+              <li>
+                Academic and educational review
+              </li>
+
+              <li>
+                Initial career and major exploration
+              </li>
+
+              <li>
+                Customized academic and career roadmap
+              </li>
+
             </ul>
 
             <a class="button button-secondary"
-               href="services.html#assessment">
-              Learn More
+               href="contact.html#contact-form">
+              Get Started
             </a>
 
           </article>
@@ -911,7 +1406,7 @@
           <article class="card featured">
 
             <div class="card-label">
-              Ongoing guidance
+              Ongoing mentorship
             </div>
 
             <h3>
@@ -919,24 +1414,51 @@
             </h3>
 
             <div class="price">
-              $175 <small>/ month</small>
+              $199 <small>/ month</small>
             </div>
 
             <p>
-              Ongoing support to help your student
-              stay focused and your family stay informed.
+              Consistent guidance for students
+              who benefit from encouragement,
+              accountability, and thoughtful
+              planning throughout high school.
             </p>
 
             <ul>
-              <li>Monthly 45-minute student session</li>
-              <li>Monthly parent update</li>
-              <li>Quarterly roadmap review</li>
-              <li>Academic, college, and career planning</li>
+
+              <li>
+                Monthly 45-minute student session
+              </li>
+
+              <li>
+                Monthly parent update
+              </li>
+
+              <li>
+                Quarterly roadmap review
+              </li>
+
+              <li>
+                Academic and career planning
+              </li>
+
+              <li>
+                Personal goal setting and progress tracking
+              </li>
+
+              <li>
+                Extracurricular and experience recommendations
+              </li>
+
+              <li>
+                College readiness guidance
+              </li>
+
             </ul>
 
             <a class="button button-primary"
-               href="services.html#plans">
-              Learn More
+               href="contact.html#contact-form">
+              Explore Essential Guidance
             </a>
 
           </article>
@@ -946,7 +1468,7 @@
           <article class="card">
 
             <div class="card-label">
-              Expanded support
+              Comprehensive support
             </div>
 
             <h3>
@@ -954,50 +1476,198 @@
             </h3>
 
             <div class="price">
-              $350 <small>/ month</small>
+              $399 <small>/ month</small>
             </div>
 
             <p>
-              More individualized support for
-              students and families who want
-              deeper planning.
+              A deeper mentoring experience for
+              students and families seeking more
+              individualized support, exploration,
+              and preparation for what comes next.
             </p>
 
             <ul>
-              <li>Monthly 60-minute student session</li>
-              <li>Additional 20-minute monthly check-in</li>
-              <li>Detailed progress updates</li>
-              <li>Deeper college and career mapping</li>
-              <li>Parent strategy meetings</li>
+
+              <li>
+                Monthly 60-minute student session
+              </li>
+
+              <li>
+                Additional 20-minute monthly check-in
+              </li>
+
+              <li>
+                Detailed student progress updates
+              </li>
+
+              <li>
+                Parent strategy meetings
+              </li>
+
+              <li>
+                Advanced college, major, and career mapping
+              </li>
+
+              <li>
+                Leadership, internship, and experience planning
+              </li>
+
+              <li>
+                Scholarship and financial aid guidance
+              </li>
+
+              <li>
+                College application and essay coaching
+                within agreed service limits
+              </li>
+
+              <li>
+                First-semester college transition support
+                while enrolled in the plan
+              </li>
+
             </ul>
 
             <a class="button button-secondary"
-               href="services.html#plans">
-              Learn More
+               href="contact.html#contact-form">
+              Explore Premier Navigator
             </a>
 
           </article>
 
         </div>
 
+        <!-- COLLEGE TRANSITION PACKAGE -->
+
+        <article class="semester-offer">
+
+          <div>
+
+            <div class="card-label">
+              Beyond Acceptance
+            </div>
+
+            <h3>
+              College Transition &amp; Success
+            </h3>
+
+            <p>
+              Designed for students preparing to begin
+              college or navigating their first semester.
+              This standalone package includes four
+              structured coaching sessions focused on
+              academic adjustment, independence,
+              personal satisfaction, major alignment,
+              and continued career exploration.
+            </p>
+
+          </div>
+
+          <div class="semester-price">
+
+            <div class="price">
+              $795 <small>/ semester</small>
+            </div>
+
+            <a class="button button-primary"
+               href="#beyond-acceptance">
+              Explore Beyond Acceptance
+            </a>
+
+          </div>
+
+        </article>
+
+        <!-- SPECIALIZED HOMESCHOOL SERVICES -->
+
         <div class="special">
 
-          <strong>
-            Specialized support available:
-          </strong>
+          <h3>
+            Specialized Support for Homeschool Families
+          </h3>
 
-          Homeschool curriculum planning,
-          transcript development,
-          and additional application support.
+          <p>
+            Homeschooling offers students the freedom
+            to explore an education that fits their
+            individual needs. We help families navigate
+            curriculum planning, transcript development,
+            academic milestones, career exploration,
+            college readiness, and the application process.
+          </p>
+
+          <p>
+            Additional application and individualized
+            educational support are also available
+            based on your family's needs.
+          </p>
+
+          <a href="contact.html#contact-form">
+            Ask Us About Specialized Services
+          </a>
+
+        </div>
+
+        <div class="center-action">
+
+          <a class="button button-secondary"
+             href="services.html">
+            View All Services
+          </a>
 
         </div>
 
       </div>
+
+    </section>
+
+    <!-- MEET THE FOUNDERS -->
+
+    <section class="section founders" id="founders">
+
+      <div class="container">
+
+        <div class="eyebrow">
+          Educators. Mentors. Partners.
+        </div>
+
+        <h2>
+          Experience that extends beyond the classroom.
+        </h2>
+
+        <p>
+          CCR Scholars was created by educators who
+          believe that every student deserves guidance
+          that recognizes their individuality, potential,
+          and personal aspirations.
+        </p>
+
+        <p>
+          Our experience in education, academic planning,
+          and student development shapes how we work with
+          families. We understand the importance of preparing
+          students for college, but we also recognize the
+          challenges they may face once they arrive.
+        </p>
+
+        <p>
+          We want students to feel heard, supported,
+          and confident as they make decisions about
+          their education and their future.
+        </p>
+
+        <a class="button button-secondary"
+           href="about.html">
+          Meet Our Founders
+        </a>
+
+      </div>
+
     </section>
 
     <!-- CONSULTATION -->
 
     <section class="consultation" id="consultation">
+
       <div class="container">
 
         <div class="eyebrow">
@@ -1005,14 +1675,20 @@
         </div>
 
         <h2>
-          Wondering where to begin?<br>
-          We can figure it out together.
+          Every future begins with a conversation.
         </h2>
 
         <p>
+          Whether your student has a clear direction
+          or is still figuring things out, we would
+          love to learn more about them.
+        </p>
+
+        <p>
           Start with a free 30-minute consultation.
-          Tell us about your student, ask questions,
-          and see how we can help your family move forward.
+          Tell us about your student, share your
+          questions and concerns, and discover how
+          CCR Scholars can support your family.
         </p>
 
         <a class="button button-primary"
@@ -1021,6 +1697,7 @@
         </a>
 
       </div>
+
     </section>
 
   </main>
@@ -1028,12 +1705,14 @@
   <!-- FOOTER -->
 
   <footer>
+
     <div class="container">
 
       <div class="foot">
 
         <img src="ccrscholars-logo.png"
-             alt="CCR Scholars compass and graduation cap logo">
+             alt="CCR Scholars compass and graduation cap logo"
+             loading="lazy">
 
         <div class="footer-info">
 
@@ -1042,15 +1721,22 @@
           </h3>
 
           <p>
+
             <strong>
               Family Supported. Student Driven. Future Focused.
             </strong>
+
           </p>
 
           <p>
-            Helping students discover their strengths,
-            explore possibilities, and find their own
-            path forward.
+            Helping students discover who they are,
+            explore meaningful possibilities, and
+            build a future that feels right for them.
+          </p>
+
+          <p>
+            From eighth grade through the first
+            semester of college.
           </p>
 
         </div>
@@ -1061,16 +1747,23 @@
             Contact Us
           </a>
 
+          <a href="mailto:ccrscholarsinfo@gmail.com">
+            ccrscholarsinfo@gmail.com
+          </a>
+
         </div>
 
       </div>
 
       <div class="footer-bottom">
-        © 2026 College &amp; Career Roadmap Scholars.
+
+        &copy; 2026 College &amp; Career Roadmap Scholars.
         All rights reserved.
+
       </div>
 
     </div>
+
   </footer>
 
 </body>
