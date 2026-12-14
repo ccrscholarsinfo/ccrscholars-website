@@ -174,7 +174,7 @@
       scroll-margin-top: 25px;
     }
 
-    /* STANDARD LEFT-ALIGNED HEADER */
+    /* STANDARD RESPONSIVE HEADER */
 
     header {
       background: var(--cream);
@@ -221,7 +221,7 @@
       margin-top: 5px;
     }
 
-    #main-navigation {
+    nav {
       display: flex;
       flex: 1;
       min-width: 0;
@@ -233,25 +233,25 @@
       font-weight: 600;
     }
 
-    #main-navigation a {
+    nav a {
       white-space: nowrap;
     }
 
-    #main-navigation a:not(.button) {
+    nav a:not(.button) {
       padding: 5px 0;
       border-bottom: 2px solid transparent;
     }
 
-    #main-navigation a:not(.button):hover {
+    nav a:not(.button):hover {
       color: var(--orange);
     }
 
-    #main-navigation a[aria-current="page"] {
+    nav a[aria-current="page"] {
       color: var(--orange);
       border-bottom-color: var(--orange);
     }
 
-    #main-navigation .button {
+    nav .button {
       padding: 11px 20px;
     }
 
@@ -259,27 +259,27 @@
 
     .menu-toggle {
       display: none;
-      width: 46px;
-      height: 46px;
-      padding: 10px;
-      background: transparent;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      cursor: pointer;
-      flex-shrink: 0;
-      color: var(--navy);
       align-items: center;
       justify-content: center;
       flex-direction: column;
       gap: 5px;
+      width: 44px;
+      height: 44px;
+      padding: 10px;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--navy);
+      cursor: pointer;
+      flex-shrink: 0;
     }
 
     .menu-toggle span {
       display: block;
-      width: 24px;
+      width: 22px;
       height: 2px;
-      border-radius: 2px;
       background: var(--navy);
+      border-radius: 2px;
       transition: transform .2s, opacity .2s;
     }
 
@@ -798,12 +798,12 @@
         gap: 18px;
       }
 
-      #main-navigation {
+      nav {
         gap: 8px 14px;
         font-size: 12px;
       }
 
-      #main-navigation .button {
+      nav .button {
         padding: 10px 17px;
       }
 
@@ -814,13 +814,14 @@
     @media (max-width: 1000px) {
 
       .nav {
-        flex-wrap: wrap;
-        gap: 12px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 10px;
         padding: 12px 0;
       }
 
       .brand {
-        flex: 1;
         min-width: 0;
       }
 
@@ -830,53 +831,56 @@
       }
 
       .brand span {
-        min-width: 0;
-        overflow-wrap: anywhere;
+        font-size: 12px;
+      }
+
+      .brand small {
+        font-size: 9px;
       }
 
       .menu-ready .menu-toggle {
         display: flex;
       }
 
-      #main-navigation {
-        flex: 0 0 100%;
-        width: 100%;
+      nav {
+        grid-column: 1 / -1;
         flex-direction: column;
         align-items: stretch;
         justify-content: flex-start;
+        width: 100%;
         gap: 0;
-        padding: 10px 0;
+        padding: 8px 0 12px;
         border-top: 1px solid var(--border);
         font-size: 14px;
       }
 
-      .menu-ready #main-navigation {
+      .menu-ready nav {
         display: none;
       }
 
-      .menu-ready #main-navigation.is-open {
+      .menu-ready nav.is-open {
         display: flex;
       }
 
-      #main-navigation a {
-        white-space: normal;
-      }
-
-      #main-navigation a:not(.button) {
-        padding: 12px 4px;
+      nav a:not(.button) {
+        display: block;
+        padding: 12px 8px;
         border-bottom: 1px solid var(--border);
+        white-space: normal;
         min-height: 44px;
       }
 
-      #main-navigation a[aria-current="page"] {
+      nav a[aria-current="page"] {
         color: var(--orange);
         border-bottom-color: var(--border);
+        background: var(--sand);
       }
 
-      #main-navigation .button {
-        margin-top: 15px;
-        padding: 13px 20px;
-        align-self: flex-start;
+      nav .button {
+        margin-top: 16px;
+        padding: 13px 22px;
+        width: 100%;
+        min-height: 44px;
       }
 
       .intro-grid {
@@ -908,23 +912,6 @@
 
       .nav {
         width: calc(100% - 30px);
-      }
-
-      .brand {
-        gap: 6px;
-      }
-
-      .brand img {
-        width: 75px;
-        height: 75px;
-      }
-
-      .brand span {
-        font-size: 11px;
-      }
-
-      .brand small {
-        font-size: 8px;
       }
 
       .intro {
@@ -1011,15 +998,17 @@
 
     }
 
+    /* SMALL MOBILE SCREENS */
+
     @media (max-width: 380px) {
 
-      .intro h1 {
-        font-size: 36px;
+      .brand {
+        gap: 6px;
       }
 
       .brand img {
-        width: 60px;
-        height: 60px;
+        width: 65px;
+        height: 65px;
       }
 
       .brand span {
@@ -1028,6 +1017,10 @@
 
       .brand small {
         font-size: 8px;
+      }
+
+      .intro h1 {
+        font-size: 36px;
       }
 
       .assessment,
@@ -1043,6 +1036,8 @@
       }
 
     }
+
+    /* ACCESSIBILITY */
 
     @media (prefers-reduced-motion: reduce) {
 
@@ -1076,7 +1071,7 @@
 
   <header>
 
-    <div class="nav">
+    <div class="nav" id="site-header">
 
       <a class="brand" href="index.html">
 
@@ -1094,13 +1089,15 @@
 
       </a>
 
-      <!-- MOBILE MENU BUTTON -->
+      <!-- MOBILE HAMBURGER MENU BUTTON -->
 
-      <button class="menu-toggle"
-              type="button"
-              aria-label="Open navigation menu"
-              aria-controls="main-navigation"
-              aria-expanded="false">
+      <button
+        class="menu-toggle"
+        id="menu-toggle"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="main-navigation">
 
         <span aria-hidden="true"></span>
         <span aria-hidden="true"></span>
@@ -1108,10 +1105,9 @@
 
       </button>
 
-      <!-- STANDARD NAVIGATION -->
+      <!-- STANDARD NAVIGATION FOR ALL SEVEN PAGES -->
 
-      <nav id="main-navigation"
-           aria-label="Main navigation">
+      <nav id="main-navigation" aria-label="Main navigation">
 
         <a href="index.html">
           Home
@@ -1953,120 +1949,82 @@
 
   <script>
 
-    (() => {
+    const siteHeader = document.getElementById('site-header');
+    const menuToggle = document.getElementById('menu-toggle');
+    const mainNavigation = document.getElementById('main-navigation');
+    const mobileScreen = window.matchMedia('(max-width: 1000px)');
 
-      const menuButton = document.querySelector('.menu-toggle');
-      const navigation = document.getElementById('main-navigation');
-      const header = document.querySelector('header');
-      const mobileView = window.matchMedia('(max-width: 1000px)');
+    function setMenu(open, returnFocus = false) {
 
-      if (!menuButton || !navigation || !header) {
-        return;
+      mainNavigation.classList.toggle('is-open', open);
+
+      menuToggle.setAttribute(
+        'aria-expanded',
+        String(open)
+      );
+
+      menuToggle.setAttribute(
+        'aria-label',
+        open ? 'Close navigation menu' : 'Open navigation menu'
+      );
+
+      if (returnFocus && mobileScreen.matches) {
+        menuToggle.focus();
       }
 
-      function setMenu(open) {
+    }
 
-        menuButton.setAttribute(
-          'aria-expanded',
-          String(open)
-        );
+    menuToggle.addEventListener('click', function () {
 
-        menuButton.setAttribute(
-          'aria-label',
-          open ? 'Close navigation menu' : 'Open navigation menu'
-        );
+      const isOpen =
+        menuToggle.getAttribute('aria-expanded') === 'true';
 
-        navigation.classList.toggle('is-open', open);
+      setMenu(!isOpen);
 
+    });
+
+    document.addEventListener('keydown', function (event) {
+
+      if (
+        event.key === 'Escape' &&
+        menuToggle.getAttribute('aria-expanded') === 'true'
+      ) {
+        setMenu(false, true);
       }
 
-      menuButton.addEventListener('click', () => {
+    });
 
-        const isOpen =
-          menuButton.getAttribute('aria-expanded') === 'true';
+    mainNavigation.querySelectorAll('a').forEach(function (link) {
 
-        setMenu(!isOpen);
+      link.addEventListener('click', function () {
 
-      });
-
-      navigation.querySelectorAll('a').forEach(link => {
-
-        link.addEventListener('click', () => {
-
-          if (mobileView.matches) {
-
-            menuButton.focus();
-            setMenu(false);
-
-          }
-
-        });
-
-      });
-
-      document.addEventListener('keydown', event => {
-
-        if (
-          event.key === 'Escape' &&
-          menuButton.getAttribute('aria-expanded') === 'true'
-        ) {
-
+        if (mobileScreen.matches) {
           setMenu(false);
-          menuButton.focus();
-
         }
 
       });
 
-      document.addEventListener('click', event => {
+    });
 
-        if (
-          mobileView.matches &&
-          menuButton.getAttribute('aria-expanded') === 'true' &&
-          !header.contains(event.target)
-        ) {
+    function resetMenu() {
 
-          if (navigation.contains(document.activeElement)) {
-            menuButton.focus();
-          }
+      const focusWasInMenu =
+        mainNavigation.contains(document.activeElement);
 
-          setMenu(false);
+      setMenu(
+        false,
+        mobileScreen.matches && focusWasInMenu
+      );
 
-        }
+    }
 
-      });
+    if (mobileScreen.addEventListener) {
+      mobileScreen.addEventListener('change', resetMenu);
+    } else {
+      mobileScreen.addListener(resetMenu);
+    }
 
-      function handleScreenChange() {
-
-        if (mobileView.matches &&
-            navigation.contains(document.activeElement)) {
-
-          menuButton.focus();
-
-        }
-
-        setMenu(false);
-
-      }
-
-      if (typeof mobileView.addEventListener === 'function') {
-
-        mobileView.addEventListener(
-          'change',
-          handleScreenChange
-        );
-
-      } else if (typeof mobileView.addListener === 'function') {
-
-        mobileView.addListener(handleScreenChange);
-
-      }
-
-      document.documentElement.classList.add('menu-ready');
-
-      setMenu(false);
-
-    })();
+    siteHeader.classList.add('menu-ready');
 
   </script>
 
