@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -11,7 +10,6 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:wght@400;500;600&display=swap" rel="stylesheet">
 
   <style>
@@ -226,10 +224,7 @@
       font-weight: 600;
     }
 
-    nav a:not(.button):hover {
-      color: var(--orange);
-    }
-
+    nav a:not(.button):hover,
     nav a[aria-current="page"] {
       color: var(--orange);
     }
@@ -326,6 +321,10 @@
 
     .assessment-price .button {
       margin-top: 20px;
+    }
+
+    .assessment-price .note:last-child {
+      margin-top: 15px;
     }
 
     .checklist {
@@ -522,111 +521,94 @@
       border-bottom: none;
     }
 
-    /* COLLEGE TRANSITION */
+    /* SPECIALIZED SERVICES */
 
-    .transition {
-      padding: 65px 0;
-      background: var(--navy);
-      color: white;
-    }
-
-    .transition-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      align-items: center;
-      gap: 55px;
-    }
-
-    .transition .eyebrow {
-      color: #f4bd96;
-    }
-
-    .transition h2 {
-      color: white;
-    }
-
-    .transition p {
-      color: #e1e9ed;
-      margin: 15px 0;
-    }
-
-    .transition .price {
-      color: white;
-      margin-top: 20px;
-    }
-
-    .transition .price small {
-      color: #e1e9ed;
-    }
-
-    .transition-photo {
-      width: 100%;
-      height: 370px;
-      object-fit: cover;
-      object-position: center;
-      border-radius: 15px;
-    }
-
-    .transition .button {
-      margin-top: 20px;
-    }
-
-    .transition details {
-      border-color: #496273;
-      margin-top: 25px;
-    }
-
-    .transition summary {
-      color: #f4bd96;
-    }
-
-    .transition ol {
-      padding-left: 23px;
-      color: #e1e9ed;
-      font-size: 14px;
-    }
-
-    .transition li {
-      padding-left: 5px;
-      margin: 13px 0;
-    }
-
-    .transition .note {
-      font-size: 12px;
-      color: #e1e9ed;
-    }
-
-    /* HOMESCHOOL SUPPORT */
-
-    .homeschool {
+    .specialized {
       background: var(--sand);
       padding: 60px 0;
     }
 
-    .homeschool-grid {
+    .specialized-grid {
       display: grid;
-      grid-template-columns: .85fr 1.15fr;
-      align-items: center;
-      gap: 50px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 25px;
     }
 
-    .homeschool-photo {
-      width: 100%;
-      height: 330px;
+    .specialty-card {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
       border-radius: 15px;
+      border: 1px solid var(--border);
+      background: white;
+    }
+
+    .specialty-card img {
+      width: 100%;
+      height: 230px;
       object-fit: cover;
+      object-position: center;
     }
 
-    .homeschool h2 {
-      margin-top: 12px;
+    .specialty-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      padding: 30px;
     }
 
-    .homeschool p {
-      margin: 15px 0;
+    .specialty-body h3 {
+      font-size: 30px;
+      margin: 12px 0 15px;
     }
 
-    .homeschool .checklist {
-      margin: 18px 0;
+    .specialty-body p {
+      margin: 0 0 18px;
+      font-size: 15px;
+    }
+
+    .specialty-price {
+      font: 500 36px Fraunces, Georgia, serif;
+      margin: 5px 0 20px;
+    }
+
+    .specialty-price small {
+      font: 14px 'DM Sans', Arial, sans-serif;
+    }
+
+    .specialty-body .button {
+      align-self: flex-start;
+      margin-top: auto;
+    }
+
+    .college-card {
+      background: var(--navy);
+      color: white;
+      border-color: var(--navy);
+    }
+
+    .college-card .eyebrow {
+      color: #f4bd96;
+    }
+
+    .college-card p {
+      color: #e1e9ed;
+    }
+
+    .homeschool-card {
+      background: #f2f5ef;
+      border-color: #c4d3c5;
+    }
+
+    .custom-price {
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 16px;
+      margin: 7px 0 22px;
+    }
+
+    article[id] {
+      scroll-margin-top: 25px;
     }
 
     /* FREQUENTLY ASKED QUESTIONS */
@@ -752,9 +734,8 @@
         padding: 26px;
       }
 
-      .transition-grid,
-      .homeschool-grid {
-        gap: 30px;
+      .specialty-body {
+        padding: 25px;
       }
 
     }
@@ -807,8 +788,7 @@
 
       .assessment,
       .plan-grid,
-      .transition-grid,
-      .homeschool-grid {
+      .specialized-grid {
         grid-template-columns: 1fr;
       }
 
@@ -834,16 +814,14 @@
         padding: 5px 0 45px;
       }
 
-      .transition,
-      .homeschool,
+      .specialized,
       .faq,
       .consultation {
         padding: 45px 0;
       }
 
-      .transition-photo,
-      .homeschool-photo {
-        height: 280px;
+      .specialty-card img {
+        height: 240px;
       }
 
       .comparison {
@@ -916,6 +894,8 @@
 
       </a>
 
+      <!-- UPDATED NAVIGATION -->
+
       <nav aria-label="Main navigation">
 
         <a href="index.html">
@@ -934,8 +914,12 @@
           Services &amp; Pricing
         </a>
 
-        <a href="services.html#college-transition">
+        <a href="college-transition.html">
           College Transition
+        </a>
+
+        <a href="homeschool.html">
+          Homeschool
         </a>
 
         <a href="contact.html">
@@ -1093,9 +1077,7 @@
             </a>
 
             <p class="note">
-
               No monthly commitment required.
-
             </p>
 
           </div>
@@ -1268,10 +1250,8 @@
               </ul>
 
               <p class="note">
-
                 Application coaching and other individualized
                 services are provided within agreed service limits.
-
               </p>
 
             </details>
@@ -1324,17 +1304,11 @@
 
                 <tr>
 
-                  <th scope="col">
-                    Services
-                  </th>
+                  <th scope="col">Services</th>
 
-                  <th scope="col">
-                    Essential Guidance
-                  </th>
+                  <th scope="col">Essential Guidance</th>
 
-                  <th scope="col">
-                    Premier Navigator
-                  </th>
+                  <th scope="col">Premier Navigator</th>
 
                 </tr>
 
@@ -1373,7 +1347,9 @@
                 </tr>
 
                 <tr>
-                  <th scope="row">Extracurricular and leadership guidance</th>
+                  <th scope="row">
+                    Extracurricular and leadership guidance
+                  </th>
                   <td>Recommendations</td>
                   <td>Individualized planning</td>
                 </tr>
@@ -1385,7 +1361,9 @@
                 </tr>
 
                 <tr>
-                  <th scope="row">Scholarship and financial aid guidance</th>
+                  <th scope="row">
+                    Scholarship and financial aid guidance
+                  </th>
                   <td>Available separately</td>
                   <td>Included</td>
                 </tr>
@@ -1426,184 +1404,129 @@
 
     </section>
 
-    <!-- COLLEGE TRANSITION -->
+    <!-- SPECIALIZED SERVICES -->
 
-    <section class="transition" id="college-transition">
+    <section class="specialized" id="specialized-services">
 
-      <div class="container transition-grid">
+      <div class="container">
 
-        <div>
+        <div class="heading">
 
           <div class="eyebrow">
-            Beyond Acceptance
+            Additional Support
           </div>
 
           <h2>
-            College Transition &amp; Success
+            Different journeys. Personalized guidance.
           </h2>
 
           <p>
-            Getting into college is only the beginning.
-            We help students adjust to college life,
-            manage new responsibilities, and feel
-            supported as they become more independent.
+            Explore our specialized services for college
+            students and homeschool families.
           </p>
-
-          <p>
-            Four individual mentoring sessions provide
-            guidance before college begins and throughout
-            the first semester.
-          </p>
-
-          <div class="price">
-
-            $795 <small>/ semester</small>
-
-          </div>
-
-          <p class="note">
-            Available to new and returning CCR Scholars students.
-          </p>
-
-          <a class="button button-primary"
-             href="contact.html#contact-form">
-
-            Ask About College Transition
-
-          </a>
-
-          <details>
-
-            <summary>
-              Explore the four mentoring sessions
-            </summary>
-
-            <ol>
-
-              <li>
-
-                <strong>Before College Begins</strong><br>
-
-                Prepare for independence, set goals,
-                and identify helpful campus resources.
-
-              </li>
-
-              <li>
-
-                <strong>The First 30 Days</strong><br>
-
-                Discuss adjustment, routines, friendships,
-                belonging, and early challenges.
-
-              </li>
-
-              <li>
-
-                <strong>Midsemester Check-In</strong><br>
-
-                Review academic progress, time management,
-                personal satisfaction, and major alignment.
-
-              </li>
-
-              <li>
-
-                <strong>End-of-Semester Reflection</strong><br>
-
-                Celebrate accomplishments, reassess goals,
-                and update the student's roadmap.
-
-              </li>
-
-            </ol>
-
-            <p class="note">
-
-              Premier Navigator students may continue
-              receiving college transition mentorship
-              through their active monthly plan.
-
-            </p>
-
-            <p class="note">
-
-              Parent communication is subject to student
-              consent. Our mentorship complements campus
-              advising and student support services and
-              is not a substitute for mental health counseling,
-              medical care, or professional financial advice.
-
-            </p>
-
-          </details>
 
         </div>
 
-        <img class="transition-photo"
-             src="college-thrive.webp"
-             alt="College students smiling and walking together on campus"
-             loading="lazy">
+        <div class="specialized-grid">
 
-      </div>
+          <!-- COLLEGE TRANSITION -->
 
-    </section>
+          <article class="specialty-card college-card"
+                   id="college-transition">
 
-    <!-- HOMESCHOOL SUPPORT -->
+            <img src="college-thrive.webp"
+                 alt="College students smiling and walking together on campus"
+                 loading="lazy">
 
-    <section class="homeschool" id="homeschool">
+            <div class="specialty-body">
 
-      <div class="container homeschool-grid">
+              <div class="eyebrow">
+                Beyond Acceptance
+              </div>
 
-        <img class="homeschool-photo"
-             src="student-planning.jpg"
-             alt="Student working independently at a desk"
-             loading="lazy">
+              <h3>
+                College Transition &amp; Success
+              </h3>
 
-        <div>
+              <p>
+                Four personalized mentoring sessions to help
+                students adjust to college life, manage new
+                responsibilities, and build independence
+                throughout their first semester.
+              </p>
 
-          <div class="eyebrow">
-            Specialized Services
-          </div>
+              <div class="specialty-price">
+                $795 <small>/ semester</small>
+              </div>
 
-          <h2>
-            Homeschool Support
-          </h2>
+              <p>
+                Available to new and returning students.
+              </p>
 
-          <p>
+              <p class="note">
+                Premier Navigator students may continue
+                receiving transition support through
+                their active monthly plan.
+              </p>
 
-            Every educational journey looks different.
-            We help homeschool families create an
-            organized academic plan while preparing
-            students for their future.
+              <a class="button button-primary"
+                 href="college-transition.html">
 
-          </p>
+                Explore College Transition
 
-          <ul class="checklist">
+              </a>
 
-            <li>Individualized curriculum planning</li>
+            </div>
 
-            <li>Transcript organization and development</li>
+          </article>
 
-            <li>Academic milestones and graduation planning</li>
+          <!-- HOMESCHOOL SUPPORT -->
 
-            <li>College and career preparation</li>
+          <article class="specialty-card homeschool-card"
+                   id="homeschool">
 
-          </ul>
+            <img src="student-planning.jpg"
+                 alt="Student working independently at a desk"
+                 loading="lazy">
 
-          <p class="note">
+            <div class="specialty-body">
 
-            Specialized homeschool services are customized
-            and priced according to your family's needs.
+              <div class="eyebrow">
+                Specialized Family Support
+              </div>
 
-          </p>
+              <h3>
+                Homeschool Support
+              </h3>
 
-          <a class="button button-secondary"
-             href="contact.html#contact-form">
+              <p>
+                Personalized curriculum planning,
+                transcript development, academic
+                organization, and college and career
+                preparation for homeschool families.
+              </p>
 
-            Discuss Homeschool Support
+              <div class="custom-price">
+                Customized Pricing
+              </div>
 
-          </a>
+              <p>
+                Specialized services are tailored to your
+                family's individual needs. Our monthly
+                mentorship plans are also available
+                to homeschool students.
+              </p>
+
+              <a class="button button-secondary"
+                 href="homeschool.html">
+
+                Explore Homeschool Support
+
+              </a>
+
+            </div>
+
+          </article>
 
         </div>
 
@@ -1636,12 +1559,10 @@
           </summary>
 
           <p>
-
             No. The Personalized Roadmap Assessment
             is available as a standalone service.
             Monthly mentorship is available if your
             family would like continued support.
-
           </p>
 
         </details>
@@ -1653,13 +1574,11 @@
           </summary>
 
           <p>
-
             We help students explore different pathways,
             including community colleges, technical
             education, apprenticeships, and career training.
             The goal is to find a direction that fits
             the individual student.
-
           </p>
 
         </details>
@@ -1671,14 +1590,12 @@
           </summary>
 
           <p>
-
             Both monthly plans include parent communication.
             Essential Guidance provides monthly updates,
             while Premier Navigator includes more detailed
             communication and parent strategy meetings.
             Communication involving college students
             is subject to student consent.
-
           </p>
 
         </details>
@@ -1690,12 +1607,10 @@
           </summary>
 
           <p>
-
             Yes. Additional college application,
             essay coaching, and individualized
             planning services may be arranged separately
             according to your student's needs.
-
           </p>
 
         </details>
@@ -1707,13 +1622,11 @@
           </summary>
 
           <p>
-
             No. Admission and scholarship decisions
             are made by the institutions and organizations
             offering those opportunities. We help students
             prepare thoughtfully and present their
             individual strengths authentically.
-
           </p>
 
         </details>
@@ -1725,12 +1638,10 @@
           </summary>
 
           <p>
-
             Begin with a free 30-minute consultation.
             We will discuss your questions, learn about
             your student, and help you identify the
             most appropriate starting point.
-
           </p>
 
         </details>
@@ -1750,12 +1661,10 @@
         </h2>
 
         <p>
-
           We are happy to help you find the right
           support for your student. Start with a
           free 30-minute consultation, with no
           obligation to enroll.
-
         </p>
 
         <a class="button button-primary"
@@ -1802,9 +1711,7 @@
         <div class="footer-contact">
 
           <a href="mailto:ccrscholarsinfo@gmail.com">
-
             ccrscholarsinfo@gmail.com
-
           </a>
 
         </div>
