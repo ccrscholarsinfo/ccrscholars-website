@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <meta name="description" content="Explore the six-stage CCR Scholars approach to self-discovery, personalized academic and career planning, family partnership, and first-semester college success.">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="Discover how CCR Scholars helps students explore their interests, develop personalized academic and career roadmaps, and receive ongoing mentorship from eighth grade through their first semester of college.">
 
   <title>Our Approach | College &amp; Career Roadmap Scholars</title>
 
@@ -16,12 +17,12 @@
 
     :root {
       --navy: #173a50;
-      --orange: #d9793d;
-      --sage: #8ea892;
+      --orange: #b45c2d;
+      --sage: #e8eee5;
       --cream: #fffaf4;
       --sand: #f8f1e8;
       --muted: #596d78;
-      --line: #eaded0;
+      --border: #eaded0;
     }
 
     * {
@@ -54,7 +55,12 @@
       color: var(--muted);
     }
 
-    h1, h2, h3, h4 {
+    .container {
+      width: min(1140px, calc(100% - 44px));
+      margin: auto;
+    }
+
+    h1, h2, h3 {
       font-family: Fraunces, Georgia, serif;
       font-weight: 500;
       line-height: 1.18;
@@ -62,42 +68,36 @@
     }
 
     h1 {
-      font-size: clamp(40px, 5.2vw, 65px);
-      margin: 16px 0 24px;
+      font-size: clamp(42px, 5.2vw, 67px);
+      margin: 18px 0 24px;
     }
 
     h2 {
-      font-size: clamp(32px, 4vw, 48px);
+      font-size: clamp(32px, 4vw, 46px);
       margin: 12px 0 18px;
     }
 
     h3 {
-      font-size: 26px;
-      margin: 0 0 12px;
-    }
-
-    .container {
-      width: min(1140px, calc(100% - 44px));
-      margin: auto;
+      font-size: 27px;
+      margin: 10px 0 12px;
     }
 
     .eyebrow {
       color: #a85a30;
-      letter-spacing: .16em;
-      text-transform: uppercase;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
     }
 
     .button {
       display: inline-block;
-      padding: 13px 23px;
       border: 1px solid var(--navy);
       border-radius: 40px;
-      font-weight: 700;
-      font-size: 13px;
+      padding: 13px 24px;
+      font: 700 13px 'DM Sans', Arial, sans-serif;
       text-align: center;
-      transition: .2s;
+      transition: background .2s, transform .2s;
     }
 
     .button:hover {
@@ -105,15 +105,14 @@
     }
 
     .button-primary {
-      background: #b45c2d;
-      border-color: #b45c2d;
+      background: var(--orange);
       color: white;
+      border-color: var(--orange);
     }
 
     .button-primary:hover {
       background: #984923;
       border-color: #984923;
-      color: white;
     }
 
     .button-secondary {
@@ -122,7 +121,7 @@
     }
 
     .button-secondary:hover {
-      background: #e8eee5;
+      background: var(--sage);
     }
 
     a:focus-visible {
@@ -130,18 +129,32 @@
       outline-offset: 4px;
     }
 
+    .skip-link {
+      position: absolute;
+      left: 10px;
+      top: -100px;
+      padding: 12px 20px;
+      background: var(--navy);
+      color: white;
+      z-index: 10;
+    }
+
+    .skip-link:focus {
+      top: 10px;
+    }
+
     /* HEADER */
 
     header {
-      border-bottom: 1px solid var(--line);
       background: var(--cream);
+      border-bottom: 1px solid var(--border);
     }
 
     .nav {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 24px;
+      gap: 20px;
       padding: 15px 0;
     }
 
@@ -149,84 +162,72 @@
       display: flex;
       align-items: center;
       gap: 8px;
-    }
-
-    .brand img {
-      width: 122px;
-      height: 122px;
-      object-fit: contain;
       flex-shrink: 0;
     }
 
+    .brand img {
+      width: 105px;
+      height: 105px;
+      object-fit: contain;
+    }
+
     .brand span {
-      font-size: 13px;
-      line-height: 1.35;
-      letter-spacing: .035em;
+      font-size: 12px;
+      line-height: 1.4;
       font-weight: 700;
+      letter-spacing: .035em;
     }
 
     .brand small {
       display: block;
-      font-size: 10px;
-      margin-top: 4px;
       color: #756b5b;
+      font-size: 9px;
+      margin-top: 5px;
     }
 
     nav {
       display: flex;
       align-items: center;
+      justify-content: flex-end;
       flex-wrap: wrap;
-      gap: 22px;
+      gap: 19px;
       font-size: 13px;
       font-weight: 600;
     }
 
-    nav .button {
-      padding: 13px 25px;
-    }
-
-    nav a:not(.button):hover {
-      color: #a85a30;
-    }
-
-    nav [aria-current="page"] {
-      color: #a85a30;
+    nav a:not(.button):hover,
+    nav a[aria-current="page"] {
+      color: var(--orange);
     }
 
     /* INTRODUCTION */
 
     .intro {
-      padding: 82px 0 90px;
+      padding: 65px 0 70px;
     }
 
     .intro-grid {
       display: grid;
-      grid-template-columns: 1.04fr .96fr;
+      grid-template-columns: 1fr 1fr;
       align-items: center;
-      gap: 60px;
+      gap: 65px;
     }
 
     .intro h1 em {
-      color: #b45c2d;
+      color: var(--orange);
       font-style: normal;
     }
 
     .intro p {
       font-size: 17px;
+      margin: 15px 0;
     }
 
-    .photo {
+    .intro-photo {
       width: 100%;
-      height: 440px;
-      object-fit: cover;
+      height: 390px;
       border-radius: 15px;
-    }
-
-    .tagline {
-      color: #526b59;
-      font-size: 13px;
-      font-weight: 700;
-      margin-top: 22px;
+      object-fit: cover;
     }
 
     .actions {
@@ -236,371 +237,173 @@
       margin-top: 27px;
     }
 
-    /* GENERAL SECTIONS */
+    /* SIX STAGES */
 
-    .section {
-      padding: 94px 0;
-    }
-
-    .heading {
-      max-width: 780px;
-      text-align: center;
-      margin: 0 auto 45px;
-    }
-
-    .split {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      align-items: center;
-      gap: 65px;
-    }
-
-    .center-action {
-      margin-top: 32px;
-      text-align: center;
-    }
-
-    /* STUDENT DISCOVERY */
-
-    .intake {
+    .journey {
+      padding: 65px 0;
       background: white;
     }
 
-    .intake-list {
-      background: #f2f5ef;
-      border: 1px solid #d4dfd2;
-      border-radius: 15px;
-      padding: 35px;
+    .heading {
+      max-width: 720px;
+      margin: 0 auto 35px;
+      text-align: center;
     }
 
-    .intake-list h3 {
-      margin-bottom: 20px;
-    }
-
-    .intake-list ul {
-      list-style: none;
+    .heading p {
       margin: 0;
-      padding: 0;
-    }
-
-    .intake-list li {
-      position: relative;
-      padding-left: 23px;
-      margin: 13px 0;
-      font-size: 15px;
-      color: var(--muted);
-    }
-
-    .intake-list li::before {
-      content: '✓';
-      position: absolute;
-      left: 0;
-      color: #53745d;
-      font-weight: 700;
-    }
-
-    .intake-note {
-      padding-top: 18px;
-      margin: 20px 0 0;
-      border-top: 1px solid #d4dfd2;
-      font-size: 13px;
-    }
-
-    /* SIX STAGE APPROACH */
-
-    .journey {
-      background: var(--sand);
     }
 
     .steps {
       display: grid;
-      gap: 20px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
     }
 
     .step {
-      display: grid;
-      grid-template-columns: 70px minmax(0, 1.2fr) minmax(0, .8fr);
-      gap: 28px;
-      align-items: start;
-      background: white;
-      border: 1px solid var(--line);
-      border-radius: 15px;
-      padding: 32px;
-    }
-
-    .step:nth-child(even) {
       background: #fffdfa;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
     }
 
-    .num {
+    .number {
       display: grid;
       place-items: center;
-      width: 57px;
-      height: 57px;
-      border-radius: 50%;
+      width: 44px;
+      height: 44px;
       background: #e6eee5;
-      color: #54745d;
-      font-weight: 700;
-    }
-
-    .step:nth-child(even) .num {
-      background: #fbe6d7;
-      color: #a45b31;
-    }
-
-    .step h3 {
-      font-size: 29px;
-      margin: 0 0 5px;
-    }
-
-    .step-subtitle {
-      color: #a85a30;
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: .09em;
-      margin-bottom: 12px;
-    }
-
-    .step p {
-      margin: 0;
-      font-size: 15px;
-    }
-
-    .outcomes {
-      border-left: 1px solid var(--line);
-      padding-left: 25px;
-    }
-
-    .outcomes strong {
+      color: #53745d;
+      border-radius: 50%;
       font-size: 13px;
-      color: var(--navy);
+      font-weight: 700;
+      margin-bottom: 20px;
     }
 
-    .outcomes ul {
-      margin: 12px 0 0;
-      padding-left: 18px;
-      font-size: 14px;
-      color: var(--muted);
+    .step:nth-child(even) .number {
+      background: #faeadd;
+      color: #a85a30;
     }
 
-    .outcomes li {
-      margin-bottom: 7px;
-    }
-
-    .step.thrive {
-      background: #e8eee5;
+    .step:last-child {
+      background: #f2f5ef;
       border-color: #c4d3c5;
     }
 
-    .step.thrive .num {
-      background: #d3e1d2;
-      color: #42634a;
+    .step h3 {
+      margin-top: 0;
+    }
+
+    .step p {
+      font-size: 15px;
+      margin-bottom: 0;
     }
 
     .journey-note {
       text-align: center;
-      max-width: 750px;
-      margin: 35px auto 0;
-      font: 500 23px/1.5 Fraunces, Georgia, serif;
       color: #526b59;
+      font: 500 23px/1.5 Fraunces, Georgia, serif;
+      margin: 30px auto 0;
+    }
+
+    .center-action {
+      text-align: center;
+      margin-top: 25px;
     }
 
     /* PERSONALIZED ROADMAP */
 
     .roadmap {
-      background: white;
+      background: var(--sand);
+      padding: 65px 0;
     }
 
     .roadmap-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
     }
 
-    .roadmap-card {
-      padding: 28px;
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      background: #fffdfa;
-    }
-
-    .roadmap-card .accent {
-      width: 40px;
-      height: 3px;
-      background: var(--sage);
-      margin-bottom: 20px;
-    }
-
-    .roadmap-card:nth-child(even) .accent {
-      background: var(--orange);
-    }
-
-    .roadmap-card h3 {
-      font-size: 24px;
-    }
-
-    .roadmap-card p {
-      margin: 0;
-      font-size: 14px;
-    }
-
-    /* THREE ENTRY PATHWAYS */
-
-    .pathways {
-      background: var(--sand);
-    }
-
-    .path-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 23px;
-    }
-
-    .path {
-      display: flex;
-      flex-direction: column;
-      border-radius: 15px;
-      background: white;
-      overflow: hidden;
-      border: 1px solid var(--line);
-    }
-
-    .path img {
+    .roadmap-photo {
       width: 100%;
-      height: 220px;
+      height: 360px;
       object-fit: cover;
+      border-radius: 15px;
     }
 
-    .path-body {
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      padding: 28px;
+    .checklist {
+      list-style: none;
+      margin: 22px 0;
+      padding: 0;
     }
 
-    .path .grade {
-      color: #a85a30;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: .11em;
-      margin-bottom: 15px;
-    }
-
-    .path h3 {
-      font-size: 27px;
-    }
-
-    .path p {
-      font-size: 14px;
-    }
-
-    .path ul {
+    .checklist li {
+      position: relative;
+      padding-left: 25px;
+      margin: 11px 0;
       color: var(--muted);
-      padding-left: 19px;
-      font-size: 14px;
-      margin-bottom: 25px;
+      font-size: 15px;
     }
 
-    .path li {
-      margin-bottom: 9px;
+    .checklist li::before {
+      content: '✓';
+      color: #53745d;
+      position: absolute;
+      left: 0;
+      font-weight: 700;
     }
 
-    .path .button {
-      margin-top: auto;
+    /* STUDENTS AND FAMILIES */
+
+    .partnership {
+      background: white;
+      padding: 60px 0;
     }
 
-    .path.college {
+    .partnership-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+    }
+
+    .support {
+      background: #fffdfa;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 32px;
+    }
+
+    .support:last-child {
       background: #f2f5ef;
       border-color: #c4d3c5;
     }
 
-    .path.college img {
-      object-position: center;
+    .support h3 {
+      font-size: 30px;
     }
 
-    .shared {
-      max-width: 850px;
-      margin: 35px auto 0;
-      padding: 25px;
-      background: #fffdfa;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 14px;
+    .support p {
+      margin: 12px 0;
     }
 
-    .shared strong {
-      color: var(--navy);
+    .support .checklist {
+      margin-bottom: 0;
     }
 
-    .shared a {
-      text-decoration: underline;
-      text-underline-offset: 4px;
-      font-weight: 700;
-      color: var(--navy);
-    }
-
-    /* REAL WORLD EXPLORATION */
-
-    .experiences {
-      background: white;
-    }
-
-    .experiences .photo {
-      height: 470px;
-    }
-
-    .experience-list {
-      list-style: none;
-      padding: 0;
-      margin: 25px 0;
-    }
-
-    .experience-list li {
-      border-bottom: 1px solid var(--line);
-      padding: 13px 0;
-      font-size: 14px;
-    }
-
-    .experience-list strong {
-      display: block;
-      color: var(--navy);
-      margin-bottom: 3px;
-    }
-
-    .experience-list span {
-      color: var(--muted);
-    }
-
-    /* STUDENT OWNERSHIP */
-
-    .ownership {
-      background: #eff3ec;
-    }
-
-    .ownership .photo {
-      height: 430px;
-    }
-
-    .ownership .button {
-      margin-top: 15px;
-    }
-
-    /* BEYOND ACCEPTANCE */
+    /* COLLEGE TRANSITION */
 
     .transition {
       background: var(--navy);
       color: white;
+      padding: 55px 0;
     }
 
     .transition-grid {
       display: grid;
-      grid-template-columns: 1.05fr .95fr;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
       align-items: center;
-      gap: 65px;
     }
 
     .transition .eyebrow {
@@ -615,99 +418,36 @@
       color: #e1e9ed;
     }
 
-    .transition .button {
-      margin-top: 15px;
-    }
-
-    .reflection-panel {
-      background: #f2f5ef;
-      color: var(--navy);
-      padding: 35px;
+    .transition-photo {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      object-position: center;
       border-radius: 15px;
     }
 
-    .reflection-panel h3 {
-      font-size: 28px;
-      margin-bottom: 20px;
-    }
-
-    .reflection-panel ul {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-    }
-
-    .reflection-panel li {
-      padding: 13px 0;
-      border-bottom: 1px solid #d4dfd2;
-      font-size: 15px;
-    }
-
-    .reflection-panel li:last-child {
-      border-bottom: none;
-    }
-
-    .reflection-panel .small-note {
-      color: var(--muted);
-      font-size: 12px;
-      margin: 20px 0 0;
-    }
-
-    /* FREQUENTLY ASKED QUESTIONS */
-
-    .faq {
-      background: white;
-    }
-
-    .faq .container {
-      max-width: 900px;
-    }
-
-    details {
-      border: 1px solid var(--line);
-      background: #fffdfa;
-      border-radius: 12px;
-      margin-bottom: 13px;
-      padding: 21px 25px;
-    }
-
-    summary {
-      cursor: pointer;
-      font-weight: 700;
-      font-size: 15px;
-      color: var(--navy);
-    }
-
-    summary:focus-visible {
-      outline: 3px solid var(--orange);
-      outline-offset: 5px;
-    }
-
-    details p {
-      margin: 15px 0 0;
-      font-size: 14px;
-    }
-
-    details[open] {
-      background: #f2f5ef;
-      border-color: #c4d3c5;
+    .transition .button {
+      margin-top: 10px;
     }
 
     /* CONSULTATION */
 
-    .closing {
+    .consultation {
+      background: var(--sage);
+      padding: 60px 0;
       text-align: center;
-      background: #e8eee5;
-      padding: 80px 0;
     }
 
-    .closing .container {
+    .consultation .container {
       max-width: 750px;
     }
 
-    .closing p {
-      max-width: 650px;
-      margin: 0 auto 26px;
+    .consultation h2 {
+      margin-top: 0;
+    }
+
+    .consultation p {
+      margin: 0 0 25px;
     }
 
     /* FOOTER */
@@ -715,107 +455,83 @@
     footer {
       background: #f4f6f0;
       border-top: 1px solid #cbd8cc;
-      padding: 44px 0 22px;
+      padding: 30px 0 20px;
     }
 
     .foot {
-      display: grid;
-      grid-template-columns: 135px minmax(0, 1fr) auto;
-      gap: 28px;
+      display: flex;
       align-items: center;
+      justify-content: space-between;
+      gap: 25px;
     }
 
-    .foot img {
-      width: 135px;
-      height: 135px;
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 17px;
+    }
+
+    .footer-brand img {
+      width: 85px;
+      height: 85px;
       object-fit: contain;
     }
 
-    .footer-info h3 {
-      font-size: 24px;
-      margin: 0 0 8px;
+    .footer-brand strong {
+      font-family: Fraunces, Georgia, serif;
+      font-size: 20px;
+      font-weight: 500;
     }
 
-    .footer-info p {
-      font-size: 14px;
-      margin: 5px 0;
+    .footer-brand p {
+      margin: 5px 0 0;
+      font-size: 12px;
     }
 
-    .footer-contact a {
-      display: block;
-      color: var(--navy);
-      font-size: 14px;
-      font-weight: 700;
-      text-decoration: underline;
-      text-underline-offset: 4px;
-      margin: 7px 0;
+    .footer-contact {
+      font-size: 13px;
+      font-weight: 600;
       overflow-wrap: anywhere;
     }
 
-    .footer-contact a:hover {
-      color: #a85a30;
+    .footer-contact a {
+      text-decoration: underline;
+      text-underline-offset: 4px;
     }
 
     .footer-bottom {
       border-top: 1px solid #cbd8cc;
-      margin-top: 26px;
-      padding-top: 18px;
+      margin-top: 20px;
+      padding-top: 15px;
       text-align: center;
-      font-size: 12px;
+      font-size: 11px;
       color: var(--muted);
     }
 
     /* TABLET */
 
-    @media (max-width: 900px) {
+    @media (max-width: 1000px) {
 
-      .intro-grid,
-      .split,
-      .transition-grid {
-        gap: 30px;
+      .nav {
+        flex-wrap: wrap;
       }
 
       nav {
-        gap: 13px;
+        justify-content: flex-start;
       }
 
-      .step {
-        grid-template-columns: 55px minmax(0, 1fr);
-        gap: 20px;
-        padding: 25px;
+      .intro-grid,
+      .roadmap-grid,
+      .transition-grid {
+        gap: 35px;
       }
 
-      .outcomes {
-        grid-column: 2;
-        border-left: none;
-        border-top: 1px solid var(--line);
-        padding-left: 0;
-        padding-top: 18px;
-      }
-
-      .path-grid {
+      .steps {
         gap: 15px;
       }
 
-      .path-body {
-        padding: 20px;
-      }
-
-      .roadmap-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .foot {
-        grid-template-columns: 100px minmax(0, 1fr);
-      }
-
-      .foot img {
-        width: 100px;
-        height: 100px;
-      }
-
-      .footer-contact {
-        grid-column: 2;
+      .step {
+        padding: 23px;
       }
 
     }
@@ -824,90 +540,80 @@
 
     @media (max-width: 700px) {
 
-      .nav {
-        flex-direction: column;
-        align-items: flex-start;
+      .container {
+        width: calc(100% - 36px);
       }
 
-      nav {
-        gap: 14px;
+      .nav {
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
       }
 
       .brand img {
-        width: 95px;
-        height: 95px;
+        width: 85px;
+        height: 85px;
+      }
+
+      nav {
+        justify-content: center;
+        gap: 12px 18px;
+        padding-bottom: 10px;
       }
 
       .intro {
-        padding: 48px 0 60px;
+        padding: 42px 0;
       }
 
-      .section,
-      .closing {
-        padding: 65px 0;
+      .intro h1 {
+        font-size: 44px;
+      }
+
+      .intro p {
+        font-size: 16px;
       }
 
       .intro-grid,
-      .split,
-      .path-grid,
+      .roadmap-grid,
+      .partnership-grid,
       .transition-grid {
         grid-template-columns: 1fr;
       }
 
-      .photo,
-      .experiences .photo,
-      .ownership .photo {
-        height: 310px;
+      .steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
-      .step {
-        grid-template-columns: 1fr;
-        gap: 15px;
+      .intro-photo,
+      .roadmap-photo,
+      .transition-photo {
+        height: 290px;
+      }
+
+      .journey,
+      .roadmap,
+      .partnership,
+      .transition,
+      .consultation {
+        padding: 48px 0;
+      }
+
+      .support {
         padding: 25px;
       }
 
-      .outcomes {
-        grid-column: 1;
-      }
-
-      .path img {
-        height: 225px;
-      }
-
-      .path-body {
-        padding: 28px;
-      }
-
-      .intake-list,
-      .reflection-panel {
-        padding: 26px;
-      }
-
-      .roadmap-card {
-        padding: 23px;
-      }
-
-      .foot {
-        grid-template-columns: 1fr;
+      .foot,
+      .footer-brand {
+        flex-direction: column;
         text-align: center;
-        justify-items: center;
         gap: 12px;
-      }
-
-      .foot img {
-        width: 135px;
-        height: 135px;
-      }
-
-      .footer-contact {
-        grid-column: 1;
       }
 
     }
 
     @media (max-width: 480px) {
 
-      .roadmap-grid {
+      .steps {
         grid-template-columns: 1fr;
       }
 
@@ -915,12 +621,12 @@
 
     @media (max-width: 380px) {
 
-      h1 {
-        font-size: 36px;
+      .intro h1 {
+        font-size: 37px;
       }
 
-      .container {
-        width: calc(100% - 30px);
+      .actions .button {
+        width: 100%;
       }
 
     }
@@ -947,6 +653,10 @@
 
 <body>
 
+  <a class="skip-link" href="#main-content">
+    Skip to main content
+  </a>
+
   <!-- HEADER -->
 
   <header>
@@ -955,13 +665,16 @@
 
       <a class="brand" href="index.html">
 
-        <img src="ccrscholars-logo.png"
-             alt="College and Career Roadmap Scholars logo">
+        <img src="ccrscholars-logo.png" alt="">
 
         <span>
           COLLEGE &amp; CAREER<br>
           ROADMAP SCHOLARS
-          <small>FAMILY SUPPORTED · STUDENT DRIVEN</small>
+
+          <small>
+            FAMILY SUPPORTED · STUDENT DRIVEN
+          </small>
+
         </span>
 
       </a>
@@ -976,9 +689,13 @@
           Our Approach
         </a>
 
-        <a href="services.html">How We Help</a>
+        <a href="services.html">Services &amp; Pricing</a>
 
-        <a href="contact.html">Contact Us</a>
+        <a href="services.html#college-transition">
+          College Transition
+        </a>
+
+        <a href="contact.html">Contact</a>
 
         <a class="button button-primary"
            href="contact.html#contact-form">
@@ -991,9 +708,9 @@
 
   </header>
 
-  <main>
+  <main id="main-content">
 
-    <!-- PAGE INTRODUCTION -->
+    <!-- INTRODUCTION -->
 
     <section class="intro">
 
@@ -1004,152 +721,55 @@
           <div class="eyebrow">Our Approach</div>
 
           <h1>
-            A roadmap for their future.
-            <em>Not someone else's.</em>
+            A clear path.<br>
+            <em>A trusted mentor.</em>
           </h1>
 
           <p>
-            Before asking students what they want to become,
-            we take the time to understand who they are.
+            Choosing a future can feel overwhelming.
+            We make the process more manageable by
+            helping students understand themselves,
+            explore their options, and take one
+            meaningful step at a time.
           </p>
 
           <p>
-            What sparks their curiosity? What gives them
-            confidence? What do they enjoy? What matters to
-            them? These conversations help us understand
-            the person behind the grades, activities,
-            and accomplishments.
-          </p>
-
-          <p>
-            From eighth grade through the first semester
-            of college, our approach gives students the
-            opportunity to explore, reflect, make informed
-            decisions, and develop a future they can
-            feel good about.
+            Our personalized approach grows with
+            each student, from eighth grade through
+            their first semester of college.
           </p>
 
           <div class="actions">
 
             <a class="button button-primary"
-               href="contact.html#contact-form">
-              Schedule a Free Consultation
+               href="#six-steps">
+
+              See How It Works
+
             </a>
 
             <a class="button button-secondary"
-               href="#six-steps">
-              Explore Our Six Stages
+               href="services.html">
+
+              Explore Our Services
+
             </a>
 
           </div>
 
-          <div class="tagline">
-            Family Supported. Student Driven. Future Focused.
-          </div>
-
         </div>
 
-        <img class="photo"
+        <img class="intro-photo"
              src="family-roadmap.jpg"
-             alt="Family and teenagers planning together at a table">
+             alt="Family working together on future educational plans">
 
       </div>
 
     </section>
 
-    <!-- GETTING TO KNOW YOUR STUDENT -->
+    <!-- SIX STAGES -->
 
-    <section class="section intake" id="discovery">
-
-      <div class="container split">
-
-        <div>
-
-          <div class="eyebrow">
-            Where Every Journey Begins
-          </div>
-
-          <h2>
-            We get to know the student,
-            not just the transcript.
-          </h2>
-
-          <p>
-            Every student brings a unique combination
-            of experiences, interests, strengths,
-            challenges, and aspirations.
-          </p>
-
-          <p>
-            Our Personalized Roadmap Assessment
-            begins with conversations and guided
-            reflection involving both the student
-            and their family.
-          </p>
-
-          <p>
-            We want to understand how the student sees
-            themselves, what they enjoy, what challenges
-            them, and how they imagine their future.
-          </p>
-
-          <p>
-            The purpose is not to assign a label or
-            determine a single career. It is to create
-            a foundation for meaningful exploration
-            and informed decision-making.
-          </p>
-
-          <a class="button button-secondary"
-             href="services.html">
-            Explore Our Services
-          </a>
-
-        </div>
-
-        <div class="intake-list">
-
-          <h3>What we discover together</h3>
-
-          <ul>
-
-            <li>Personal strengths and natural abilities</li>
-
-            <li>Interests, hobbies, and sources of curiosity</li>
-
-            <li>Personal values and motivations</li>
-
-            <li>Favorite subjects and academic experiences</li>
-
-            <li>Learning preferences and areas for growth</li>
-
-            <li>Experiences that bring confidence and fulfillment</li>
-
-            <li>Activities, leadership, and developing skills</li>
-
-            <li>Possible careers and educational pathways</li>
-
-            <li>Personal aspirations and lifestyle preferences</li>
-
-            <li>Family priorities, questions, and concerns</li>
-
-          </ul>
-
-          <p class="intake-note">
-            Students do not need to have their future
-            figured out. Uncertainty is a natural
-            starting point for discovery.
-          </p>
-
-        </div>
-
-      </div>
-
-    </section>
-
-    <!-- SIX STAGE APPROACH -->
-
-    <section class="section journey" id="six-steps">
+    <section class="journey" id="six-steps">
 
       <div class="container">
 
@@ -1159,280 +779,122 @@
             The CCR Scholars Journey
           </div>
 
-          <h2>Six stages. One evolving roadmap.</h2>
+          <h2>
+            Six stages. One personal roadmap.
+          </h2>
 
           <p>
-            Our process connects personal discovery
-            with meaningful experiences, academic
-            decisions, and continued growth. Each
-            stage builds on what we learn together,
-            while leaving room for new interests
-            and changing goals.
+            A flexible process that meets students
+            where they are and supports them as they grow.
           </p>
 
         </div>
 
         <div class="steps">
 
-          <!-- STAGE ONE -->
-
           <article class="step">
 
-            <div class="num">01</div>
+            <div class="number">01</div>
 
-            <div>
+            <h3>Discover</h3>
 
-              <h3>Discover</h3>
-
-              <div class="step-subtitle">
-                Understand who they are
-              </div>
-
-              <p>
-                We begin by listening. Through guided
-                conversations, reflection, and exploration,
-                students develop a deeper understanding
-                of their strengths, interests, values,
-                motivations, and personal aspirations.
-                Families share their perspectives while
-                students begin finding their own voice.
-              </p>
-
-            </div>
-
-            <div class="outcomes">
-
-              <strong>What students work toward</strong>
-
-              <ul>
-                <li>Greater self-awareness</li>
-                <li>Understanding personal strengths</li>
-                <li>Exploring interests and values</li>
-                <li>Identifying questions worth exploring</li>
-              </ul>
-
-            </div>
+            <p>
+              Get to know the student through their
+              strengths, interests, values, motivations,
+              and personal aspirations.
+            </p>
 
           </article>
 
-          <!-- STAGE TWO -->
-
           <article class="step">
 
-            <div class="num">02</div>
+            <div class="number">02</div>
 
-            <div>
+            <h3>Experience</h3>
 
-              <h3>Experience</h3>
-
-              <div class="step-subtitle">
-                Turn curiosity into exploration
-              </div>
-
-              <p>
-                Students learn about themselves by
-                experiencing new things. We help them
-                identify activities, personal projects,
-                leadership opportunities, volunteering,
-                internships, and career exploration
-                experiences that connect with their
-                interests. These experiences help
-                students discover what genuinely
-                engages them.
-              </p>
-
-            </div>
-
-            <div class="outcomes">
-
-              <strong>What students work toward</strong>
-
-              <ul>
-                <li>Meaningful extracurricular involvement</li>
-                <li>Real-world career exploration</li>
-                <li>Leadership and skill development</li>
-                <li>Reflection on personal experiences</li>
-              </ul>
-
-            </div>
+            <p>
+              Explore interests through activities,
+              leadership, volunteering, internships,
+              and real-world career opportunities.
+            </p>
 
           </article>
 
-          <!-- STAGE THREE -->
-
           <article class="step">
 
-            <div class="num">03</div>
+            <div class="number">03</div>
 
-            <div>
+            <h3>Roadmap</h3>
 
-              <h3>Roadmap</h3>
-
-              <div class="step-subtitle">
-                Create a plan with purpose
-              </div>
-
-              <p>
-                We bring together what we have learned
-                about the student to develop a personalized
-                roadmap. The plan connects academic choices,
-                experiences, skills, career possibilities,
-                and postsecondary options with practical
-                goals and manageable milestones.
-              </p>
-
-            </div>
-
-            <div class="outcomes">
-
-              <strong>What students work toward</strong>
-
-              <ul>
-                <li>Intentional course selection</li>
-                <li>Personalized academic goals</li>
-                <li>Career and major possibilities</li>
-                <li>Clear next steps and milestones</li>
-              </ul>
-
-            </div>
+            <p>
+              Create a personalized academic and
+              career plan with practical goals,
+              course selections, and meaningful milestones.
+            </p>
 
           </article>
 
-          <!-- STAGE FOUR -->
-
           <article class="step">
 
-            <div class="num">04</div>
+            <div class="number">04</div>
 
-            <div>
+            <h3>Monitor</h3>
 
-              <h3>Monitor</h3>
-
-              <div class="step-subtitle">
-                Reflect, grow, and adjust
-              </div>
-
-              <p>
-                Through ongoing mentoring sessions
-                and roadmap reviews, we help students
-                evaluate their progress, recognize
-                accomplishments, identify challenges,
-                and reflect on new experiences. The
-                roadmap evolves as students develop
-                new interests, skills, and priorities.
-              </p>
-
-            </div>
-
-            <div class="outcomes">
-
-              <strong>What students work toward</strong>
-
-              <ul>
-                <li>Goal setting and accountability</li>
-                <li>Confidence and independence</li>
-                <li>Recognition of emerging challenges</li>
-                <li>Informed adjustments to their plan</li>
-              </ul>
-
-            </div>
+            <p>
+              Review progress, provide encouragement,
+              recognize challenges, and adjust the
+              roadmap as interests and goals change.
+            </p>
 
           </article>
 
-          <!-- STAGE FIVE -->
-
           <article class="step">
 
-            <div class="num">05</div>
+            <div class="number">05</div>
 
-            <div>
+            <h3>Apply</h3>
 
-              <h3>Apply</h3>
-
-              <div class="step-subtitle">
-                Make informed decisions
-              </div>
-
-              <p>
-                As students prepare for life after high
-                school, we help them explore colleges,
-                majors, technical education, and other
-                appropriate pathways. Depending on their
-                selected service, students receive guidance
-                with applications, essays, scholarships,
-                timelines, and evaluating opportunities
-                that align with their goals.
-              </p>
-
-            </div>
-
-            <div class="outcomes">
-
-              <strong>What students work toward</strong>
-
-              <ul>
-                <li>College and program fit</li>
-                <li>Application readiness</li>
-                <li>Scholarship and financial aid awareness</li>
-                <li>Confident postsecondary decisions</li>
-              </ul>
-
-            </div>
+            <p>
+              Explore colleges, career training,
+              applications, scholarships, and
+              opportunities that fit the student.
+            </p>
 
           </article>
 
-          <!-- STAGE SIX -->
+          <article class="step">
 
-          <article class="step thrive">
+            <div class="number">06</div>
 
-            <div class="num">06</div>
+            <h3>Thrive</h3>
 
-            <div>
-
-              <h3>Thrive</h3>
-
-              <div class="step-subtitle">
-                Continue the journey beyond acceptance
-              </div>
-
-              <p>
-                Our guidance does not have to end at
-                high school graduation. Through our
-                College Transition &amp; Success services,
-                students receive continued mentorship
-                as they navigate their first semester
-                of college. We help them reflect on
-                academic experiences, independence,
-                belonging, personal satisfaction,
-                and whether their chosen direction
-                continues to feel right.
-              </p>
-
-            </div>
-
-            <div class="outcomes">
-
-              <strong>What students work toward</strong>
-
-              <ul>
-                <li>Successful adjustment to college life</li>
-                <li>Self-advocacy and independence</li>
-                <li>Awareness of campus support resources</li>
-                <li>Continued major and career alignment</li>
-                <li>An updated roadmap for the future</li>
-              </ul>
-
-            </div>
+            <p>
+              Continue supporting students as they
+              navigate college life, develop independence,
+              and reflect on their chosen direction.
+            </p>
 
           </article>
 
         </div>
 
-        <p class="journey-note">
+        <div class="journey-note">
+
           Progress, not pressure.
           Possibility, not a prescribed path.
-          Growth at every stage.
-        </p>
+
+        </div>
+
+        <div class="center-action">
+
+          <a class="button button-secondary"
+             href="services.html#assessment">
+
+            Start Your Roadmap
+
+          </a>
+
+        </div>
 
       </div>
 
@@ -1440,739 +902,207 @@
 
     <!-- PERSONALIZED ROADMAP -->
 
-    <section class="section roadmap" id="personalized-roadmap">
+    <section class="roadmap" id="personalized-roadmap">
 
-      <div class="container">
+      <div class="container roadmap-grid">
 
-        <div class="heading">
-
-          <div class="eyebrow">
-            More Than a Planning Document
-          </div>
-
-          <h2>
-            A roadmap that grows with your student.
-          </h2>
-
-          <p>
-            Each personalized roadmap reflects the
-            individual student. It provides direction
-            without locking them into a particular future.
-            Depending on their age, goals, and needs,
-            the roadmap may include the following areas.
-          </p>
-
-        </div>
-
-        <div class="roadmap-grid">
-
-          <article class="roadmap-card">
-            <div class="accent"></div>
-
-            <h3>Personal Discovery</h3>
-
-            <p>
-              A reflection of personal strengths,
-              interests, values, motivations, and
-              areas the student wants to explore.
-            </p>
-
-          </article>
-
-          <article class="roadmap-card">
-            <div class="accent"></div>
-
-            <h3>Academic Planning</h3>
-
-            <p>
-              Course selections, academic goals,
-              graduation requirements, and educational
-              opportunities that support the student's
-              development.
-            </p>
-
-          </article>
-
-          <article class="roadmap-card">
-            <div class="accent"></div>
-
-            <h3>Career Exploration</h3>
-
-            <p>
-              Potential career fields, related majors,
-              educational requirements, work environments,
-              and opportunities to investigate different
-              directions.
-            </p>
-
-          </article>
-
-          <article class="roadmap-card">
-            <div class="accent"></div>
-
-            <h3>Experiences &amp; Leadership</h3>
-
-            <p>
-              Activities, volunteer opportunities,
-              personal projects, internships, and
-              leadership experiences that help students
-              discover what interests them.
-            </p>
-
-          </article>
-
-          <article class="roadmap-card">
-            <div class="accent"></div>
-
-            <h3>Skills &amp; Independence</h3>
-
-            <p>
-              Opportunities to strengthen communication,
-              organization, decision-making, self-advocacy,
-              and other skills that support academic
-              and personal growth.
-            </p>
-
-          </article>
-
-          <article class="roadmap-card">
-            <div class="accent"></div>
-
-            <h3>Postsecondary Planning</h3>
-
-            <p>
-              College, technical education, and other
-              pathways, with relevant milestones,
-              application timelines, and transition
-              considerations.
-            </p>
-
-          </article>
-
-        </div>
-
-        <p class="journey-note">
-          The roadmap belongs to the student.
-          We help them learn how to navigate it.
-        </p>
-
-      </div>
-
-    </section>
-
-    <!-- THREE PATHWAYS -->
-
-    <section class="section pathways" id="pathways">
-
-      <div class="container">
-
-        <div class="heading">
-
-          <div class="eyebrow">Three Ways to Begin</div>
-
-          <h2>
-            Wherever your student is,
-            we can meet them there.
-          </h2>
-
-          <p>
-            Our long-term approach allows students
-            to begin exploring their future early,
-            but it is never too late to ask questions,
-            discover new possibilities, or find
-            a clearer sense of direction.
-          </p>
-
-        </div>
-
-        <div class="path-grid">
-
-          <!-- EARLY EXPLORATION -->
-
-          <article class="path">
-
-            <img src="family-roadmap.jpg"
-                 alt="Family discussing future educational plans"
-                 loading="lazy">
-
-            <div class="path-body">
-
-              <div class="grade">
-                Grades 8–10 · Early Exploration
-              </div>
-
-              <h3>Discover &amp; Build</h3>
-
-              <p>
-                An opportunity to explore interests,
-                develop self-awareness, and make
-                thoughtful academic and personal
-                choices before graduation decisions
-                become more immediate.
-              </p>
-
-              <ul>
-                <li>Strengths and interests exploration</li>
-                <li>High school course planning</li>
-                <li>Career awareness and exploration</li>
-                <li>Activities and leadership opportunities</li>
-                <li>Personal goal setting</li>
-                <li>Ongoing mentoring and family communication</li>
-              </ul>
-
-              <a class="button button-secondary"
-                 href="services.html">
-                Explore Early Guidance
-              </a>
-
-            </div>
-
-          </article>
-
-          <!-- FOCUSED PLANNING -->
-
-          <article class="path">
-
-            <img src="college-planning.jpg"
-                 alt="Students reviewing educational and college plans"
-                 loading="lazy">
-
-            <div class="path-body">
-
-              <div class="grade">
-                Grades 11–12 · Focused Planning
-              </div>
-
-              <h3>Prepare &amp; Navigate</h3>
-
-              <p>
-                More focused guidance for students
-                preparing to make important decisions
-                about college, career training,
-                and life after high school.
-              </p>
-
-              <ul>
-                <li>Career and major exploration</li>
-                <li>College and program research</li>
-                <li>Academic readiness and requirements</li>
-                <li>Scholarship and financial aid guidance</li>
-                <li>Application and essay preparation</li>
-                <li>Planning for independence</li>
-              </ul>
-
-              <a class="button button-secondary"
-                 href="services.html">
-                Explore Focused Guidance
-              </a>
-
-            </div>
-
-          </article>
-
-          <!-- FIRST SEMESTER SUPPORT - UPDATED IMAGE -->
-
-          <article class="path college">
-
-            <img src="college-thrive.webp"
-                 alt="College students smiling and enjoying campus life together"
-                 loading="lazy">
-
-            <div class="path-body">
-
-              <div class="grade">
-                College · First-Semester Support
-              </div>
-
-              <h3>Transition &amp; Thrive</h3>
-
-              <p>
-                Continued mentorship for students
-                beginning college and learning to
-                navigate a new academic environment,
-                greater independence, and changing
-                responsibilities.
-              </p>
-
-              <ul>
-                <li>College transition preparation</li>
-                <li>Academic adjustment and reflection</li>
-                <li>Time management and self-advocacy</li>
-                <li>Personal satisfaction and belonging</li>
-                <li>Major and career reassessment</li>
-                <li>Continued roadmap development</li>
-              </ul>
-
-              <a class="button button-primary"
-                 href="#beyond-acceptance">
-                Explore College Transition
-              </a>
-
-            </div>
-
-          </article>
-
-        </div>
-
-        <div class="shared">
-
-          <strong>
-            High school guidance begins with our
-            Personalized Roadmap Assessment
-            ($495 one time).
-          </strong>
-
-          <p>
-            Ongoing mentorship is available through
-            Essential Guidance and Premier Navigator.
-            College Transition &amp; Success is also
-            available as a standalone semester package.
-            Specific services depend on the selected plan.
-          </p>
-
-          <a href="services.html">
-            View Our Services and Pricing
-          </a>
-
-        </div>
-
-      </div>
-
-    </section>
-
-    <!-- EXPERIENCES -->
-
-    <section class="section experiences">
-
-      <div class="container split">
-
-        <img class="photo"
+        <img class="roadmap-photo"
              src="student-planning.jpg"
-             alt="Student developing academic and personal goals"
+             alt="Student working independently on academic goals"
              loading="lazy">
 
         <div>
 
           <div class="eyebrow">
-            Learning Beyond the Classroom
+            A Plan Built Around the Student
           </div>
 
           <h2>
-            Students discover possibilities
-            by experiencing them.
+            What does a personalized roadmap include?
           </h2>
 
           <p>
-            Reading about a career is helpful.
-            Experiencing the kind of work, skills,
-            and responsibilities associated with
-            that career can provide a different
-            level of understanding.
+            We bring together what we learn about
+            each student to create a practical plan
+            that helps them understand their options
+            and decide what to do next.
           </p>
 
-          <p>
-            We help students identify opportunities
-            to explore their interests in meaningful
-            ways, rather than simply accumulating
-            activities for a college application.
-          </p>
+          <ul class="checklist">
 
-          <ul class="experience-list">
+            <li>Personal strengths, interests, and goals</li>
 
-            <li>
-              <strong>Career Conversations</strong>
+            <li>Academic planning and course recommendations</li>
 
-              <span>
-                Explore professions through research,
-                informational interviews, and
-                conversations with people in the field.
-              </span>
-            </li>
+            <li>Career and college exploration</li>
 
-            <li>
-              <strong>Personal Projects</strong>
+            <li>Activities and leadership opportunities</li>
 
-              <span>
-                Encourage students to create, design,
-                investigate, or develop something
-                connected to their interests.
-              </span>
-            </li>
+            <li>Skills, confidence, and independence</li>
 
-            <li>
-              <strong>Community &amp; Leadership</strong>
-
-              <span>
-                Identify opportunities for service,
-                volunteering, collaboration, and
-                meaningful leadership development.
-              </span>
-            </li>
-
-            <li>
-              <strong>Career Exposure</strong>
-
-              <span>
-                Explore appropriate internships,
-                job shadowing, summer programs,
-                and other experiential opportunities.
-              </span>
-            </li>
+            <li>Clear next steps and meaningful milestones</li>
 
           </ul>
 
-          <p>
-            Each experience provides another opportunity
-            for students to reflect on what they enjoy,
-            what they are learning, and what they may
-            want to explore next.
-          </p>
-
-        </div>
-
-      </div>
-
-    </section>
-
-    <!-- STUDENT OWNERSHIP -->
-
-    <section class="section ownership">
-
-      <div class="container split">
-
-        <div>
-
-          <div class="eyebrow">
-            Family Partnership &amp; Student Independence
-          </div>
-
-          <h2>
-            From supported decisions
-            to confident independence.
-          </h2>
-
-          <p>
-            In the earlier stages of high school,
-            families often play a significant role
-            in helping students understand their
-            choices and explore new opportunities.
-          </p>
-
-          <p>
-            As students mature, our mentoring encourages
-            them to take greater responsibility for
-            their decisions, communicate their needs,
-            track their progress, and advocate for
-            themselves.
-          </p>
-
-          <p>
-            Parents remain important partners.
-            Through updates and conversations
-            appropriate to the selected service,
-            families stay informed while students
-            develop ownership of their future.
-          </p>
-
-          <p>
-            We believe that one of the most valuable
-            outcomes of our work is helping students
-            become comfortable making thoughtful
-            decisions on their own.
-          </p>
-
           <a class="button button-secondary"
-             href="about.html">
-            Learn More About Our Philosophy
+             href="services.html#assessment">
+
+            Learn About the Roadmap Assessment
+
           </a>
 
         </div>
 
-        <img class="photo"
-             src="family-roadmap.jpg"
-             alt="Family working together on educational planning"
-             loading="lazy">
+      </div>
+
+    </section>
+
+    <!-- STUDENTS AND PARENTS -->
+
+    <section class="partnership" id="partnership">
+
+      <div class="container">
+
+        <div class="heading">
+
+          <div class="eyebrow">
+            Working Together
+          </div>
+
+          <h2>
+            Supporting the student and their family.
+          </h2>
+
+        </div>
+
+        <div class="partnership-grid">
+
+          <article class="support">
+
+            <div class="eyebrow">For Students</div>
+
+            <h3>
+              Someone you can turn to.
+            </h3>
+
+            <p>
+              A mentor who listens, encourages you,
+              and helps you work through decisions
+              without telling you who you should become.
+            </p>
+
+            <ul class="checklist">
+
+              <li>Individual guidance and encouragement</li>
+
+              <li>Help exploring your interests and options</li>
+
+              <li>Practical goals and accountability</li>
+
+              <li>Confidence in making your own decisions</li>
+
+            </ul>
+
+          </article>
+
+          <article class="support">
+
+            <div class="eyebrow">For Parents</div>
+
+            <h3>
+              Reassurance along the way.
+            </h3>
+
+            <p>
+              A partnership that helps you stay involved
+              while giving your student the space to
+              grow into an independent young adult.
+            </p>
+
+            <ul class="checklist">
+
+              <li>Communication about student progress</li>
+
+              <li>A clear understanding of goals and milestones</li>
+
+              <li>Guidance on supporting your student</li>
+
+              <li>Ongoing mentorship based on your selected plan</li>
+
+            </ul>
+
+          </article>
+
+        </div>
 
       </div>
 
     </section>
 
-    <!-- BEYOND ACCEPTANCE -->
+    <!-- COLLEGE TRANSITION -->
 
-    <section class="section transition" id="beyond-acceptance">
+    <section class="transition" id="beyond-acceptance">
 
       <div class="container transition-grid">
 
         <div>
 
-          <div class="eyebrow">Beyond Acceptance</div>
+          <div class="eyebrow">
+            Beyond Acceptance
+          </div>
 
           <h2>
-            What happens after they arrive matters.
+            Our support can continue into college.
           </h2>
 
           <p>
-            A college acceptance letter represents
-            an important accomplishment, but students
-            may encounter unexpected challenges as
-            they begin their college experience.
-          </p>
-
-          <p>
-            New academic expectations, responsibilities,
-            relationships, and living environments
-            can influence how students feel about
-            the decisions they made in high school.
-          </p>
-
-          <p>
-            Our first-semester mentoring provides
-            dedicated opportunities for students
-            to reflect on those experiences, talk
-            through concerns, recognize progress,
-            and consider whether their academic
-            and career direction still aligns
-            with who they are becoming.
-          </p>
-
-          <p>
-            We help students identify appropriate
-            campus resources, develop confidence
-            in asking for help, and understand
-            that adjusting their original plan
-            is a normal part of growth.
+            Starting college brings new responsibilities
+            and challenges. Our College Transition &amp;
+            Success program gives students someone
+            to talk with as they adjust, build confidence,
+            and find their place in a new environment.
           </p>
 
           <a class="button button-primary"
-             href="contact.html#contact-form">
-            Ask About College Transition Support
+             href="services.html#college-transition">
+
+            Explore College Transition
+
           </a>
 
         </div>
 
-        <div class="reflection-panel">
-
-          <h3>The questions we continue to ask</h3>
-
-          <ul>
-            <li>Are you enjoying what you are learning?</li>
-            <li>Does your major still feel like a good fit?</li>
-            <li>Are you adjusting to your new responsibilities?</li>
-            <li>Do you feel connected to your college community?</li>
-            <li>What challenges are you experiencing?</li>
-            <li>Do you know where to find support?</li>
-            <li>What have you discovered about yourself?</li>
-            <li>Does your roadmap need to change?</li>
-          </ul>
-
-          <p class="small-note">
-            Our mentorship complements campus academic
-            advising and student support services.
-            Parent communication during college is
-            guided by student consent.
-          </p>
-
-        </div>
+        <img class="transition-photo"
+             src="college-thrive.webp"
+             alt="College students smiling and walking together on campus"
+             loading="lazy">
 
       </div>
 
     </section>
 
-    <!-- FREQUENTLY ASKED QUESTIONS -->
+    <!-- FREE CONSULTATION -->
 
-    <section class="section faq" id="faq">
-
-      <div class="container">
-
-        <div class="heading">
-
-          <div class="eyebrow">
-            Questions Families Often Ask
-          </div>
-
-          <h2>A little more about the journey.</h2>
-
-        </div>
-
-        <details>
-
-          <summary>
-            What if my student has no idea what they want to do?
-          </summary>
-
-          <p>
-            That is a perfectly normal place to begin.
-            Students do not need to have a major, career,
-            or college in mind before working with us.
-            Our discovery process helps them explore
-            interests, recognize strengths, and identify
-            possibilities without feeling pressured
-            to make an immediate decision.
-          </p>
-
-        </details>
-
-        <details>
-
-          <summary>
-            Is eighth grade too early to start?
-          </summary>
-
-          <p>
-            Eighth grade is an opportunity to begin
-            building self-awareness and exploring
-            interests before students face many
-            important high school decisions. Our early
-            guidance focuses on age-appropriate discovery,
-            confidence, and preparation, rather than
-            expecting students to choose a college or career.
-          </p>
-
-        </details>
-
-        <details>
-
-          <summary>
-            Does my student have to attend a four-year college?
-          </summary>
-
-          <p>
-            No. We recognize that success can take many
-            forms. Depending on the individual, a community
-            college, technical school, apprenticeship,
-            career training program, or another pathway
-            may be an appropriate choice. Our goal is to
-            help students explore options that align
-            with their interests and aspirations.
-          </p>
-
-        </details>
-
-        <details>
-
-          <summary>
-            What happens if my student changes their mind?
-          </summary>
-
-          <p>
-            Changing interests is a natural part of
-            growing up. Our roadmap is designed to
-            evolve as students discover new opportunities
-            and learn more about themselves. We encourage
-            reflection and informed adjustments rather
-            than treating an earlier decision as permanent.
-          </p>
-
-        </details>
-
-        <details>
-
-          <summary>
-            How are parents involved in the process?
-          </summary>
-
-          <p>
-            Families are important partners in our
-            approach. Depending on the selected service,
-            parents receive updates and opportunities
-            to discuss progress, concerns, and planning
-            decisions. We also encourage students to
-            develop independence and take increasing
-            ownership of their future.
-          </p>
-
-        </details>
-
-        <details>
-
-          <summary>
-            Do you work with homeschool students?
-          </summary>
-
-          <p>
-            Yes. We offer specialized support for
-            homeschool families, including curriculum
-            planning, transcript development,
-            academic milestones, career exploration,
-            and postsecondary preparation. Services
-            are tailored to the individual family's needs.
-          </p>
-
-        </details>
-
-        <details>
-
-          <summary>
-            Does your guidance continue after high school?
-          </summary>
-
-          <p>
-            Yes. Our College Transition &amp; Success
-            services provide continued mentorship
-            through the first semester of college.
-            Students have opportunities to reflect
-            on their adjustment, academic experiences,
-            personal satisfaction, and future direction.
-            This support is available through Premier
-            Navigator while enrolled or as a standalone
-            semester package.
-          </p>
-
-        </details>
-
-        <details>
-
-          <summary>
-            Can we begin if our student is already entering college?
-          </summary>
-
-          <p>
-            Yes. Our standalone College Transition
-            &amp; Success package is designed for
-            students preparing to enter college
-            or navigating their first semester,
-            including students who have not
-            previously worked with CCR Scholars.
-          </p>
-
-        </details>
-
-      </div>
-
-    </section>
-
-    <!-- CONSULTATION -->
-
-    <section class="closing" id="consultation">
+    <section class="consultation" id="consultation">
 
       <div class="container">
-
-        <div class="eyebrow">
-          Your Student. Their Possibilities.
-        </div>
 
         <h2>
-          They do not need all the answers to begin.
+          Every journey begins somewhere.
         </h2>
 
         <p>
-          Whether your student is curious about
-          their future, uncertain about their
-          direction, or preparing for a major
-          transition, we would welcome the
-          opportunity to get to know them.
-        </p>
-
-        <p>
-          Schedule a free 30-minute consultation
-          to share your questions, learn about
-          our approach, and explore the possibilities
-          together.
+          Whether your student has a clear direction
+          or is still discovering their possibilities,
+          we are here to help. Start with a free
+          30-minute consultation.
         </p>
 
         <a class="button button-primary"
            href="contact.html#contact-form">
+
           Schedule a Free Consultation
+
         </a>
 
       </div>
@@ -2189,40 +1119,27 @@
 
       <div class="foot">
 
-        <img src="ccrscholars-logo.png"
-             alt="CCR Scholars compass and graduation cap logo"
-             loading="lazy">
+        <div class="footer-brand">
 
-        <div class="footer-info">
+          <img src="ccrscholars-logo.png"
+               alt=""
+               loading="lazy">
 
-          <h3>
-            College &amp; Career Roadmap Scholars
-          </h3>
+          <div>
 
-          <p>
             <strong>
-              Family Supported. Student Driven. Future Focused.
+              College &amp; Career Roadmap Scholars
             </strong>
-          </p>
 
-          <p>
-            Helping students discover who they are,
-            explore meaningful possibilities, and
-            build a future that feels right for them.
-          </p>
+            <p>
+              Family Supported. Student Driven. Future Focused.
+            </p>
 
-          <p>
-            From eighth grade through the first
-            semester of college.
-          </p>
+          </div>
 
         </div>
 
         <div class="footer-contact">
-
-          <a href="contact.html#contact-form">
-            Contact Us
-          </a>
 
           <a href="mailto:ccrscholarsinfo@gmail.com">
             ccrscholarsinfo@gmail.com
