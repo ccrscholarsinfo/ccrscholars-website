@@ -142,7 +142,7 @@
       top: 10px;
     }
 
-    /* HEADER AND NAVIGATION */
+    /* STANDARD LEFT-ALIGNED HEADER */
 
     header {
       background: var(--cream);
@@ -151,29 +151,32 @@
 
     .nav {
       display: flex;
-      flex-direction: column;
+      flex-direction: row;
+      justify-content: space-between;
       align-items: center;
-      width: min(1250px, calc(100% - 44px));
+      width: min(1500px, calc(100% - 48px));
       margin: auto;
-      padding: 15px 0 20px;
-      gap: 12px;
+      padding: 15px 0;
+      gap: 25px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 12px;
+      justify-content: flex-start;
+      gap: 8px;
+      flex-shrink: 0;
     }
 
     .brand img {
       width: 105px;
       height: 105px;
       object-fit: contain;
+      flex-shrink: 0;
     }
 
     .brand span {
-      font-size: 16px;
+      font-size: 12px;
       line-height: 1.4;
       font-weight: 700;
       letter-spacing: .035em;
@@ -182,20 +185,19 @@
     .brand small {
       display: block;
       color: #756b5b;
-      font-size: 10px;
+      font-size: 9px;
       margin-top: 5px;
     }
 
     nav {
       display: flex;
-      width: 100%;
+      flex: 1;
+      min-width: 0;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-end;
       flex-wrap: wrap;
-      gap: 14px 24px;
-      padding-top: 15px;
-      border-top: 1px solid var(--border);
-      font-size: 14px;
+      gap: 10px 18px;
+      font-size: 13px;
       font-weight: 600;
     }
 
@@ -218,7 +220,7 @@
     }
 
     nav .button {
-      padding: 11px 22px;
+      padding: 11px 20px;
     }
 
     /* HERO */
@@ -503,13 +505,36 @@
       font-size: 11px;
     }
 
+    /* SMALLER DESKTOP SCREENS */
+
+    @media (max-width: 1200px) {
+
+      .nav {
+        width: calc(100% - 36px);
+        gap: 18px;
+      }
+
+      nav {
+        gap: 8px 14px;
+        font-size: 12px;
+      }
+
+      nav .button {
+        padding: 10px 17px;
+      }
+
+    }
+
     /* TABLET */
 
     @media (max-width: 1000px) {
 
+      .nav {
+        gap: 15px;
+      }
+
       nav {
-        gap: 12px 18px;
-        font-size: 13px;
+        gap: 8px 14px;
       }
 
       .hero-grid {
@@ -543,7 +568,9 @@
       }
 
       .nav {
-        width: calc(100% - 30px);
+        flex-direction: column;
+        align-items: flex-start;
+        width: calc(100% - 36px);
         gap: 10px;
         padding: 12px 0 16px;
       }
@@ -566,9 +593,13 @@
       }
 
       nav {
-        justify-content: center;
+        flex: none;
+        width: 100%;
+        justify-content: flex-start;
         gap: 10px 17px;
         font-size: 13px;
+        padding-top: 12px;
+        border-top: 1px solid var(--border);
       }
 
       nav .button {
@@ -791,8 +822,6 @@
           </div>
 
         </div>
-
-        <!-- NEW HOMEPAGE PHOTOGRAPH -->
 
         <img class="hero-photo"
              src="students-collaborating.webp"
