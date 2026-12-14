@@ -124,6 +124,7 @@
     }
 
     a:focus-visible,
+    button:focus-visible,
     summary:focus-visible,
     .table-wrap:focus-visible {
       outline: 3px solid var(--orange);
@@ -137,7 +138,7 @@
       padding: 12px 20px;
       background: var(--navy);
       color: white;
-      z-index: 10;
+      z-index: 100;
     }
 
     .skip-link:focus {
@@ -168,11 +169,12 @@
       color: var(--muted);
     }
 
-    section[id] {
+    section[id],
+    article[id] {
       scroll-margin-top: 25px;
     }
 
-    /* HEADER */
+    /* STANDARD LEFT-ALIGNED HEADER */
 
     header {
       background: var(--cream);
@@ -181,15 +183,19 @@
 
     .nav {
       display: flex;
+      flex-direction: row;
       justify-content: space-between;
       align-items: center;
-      gap: 20px;
+      width: min(1500px, calc(100% - 48px));
+      margin: auto;
       padding: 15px 0;
+      gap: 25px;
     }
 
     .brand {
       display: flex;
       align-items: center;
+      justify-content: flex-start;
       gap: 8px;
       flex-shrink: 0;
     }
@@ -198,6 +204,7 @@
       width: 105px;
       height: 105px;
       object-fit: contain;
+      flex-shrink: 0;
     }
 
     .brand span {
@@ -214,30 +221,91 @@
       margin-top: 5px;
     }
 
-    nav {
+    #main-navigation {
       display: flex;
+      flex: 1;
+      min-width: 0;
       align-items: center;
       justify-content: flex-end;
       flex-wrap: wrap;
-      gap: 19px;
+      gap: 10px 18px;
       font-size: 13px;
       font-weight: 600;
     }
 
-    nav a:not(.button):hover,
-    nav a[aria-current="page"] {
+    #main-navigation a {
+      white-space: nowrap;
+    }
+
+    #main-navigation a:not(.button) {
+      padding: 5px 0;
+      border-bottom: 2px solid transparent;
+    }
+
+    #main-navigation a:not(.button):hover {
       color: var(--orange);
+    }
+
+    #main-navigation a[aria-current="page"] {
+      color: var(--orange);
+      border-bottom-color: var(--orange);
+    }
+
+    #main-navigation .button {
+      padding: 11px 20px;
+    }
+
+    /* MOBILE HAMBURGER BUTTON */
+
+    .menu-toggle {
+      display: none;
+      width: 46px;
+      height: 46px;
+      padding: 10px;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      flex-shrink: 0;
+      color: var(--navy);
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .menu-toggle span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--navy);
+      transition: transform .2s, opacity .2s;
+    }
+
+    .menu-toggle[aria-expanded="true"] span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .menu-toggle[aria-expanded="true"] span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .menu-toggle[aria-expanded="true"] span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
     }
 
     /* PAGE INTRODUCTION */
 
     .intro {
-      text-align: center;
-      padding: 55px 0 45px;
+      padding: 60px 0 45px;
     }
 
-    .intro .container {
-      max-width: 850px;
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
     }
 
     .intro h1 {
@@ -250,9 +318,17 @@
     }
 
     .intro p {
-      max-width: 650px;
-      margin: 0 auto;
+      max-width: 540px;
+      margin: 0;
       font-size: 17px;
+    }
+
+    .intro-photo {
+      width: 100%;
+      height: 340px;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 15px;
     }
 
     /* QUICK NAVIGATION */
@@ -291,7 +367,7 @@
 
     .assessment {
       display: grid;
-      grid-template-columns: 1.4fr .6fr;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, .6fr);
       align-items: center;
       gap: 45px;
       background: #f2f5ef;
@@ -407,6 +483,7 @@
       border-radius: 15px;
       padding: 32px;
       background: #fffdfa;
+      min-width: 0;
     }
 
     .plan.premier {
@@ -459,6 +536,8 @@
       padding: 20px 25px;
       background: var(--cream);
       border-radius: 12px;
+      min-width: 0;
+      max-width: 100%;
     }
 
     .comparison > summary {
@@ -467,6 +546,7 @@
 
     .table-wrap {
       overflow-x: auto;
+      max-width: 100%;
       margin-top: 20px;
       background: white;
       border: 1px solid var(--border);
@@ -521,6 +601,12 @@
       border-bottom: none;
     }
 
+    .mobile-table-note {
+      display: none;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
     /* SPECIALIZED SERVICES */
 
     .specialized {
@@ -541,20 +627,14 @@
       border-radius: 15px;
       border: 1px solid var(--border);
       background: white;
-    }
-
-    .specialty-card img {
-      width: 100%;
-      height: 230px;
-      object-fit: cover;
-      object-position: center;
+      min-width: 0;
     }
 
     .specialty-body {
       display: flex;
       flex-direction: column;
       flex: 1;
-      padding: 30px;
+      padding: 35px;
     }
 
     .specialty-body h3 {
@@ -605,10 +685,6 @@
       font-weight: 700;
       font-size: 16px;
       margin: 7px 0 22px;
-    }
-
-    article[id] {
-      scroll-margin-top: 25px;
     }
 
     /* FREQUENTLY ASKED QUESTIONS */
@@ -713,16 +789,98 @@
       font-size: 11px;
     }
 
-    /* TABLET */
+    /* SMALLER DESKTOP SCREENS */
+
+    @media (max-width: 1200px) {
+
+      .nav {
+        width: calc(100% - 36px);
+        gap: 18px;
+      }
+
+      #main-navigation {
+        gap: 8px 14px;
+        font-size: 12px;
+      }
+
+      #main-navigation .button {
+        padding: 10px 17px;
+      }
+
+    }
+
+    /* TABLET AND MOBILE NAVIGATION */
 
     @media (max-width: 1000px) {
 
       .nav {
         flex-wrap: wrap;
+        gap: 12px;
+        padding: 12px 0;
       }
 
-      nav {
+      .brand {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .brand img {
+        width: 85px;
+        height: 85px;
+      }
+
+      .brand span {
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+
+      .menu-ready .menu-toggle {
+        display: flex;
+      }
+
+      #main-navigation {
+        flex: 0 0 100%;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
         justify-content: flex-start;
+        gap: 0;
+        padding: 10px 0;
+        border-top: 1px solid var(--border);
+        font-size: 14px;
+      }
+
+      .menu-ready #main-navigation {
+        display: none;
+      }
+
+      .menu-ready #main-navigation.is-open {
+        display: flex;
+      }
+
+      #main-navigation a {
+        white-space: normal;
+      }
+
+      #main-navigation a:not(.button) {
+        padding: 12px 4px;
+        border-bottom: 1px solid var(--border);
+        min-height: 44px;
+      }
+
+      #main-navigation a[aria-current="page"] {
+        color: var(--orange);
+        border-bottom-color: var(--border);
+      }
+
+      #main-navigation .button {
+        margin-top: 15px;
+        padding: 13px 20px;
+        align-self: flex-start;
+      }
+
+      .intro-grid {
+        gap: 35px;
       }
 
       .assessment {
@@ -740,7 +898,7 @@
 
     }
 
-    /* MOBILE */
+    /* MOBILE CONTENT */
 
     @media (max-width: 700px) {
 
@@ -749,20 +907,24 @@
       }
 
       .nav {
-        flex-direction: column;
-        align-items: center;
-        gap: 12px;
+        width: calc(100% - 30px);
+      }
+
+      .brand {
+        gap: 6px;
       }
 
       .brand img {
-        width: 85px;
-        height: 85px;
+        width: 75px;
+        height: 75px;
       }
 
-      nav {
-        justify-content: center;
-        gap: 12px 18px;
-        padding-bottom: 10px;
+      .brand span {
+        font-size: 11px;
+      }
+
+      .brand small {
+        font-size: 8px;
       }
 
       .intro {
@@ -777,19 +939,31 @@
         font-size: 16px;
       }
 
+      .intro-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 25px;
+      }
+
+      .intro-photo {
+        height: 270px;
+      }
+
       .quick-links {
         gap: 8px;
       }
 
       .quick-links a {
         font-size: 12px;
-        padding: 9px 13px;
+        padding: 10px 13px;
+        min-height: 44px;
+        display: flex;
+        align-items: center;
       }
 
       .assessment,
       .plan-grid,
       .specialized-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
 
       .assessment {
@@ -820,12 +994,12 @@
         padding: 45px 0;
       }
 
-      .specialty-card img {
-        height: 240px;
-      }
-
       .comparison {
         padding: 18px;
+      }
+
+      .mobile-table-note {
+        display: block;
       }
 
       .foot,
@@ -843,6 +1017,31 @@
         font-size: 36px;
       }
 
+      .brand img {
+        width: 60px;
+        height: 60px;
+      }
+
+      .brand span {
+        font-size: 10px;
+      }
+
+      .brand small {
+        font-size: 8px;
+      }
+
+      .assessment,
+      .plan,
+      .specialty-body {
+        padding: 20px;
+      }
+
+      .assessment .button,
+      .specialty-body .button,
+      .consultation .button {
+        width: 100%;
+      }
+
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -852,7 +1051,8 @@
       }
 
       .button,
-      .quick-links a {
+      .quick-links a,
+      .menu-toggle span {
         transition: none;
       }
 
@@ -876,7 +1076,7 @@
 
   <header>
 
-    <div class="container nav">
+    <div class="nav">
 
       <a class="brand" href="index.html">
 
@@ -894,9 +1094,24 @@
 
       </a>
 
-      <!-- UPDATED NAVIGATION -->
+      <!-- MOBILE MENU BUTTON -->
 
-      <nav aria-label="Main navigation">
+      <button class="menu-toggle"
+              type="button"
+              aria-label="Open navigation menu"
+              aria-controls="main-navigation"
+              aria-expanded="false">
+
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+
+      </button>
+
+      <!-- STANDARD NAVIGATION -->
+
+      <nav id="main-navigation"
+           aria-label="Main navigation">
 
         <a href="index.html">
           Home
@@ -943,23 +1158,32 @@
 
     <section class="intro">
 
-      <div class="container">
+      <div class="container intro-grid">
 
-        <div class="eyebrow">
-          Services &amp; Pricing
+        <div>
+
+          <div class="eyebrow">
+            Services &amp; Pricing
+          </div>
+
+          <h1>
+            The right support for
+            <em>their next step.</em>
+          </h1>
+
+          <p>
+            Every student needs something different.
+            Find the guidance that fits your student,
+            supports their goals, and gives your family
+            confidence in what comes next.
+          </p>
+
         </div>
 
-        <h1>
-          The right support for
-          <em>their next step.</em>
-        </h1>
-
-        <p>
-          Every student needs something different.
-          Find the guidance that fits your student,
-          supports their goals, and gives your family
-          confidence in what comes next.
-        </p>
+        <img class="intro-photo"
+             src="academic-planning.webp"
+             alt=""
+             fetchpriority="high">
 
       </div>
 
@@ -1289,6 +1513,10 @@
             Guidance and Premier Navigator.
           </p>
 
+          <p class="mobile-table-note">
+            Swipe left or right to view the full comparison table.
+          </p>
+
           <div class="table-wrap"
                tabindex="0"
                role="region"
@@ -1434,10 +1662,6 @@
           <article class="specialty-card college-card"
                    id="college-transition">
 
-            <img src="college-thrive.webp"
-                 alt="College students smiling and walking together on campus"
-                 loading="lazy">
-
             <div class="specialty-body">
 
               <div class="eyebrow">
@@ -1484,10 +1708,6 @@
 
           <article class="specialty-card homeschool-card"
                    id="homeschool">
-
-            <img src="student-planning.jpg"
-                 alt="Student working independently at a desk"
-                 loading="lazy">
 
             <div class="specialty-body">
 
@@ -1728,6 +1948,127 @@
     </div>
 
   </footer>
+
+  <!-- MOBILE NAVIGATION SCRIPT -->
+
+  <script>
+
+    (() => {
+
+      const menuButton = document.querySelector('.menu-toggle');
+      const navigation = document.getElementById('main-navigation');
+      const header = document.querySelector('header');
+      const mobileView = window.matchMedia('(max-width: 1000px)');
+
+      if (!menuButton || !navigation || !header) {
+        return;
+      }
+
+      function setMenu(open) {
+
+        menuButton.setAttribute(
+          'aria-expanded',
+          String(open)
+        );
+
+        menuButton.setAttribute(
+          'aria-label',
+          open ? 'Close navigation menu' : 'Open navigation menu'
+        );
+
+        navigation.classList.toggle('is-open', open);
+
+      }
+
+      menuButton.addEventListener('click', () => {
+
+        const isOpen =
+          menuButton.getAttribute('aria-expanded') === 'true';
+
+        setMenu(!isOpen);
+
+      });
+
+      navigation.querySelectorAll('a').forEach(link => {
+
+        link.addEventListener('click', () => {
+
+          if (mobileView.matches) {
+
+            menuButton.focus();
+            setMenu(false);
+
+          }
+
+        });
+
+      });
+
+      document.addEventListener('keydown', event => {
+
+        if (
+          event.key === 'Escape' &&
+          menuButton.getAttribute('aria-expanded') === 'true'
+        ) {
+
+          setMenu(false);
+          menuButton.focus();
+
+        }
+
+      });
+
+      document.addEventListener('click', event => {
+
+        if (
+          mobileView.matches &&
+          menuButton.getAttribute('aria-expanded') === 'true' &&
+          !header.contains(event.target)
+        ) {
+
+          if (navigation.contains(document.activeElement)) {
+            menuButton.focus();
+          }
+
+          setMenu(false);
+
+        }
+
+      });
+
+      function handleScreenChange() {
+
+        if (mobileView.matches &&
+            navigation.contains(document.activeElement)) {
+
+          menuButton.focus();
+
+        }
+
+        setMenu(false);
+
+      }
+
+      if (typeof mobileView.addEventListener === 'function') {
+
+        mobileView.addEventListener(
+          'change',
+          handleScreenChange
+        );
+
+      } else if (typeof mobileView.addListener === 'function') {
+
+        mobileView.addListener(handleScreenChange);
+
+      }
+
+      document.documentElement.classList.add('menu-ready');
+
+      setMenu(false);
+
+    })();
+
+  </script>
 
 </body>
 </html>
